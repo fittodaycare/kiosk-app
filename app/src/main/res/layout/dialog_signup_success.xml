@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:layout_width="match_parent"
+	android:layout_height="wrap_content"
+	android:orientation="vertical"
+	android:layout_marginHorizontal="100dp"
+	android:gravity="center_horizontal"
+	android:background="@drawable/bg_dialog">
+
+	<ImageView
+		android:layout_width="320dp"
+		android:layout_height="320dp"
+		android:layout_marginTop="160dp"
+		android:src="@drawable/check_circle"/>
+
+	<TextView
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="96dp"
+		android:text="회원가입이 완료되었습니다."
+		android:fontFamily="@font/pretendard"
+		android:textSize="56sp"
+		android:textStyle="bold"
+		android:textColor="#333333"/>
+
+	<TextView
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="24dp"
+		android:gravity="center_horizontal"
+		android:text="회원을 인증하시면 더욱 다양한 서비스와\n혜택을 확인하실 수 있습니다."
+		android:fontFamily="@font/pretendard"
+		android:textSize="40sp"
+		android:textColor="#333333"/>
+
+	<TextView
+		android:id="@+id/ok"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="96dp"
+		android:layout_marginHorizontal="64dp"
+		android:paddingVertical="40dp"
+		android:gravity="center"
+		android:clickable="true"
+		android:focusable="true"
+		android:foreground="?attr/selectableItemBackground"
+		android:background="@drawable/bg_submit_round"
+		android:text="시작하기"
+		android:fontFamily="@font/pretendard"
+		android:textFontWeight="600"
+		android:textSize="56sp"
+		android:textColor="@color/white"/>
+
+	<LinearLayout
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:orientation="horizontal"
+		android:layout_marginTop="16dp"
+		android:layout_marginBottom="80dp"
+		android:gravity="center_vertical">
+
+		<TextView
+			android:id="@+id/timer"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:text="5"
+			android:textSize="32sp"
+			android:textColor="#777777" />
+
+		<TextView
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:gravity="center_horizontal"
+			android:text="초 후 초기 화면으로 돌아갑니다."
+			android:fontFamily="@font/pretendard"
+			android:textSize="32sp"
+			android:textColor="#777777"/>
+
+	</LinearLayout>
+
+</LinearLayout>

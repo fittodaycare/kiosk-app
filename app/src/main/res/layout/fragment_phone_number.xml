@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:orientation="vertical"
+	android:clickable="true"
+	android:focusable="true"
+	android:background="#333333"
+	android:paddingHorizontal="64dp"
+	tools:context=".fragment.PhoneNumberFragment">
+
+	<TextView
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="120dp"
+		android:text="회원으로 등록되어 있는\n휴대전화 번호를 입력해주세요."
+		android:fontFamily="@font/pretendard"
+		android:textSize="56sp"
+		android:textColor="@color/white"/>
+
+	<TextView
+		android:id="@+id/phone_number"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="120dp"
+		android:paddingVertical="24dp"
+		android:gravity="center"
+		android:maxEms="13"
+		android:fontFamily="@font/pretendard"
+		android:textFontWeight="500"
+		android:textSize="48sp"
+		android:textColor="@color/white"
+		android:text="010-"
+		tools:text="010-0000-0000"/>
+
+	<View
+		android:layout_width="match_parent"
+		android:layout_height="1dp"
+		android:layout_marginTop="28dp"
+		android:background="#CCE4FC" />
+
+	<LinearLayout
+		android:id="@+id/numpad"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="72dp"
+		android:orientation="vertical">
+
+		<LinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="148dp"
+			android:orientation="horizontal">
+
+			<TextView
+				android:layout_width="0dp"
+				android:layout_height="match_parent"
+				android:layout_weight="1"
+				android:gravity="center"
+				android:background="@drawable/bg_numpad_round"
+				android:foreground="?attr/selectableItemBackground"
+				android:fontFamily="@font/pretendard"
+				android:textFontWeight="500"
+				android:textSize="64sp"
+				android:textColor="@color/white"
+				android:text="1"/>
+
+			<View
+				android:layout_width="32dp"
+				android:layout_height="1dp" />
+
+			<TextView
+				android:layout_width="0dp"
+				android:layout_height="match_parent"
+				android:layout_weight="1"
+				android:gravity="center"
+				android:background="@drawable/bg_numpad_round"
+				android:foreground="?attr/selectableItemBackground"
+				android:fontFamily="@font/pretendard"
+				android:textFontWeight="500"
+				android:textSize="64sp"
+				android:textColor="@color/white"
+				android:text="2"/>
+
+			<View
+				android:layout_width="32dp"
+				android:layout_height="1dp" />
+
+			<TextView
+				android:layout_width="0dp"
+				android:layout_height="match_parent"
+				android:layout_weight="1"
+				android:gravity="center"
+				android:background="@drawable/bg_numpad_round"
+				android:foreground="?attr/selectableItemBackground"
+				android:fontFamily="@font/pretendard"
+				android:textFontWeight="500"
+				android:textSize="64sp"
+				android:textColor="@color/white"
+				android:text="3"/>
+
+		</LinearLayout>
+
+		<View
+			android:layout_width="match_parent"
+			android:layout_height="32dp" />
+
+		<LinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="148dp"
+			android:orientation="horizontal">
+
+			<TextView
+				android:layout_width="0dp"
+				android:layout_height="match_parent"
+				android:layout_weight="1"
+				android:gravity="center"
+				android:background="@drawable/bg_numpad_round"
+				android:foreground="?attr/selectableItemBackground"
+				android:fontFamily="@font/pretendard"
+				android:textFontWeight="500"
+				android:textSize="64sp"
+				android:textColor="@color/white"
+				android:text="4"/>
+
+			<View
+				android:layout_width="32dp"
+				android:layout_height="1dp" />
+
+			<TextView
+				android:layout_width="0dp"
+				android:layout_height="match_parent"
+				android:layout_weight="1"
+				android:gravity="center"
+				android:background="@drawable/bg_numpad_round"
+				android:foreground="?attr/selectableItemBackground"
+				android:fontFamily="@font/pretendard"
+				android:textFontWeight="500"
+				android:textSize="64sp"
+				android:textColor="@color/white"
+				android:text="5"/>
+
+			<View
+				android:layout_width="32dp"
+				android:layout_height="1dp" />
+
+			<TextView
+				android:layout_width="0dp"
+				android:layout_height="match_parent"
+				android:layout_weight="1"
+				android:gravity="center"
+				android:background="@drawable/bg_numpad_round"
+				android:foreground="?attr/selectableItemBackground"
+				android:fontFamily="@font/pretendard"
+				android:textFontWeight="500"
+				android:textSize="64sp"
+				android:textColor="@color/white"
+				android:text="6"/>
+
+		</LinearLayout>
+
+		<View
+			android:layout_width="match_parent"
+			android:layout_height="32dp" />
+
+		<LinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="148dp"
+			android:orientation="horizontal">
+
+			<TextView
+				android:layout_width="0dp"
+				android:layout_height="match_parent"
+				android:layout_weight="1"
+				android:gravity="center"
+				android:background="@drawable/bg_numpad_round"
+				android:foreground="?attr/selectableItemBackground"
+				android:fontFamily="@font/pretendard"
+				android:textFontWeight="500"
+				android:textSize="64sp"
+				android:textColor="@color/white"
+				android:text="7"/>
+
+			<View
+				android:layout_width="32dp"
+				android:layout_height="1dp" />
+
+			<TextView
+				android:layout_width="0dp"
+				android:layout_height="match_parent"
+				android:layout_weight="1"
+				android:gravity="center"
+				android:background="@drawable/bg_numpad_round"
+				android:foreground="?attr/selectableItemBackground"
+				android:fontFamily="@font/pretendard"
+				android:textFontWeight="500"
+				android:textSize="64sp"
+				android:textColor="@color/white"
+				android:text="8"/>
+
+			<View
+				android:layout_width="32dp"
+				android:layout_height="1dp" />
+
+			<TextView
+				android:layout_width="0dp"
+				android:layout_height="match_parent"
+				android:layout_weight="1"
+				android:gravity="center"
+				android:background="@drawable/bg_numpad_round"
+				android:foreground="?attr/selectableItemBackground"
+				android:fontFamily="@font/pretendard"
+				android:textFontWeight="500"
+				android:textSize="64sp"
+				android:textColor="@color/white"
+				android:text="9"/>
+
+		</LinearLayout>
+
+		<View
+			android:layout_width="match_parent"
+			android:layout_height="32dp" />
+
+		<LinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="148dp"
+			android:orientation="horizontal">
+
+			<TextView
+				android:id="@+id/prefix"
+				android:layout_width="0dp"
+				android:layout_height="match_parent"
+				android:layout_weight="1"
+				android:gravity="center"
+				android:background="@drawable/bg_numpad_round"
+				android:foreground="?attr/selectableItemBackground"
+				android:fontFamily="@font/pretendard"
+				android:textFontWeight="500"
+				android:textSize="56sp"
+				android:textColor="@color/white"
+				android:text="010"/>
+
+			<View
+				android:layout_width="32dp"
+				android:layout_height="1dp" />
+
+			<TextView
+				android:layout_width="0dp"
+				android:layout_height="match_parent"
+				android:layout_weight="1"
+				android:gravity="center"
+				android:background="@drawable/bg_numpad_round"
+				android:foreground="?attr/selectableItemBackground"
+				android:fontFamily="@font/pretendard"
+				android:textFontWeight="500"
+				android:textSize="64sp"
+				android:textColor="@color/white"
+				android:text="0"/>
+
+			<View
+				android:layout_width="32dp"
+				android:layout_height="1dp" />
+
+			<ImageView
+				android:id="@+id/delete"
+				android:layout_width="0dp"
+				android:layout_height="match_parent"
+				android:layout_weight="1"
+				android:background="@drawable/bg_numpad_round"
+				android:foreground="?attr/selectableItemBackground"
+				android:scaleType="centerInside"
+				android:src="@drawable/delete"/>
+
+		</LinearLayout>
+
+	</LinearLayout>
+
+	<View
+		android:layout_width="match_parent"
+		android:layout_height="0dp"
+		android:layout_weight="1" />
+
+	<TextView
+		android:id="@+id/submit"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:enabled="false"
+		android:layout_marginBottom="80dp"
+		android:paddingVertical="40dp"
+		android:gravity="center"
+		android:clickable="true"
+		android:focusable="true"
+		android:foreground="?attr/selectableItemBackground"
+		android:background="@drawable/bg_submit_round"
+		android:text="확인"
+		android:fontFamily="@font/pretendard"
+		android:textFontWeight="600"
+		android:textSize="56sp"
+		android:textColor="@color/white"/>
+
+</LinearLayout>

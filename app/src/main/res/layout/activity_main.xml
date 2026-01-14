@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-	xmlns:app="http://schemas.android.com/apk/res-auto"
 	xmlns:tools="http://schemas.android.com/tools"
 	android:id="@+id/main"
 	android:layout_width="match_parent"
@@ -8,10 +7,116 @@
 	android:orientation="vertical"
 	tools:context=".MainActivity">
 
-
 	<TextView
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
-		android:text="핏투데이 피트니스" />
+		android:paddingVertical="32dp"
+		android:background="#222222"
+		android:text="핏투데이 피트니스"
+		android:fontFamily="@font/pretendard"
+		android:textSize="48sp"
+		android:textColor="@color/white"
+		android:textFontWeight="600"
+		android:textAlignment="center" />
+
+	<FrameLayout
+		android:id="@+id/container"
+		android:layout_width="match_parent"
+		android:layout_height="0dp"
+		android:layout_weight="1"
+		tools:layout="@layout/fragment_home" />
+
+	<LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:orientation="horizontal"
+		android:background="#222222">
+
+		<LinearLayout
+			android:id="@+id/back"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:layout_weight="1"
+			android:orientation="vertical"
+			android:focusable="true"
+			android:clickable="true"
+			android:background="?attr/selectableItemBackground"
+			android:gravity="center"
+			android:paddingVertical="32dp">
+
+			<ImageView
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:src="@drawable/arrow_back" />
+
+			<TextView
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="8dp"
+				android:text="이전 화면"
+				android:textSize="24sp"
+				android:textFontWeight="500"
+				android:textColor="@color/white"/>
+
+		</LinearLayout>
+
+		<LinearLayout
+			android:id="@+id/home"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:layout_weight="1"
+			android:orientation="vertical"
+			android:focusable="true"
+			android:clickable="true"
+			android:background="?attr/selectableItemBackground"
+			android:gravity="center"
+			android:paddingVertical="32dp">
+
+			<ImageView
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:src="@drawable/home" />
+
+			<TextView
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="8dp"
+				android:text="처음으로"
+				android:textSize="24sp"
+				android:textFontWeight="500"
+				android:textColor="@color/white"/>
+
+		</LinearLayout>
+
+		<LinearLayout
+			android:id="@+id/call"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:layout_weight="1"
+			android:orientation="vertical"
+			android:focusable="true"
+			android:clickable="true"
+			android:background="?attr/selectableItemBackground"
+			android:gravity="center"
+			android:paddingVertical="32dp">
+
+			<ImageView
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:src="@drawable/bell" />
+
+			<TextView
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="8dp"
+				android:text="직원 호출"
+				android:textSize="24sp"
+				android:textFontWeight="500"
+				android:textColor="@color/white"/>
+
+		</LinearLayout>
+
+
+	</LinearLayout>
 
 </LinearLayout>
