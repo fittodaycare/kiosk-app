@@ -1,0 +1,84 @@
+package com.fittodaycare.kiosk.adapter;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.bumptech.glide.Glide;
+import com.fittodaycare.kiosk.listener.ItemClickListener;
+import com.fittodaycare.kiosk.network.model.Ticket;
+
+import java.text.NumberFormat;
+import java.util.List;
+
+import com.fittodaycare.kiosk.R;
+
+public class TicketAdapter extends RecyclerView.Adapter<TicketAdapter.TicketViewHolder> {
+
+	private final List<Ticket> items;
+	private ItemClickListener itemClickListener;
+
+	public TicketAdapter(List<Ticket> items) {
+		this.items = items;
+	}
+
+	@NonNull
+	@Override
+	public TicketViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+
+		View view = LayoutInflater.from(parent.getContext())
+			.inflate(R.layout.item_ticket, parent, false);
+		return new TicketViewHolder(view);
+	}
+
+	@Override
+	public void onBindViewHolder(@NonNull TicketViewHolder holder, int position) {
+		holder.bind(position, items.get(position));
+	}
+
+	@Override
+	public int getItemCount() {
+		return items.size();
+	}
+
+	public void setOnItemClickListener(ItemClickListener listener) {
+		itemClickListener = listener;
+	}
+
+	class TicketViewHolder extends RecyclerView.ViewHolder {
+
+		ImageView ivTicket;
+		TextView tvName;
+		TextView tvPrice;
+
+		TicketViewHolder(@NonNull View itemView) {
+			super(itemView);
+
+			ivTicket = itemView.findViewById(R.id.thumbnail);
+			tvName   = itemView.findViewById(R.id.name);
+			tvPrice  = itemView.findViewById(R.id.price);
+		}
+
+		void bind(int position, @NonNull Ticket ticket) {
+			tvName.setText(ticket.name);
+			tvPrice.setText(NumberFormat.getInstance().format(ticket.price) + "원");
+
+			if (ticket.coverImageUrl != null) {
+				Glide.with(itemView)
+					.load(ticket.coverImageUrl)
+					.into(ivTicket);
+			} else {
+				ivTicket.setImageDrawable(null);
+			}
+
+			itemView.setOnClickListener(v ->
+				itemClickListener.onItemClick(position, ticket.id));
+		}
+	}
+
+}

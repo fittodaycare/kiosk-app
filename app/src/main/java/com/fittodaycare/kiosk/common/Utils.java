@@ -19,6 +19,10 @@ import com.fittodaycare.kiosk.R;
 
 public class Utils {
 
+	public static int dpToPx(Context context, int dp) {
+		return Math.round(dp * context.getResources().getDisplayMetrics().density);
+	}
+
 	@NonNull
 	public static String maskName(String name) {
 		if (name == null) return "";

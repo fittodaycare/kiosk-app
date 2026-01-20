@@ -4,12 +4,13 @@
 	android:layout_width="match_parent"
 	android:layout_height="wrap_content"
 	android:orientation="vertical"
+	android:background="?attr/selectableItemBackground"
 	tools:background="#333333">
 
 	<ImageView
 		android:id="@+id/thumbnail"
 		android:layout_width="match_parent"
-		android:layout_height="190dp"
+		android:layout_height="180dp"
 		android:scaleType="centerCrop"
 		android:clipToOutline="true"
 		android:background="@drawable/bg_white_round_8"/>
@@ -19,6 +20,8 @@
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
 		android:layout_marginTop="16dp"
+		android:singleLine="true"
+		android:ellipsize="marquee"
 		android:fontFamily="@font/pretendard_semibold"
 		android:textSize="32sp"
 		android:textColor="@color/white"

@@ -4,13 +4,34 @@ import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.RecyclerView;
 
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import com.fittodaycare.kiosk.R;
+import com.fittodaycare.kiosk.adapter.TicketAdapter;
+import com.fittodaycare.kiosk.common.Utils;
+import com.fittodaycare.kiosk.decoration.GridSpacingItemDecoration;
+import com.fittodaycare.kiosk.listener.ItemClickListener;
+import com.fittodaycare.kiosk.network.ApiClient;
+import com.fittodaycare.kiosk.network.ApiInterface;
+import com.fittodaycare.kiosk.network.model.MemberResponse;
+import com.fittodaycare.kiosk.network.model.Ticket;
+import com.fittodaycare.kiosk.network.model.TicketResponse;
 import com.google.android.material.tabs.TabLayout;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -19,9 +40,31 @@ import com.google.android.material.tabs.TabLayout;
  */
 public class TicketListFragment extends Fragment {
 
+	public static final String TAG = TicketListFragment.class.getSimpleName();
+
 	private static final String ARG_MEMBER_ID = "member_id";
 
+	private static final Map<String, String> ticketTypeMap = Map.of(
+		"전체", "",
+		"개인", "P",
+		"그룹", "G",
+		"회원권", "T",
+		"운동복", "S",
+		"쿠폰", "C"
+	);
+
+	ApiInterface apiInterface;
+
+	private TicketAdapter ticketAdapter;
+	private TextView pageView;
+
 	private int memberId;
+
+	private List<Ticket> ticketList = new ArrayList<>();
+
+	private String ticketType = "";
+	private int pageNo = 1;
+	private int totalPage = 0;
 
 	public TicketListFragment() {
 		// Required empty public constructor
@@ -49,17 +92,23 @@ public class TicketListFragment extends Fragment {
 		if (getArguments() != null) {
 			memberId = getArguments().getInt(ARG_MEMBER_ID);
 		}
+
+		apiInterface = ApiClient.getClient(getContext()).create(ApiInterface.class);
 	}
 
 	@Override
 	public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
 							 Bundle savedInstanceState) {
 		View view = inflater.inflate(R.layout.fragment_ticket_list, container, false);
+
 		initView(view);
+
+		getTickets();
+
 		return view;
 	}
 
-	private void initView(View view) {
+	private void initView(@NonNull View view) {
 		TabLayout tabLayout = view.findViewById(R.id.tabLayout);
 
 		tabLayout.addTab(tabLayout.newTab().setText("전체"));
@@ -67,6 +116,104 @@ public class TicketListFragment extends Fragment {
 		tabLayout.addTab(tabLayout.newTab().setText("그룹"));
 		tabLayout.addTab(tabLayout.newTab().setText("회원권"));
 		tabLayout.addTab(tabLayout.newTab().setText("운동복"));
-		tabLayout.addTab(tabLayout.newTab().setText("기타"));
+		tabLayout.addTab(tabLayout.newTab().setText("쿠폰"));
+
+		tabLayout.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
+			@Override
+			public void onTabSelected(TabLayout.Tab tab) {
+				pageNo = 1;
+
+				ticketType = ticketTypeMap.get(tab.getText().toString());
+
+				getTickets();
+			}
+
+			@Override
+			public void onTabUnselected(TabLayout.Tab tab) {
+			}
+
+			@Override
+			public void onTabReselected(TabLayout.Tab tab) {
+			}
+		});
+
+		RecyclerView recyclerView = view.findViewById(R.id.list);
+		ticketAdapter = new TicketAdapter(ticketList);
+		recyclerView.setAdapter(ticketAdapter);
+		recyclerView.addItemDecoration(new GridSpacingItemDecoration(3, Utils.dpToPx(getContext(), 32), Utils.dpToPx(getContext(), 40), false));
+		ticketAdapter.setOnItemClickListener(new ItemClickListener() {
+			@Override
+			public void onItemClick(int position, int id) {
+
+			}
+		});
+
+		pageView = view.findViewById(R.id.page);
+
+		view.findViewById(R.id.prev).setOnClickListener(new View.OnClickListener() {
+			@Override
+			public void onClick(View view) {
+				if (pageNo > 1) {
+					--pageNo;
+
+					getTickets();
+				}
+			}
+		});
+
+		view.findViewById(R.id.next).setOnClickListener(new View.OnClickListener() {
+			@Override
+			public void onClick(View view) {
+				if (pageNo < totalPage) {
+					++pageNo;
+
+					getTickets();
+				}
+			}
+		});
 	}
+
+	private void updatePageView() {
+		pageView.setText(String.format("%d/%d", pageNo, totalPage));
+	}
+
+	private void getTickets() {
+		if (ticketType == null) ticketType = "";
+
+		Map<String, Object> body = new HashMap<>() {{
+			put("ticketType", ticketType);
+			put("stockUseYn", true);
+			put("kioskUsable", true);
+			put("page", pageNo);
+			put("limit", 12);
+		}};
+
+		apiInterface.searchTicket(body)
+			.enqueue(new Callback<>() {
+				@Override
+				public void onResponse(Call<TicketResponse> call, Response<TicketResponse> response) {
+					if (!body.get("ticketType").equals(ticketType)) return;
+
+					ticketList.clear();
+
+					if (response.isSuccessful()) {
+						TicketResponse ticketResponse = response.body();
+
+						ticketList.addAll(ticketResponse.items);
+
+						totalPage = ticketResponse.pageMeta.totalPages;
+					}
+
+					ticketAdapter.notifyDataSetChanged();
+
+					updatePageView();
+				}
+
+				@Override
+				public void onFailure(Call<TicketResponse> call, Throwable t) {
+					Toast.makeText(getContext(), t.getMessage(), Toast.LENGTH_LONG).show();
+				}
+			});
+	}
+
 }
