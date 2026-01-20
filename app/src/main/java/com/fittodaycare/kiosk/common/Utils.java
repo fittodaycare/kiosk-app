@@ -1,9 +1,10 @@
-package com.fittodaycare.kiosk.utils;
+package com.fittodaycare.kiosk.common;
 
 import android.app.Dialog;
 import android.content.Context;
 import android.os.Build;
 import android.os.CountDownTimer;
+import android.provider.Settings;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
@@ -12,10 +13,62 @@ import android.view.WindowInsetsController;
 import android.widget.TextView;
 
 import androidx.annotation.LayoutRes;
+import androidx.annotation.NonNull;
 
 import com.fittodaycare.kiosk.R;
 
 public class Utils {
+
+	@NonNull
+	public static String maskName(String name) {
+		if (name == null) return "";
+
+		if (name.length() == 2) {
+			return name.replaceAll(".$", "*");
+		}
+
+		if (name.length() > 2) {
+			return name.replaceAll("(?<=.).(?=.)", "*");
+		}
+
+		return name;
+	}
+
+	@NonNull
+	public static String maskPhoneNumber(String phone) {
+		if (phone == null || phone.isEmpty()) return "";
+
+		// 숫자만 추출
+		String digits = phone.replaceAll("\\D", "");
+
+		// 최소 길이 체크
+		if (digits.length() < 7) return phone;
+
+		String formatted;
+
+		if (digits.startsWith("02")) {
+			// 서울 지역번호
+			if (digits.length() == 9) {
+				formatted = digits.replaceAll("(\\d{2})(\\d{3})(\\d{4})", "$1-$2-$3");
+			} else {
+				formatted = digits.replaceAll("(\\d{2})(\\d{4})(\\d{4})", "$1-$2-$3");
+			}
+		} else {
+			// 휴대폰 / 기타 지역번호
+			if (digits.length() == 10) {
+				formatted = digits.replaceAll("(\\d{3})(\\d{3})(\\d{4})", "$1-$2-$3");
+			} else {
+				formatted = digits.replaceAll("(\\d{3})(\\d{4})(\\d{4})", "$1-$2-$3");
+			}
+		}
+
+		// 가운데 번호 마스킹
+		return formatted.replaceAll("-(\\d+)-", "-****-");
+	}
+
+	public static String getDeviceId(@NonNull Context context) {
+		return Settings.Secure.getString(context.getContentResolver(), Settings.Secure.ANDROID_ID);
+	}
 
 	public static void hideSystemBar(Window window) {
 		if (window == null) return;

@@ -12,7 +12,7 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 
 import com.fittodaycare.kiosk.R;
-import com.fittodaycare.kiosk.utils.Utils;
+import com.fittodaycare.kiosk.common.Utils;
 
 /**
  * A simple {@link Fragment} subclass.

@@ -20,13 +20,14 @@
 		android:textColor="@color/white"/>
 
 	<TextView
+		android:id="@+id/info"
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
 		android:layout_marginTop="72dp"
-		android:text="・김*윤 (010-****-7935)"
 		android:fontFamily="@font/pretendard"
-		android:textSize="48sp"
-		android:textColor="@color/white"/>
+		android:text="・김*윤 (010-****-7935)"
+		android:textColor="@color/white"
+		android:textSize="48sp" />
 
 	<View
 		android:layout_width="match_parent"

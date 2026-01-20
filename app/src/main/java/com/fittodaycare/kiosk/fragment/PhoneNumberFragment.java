@@ -9,9 +9,18 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.fittodaycare.kiosk.R;
-import com.fittodaycare.kiosk.utils.Utils;
+import com.fittodaycare.kiosk.common.Utils;
+import com.fittodaycare.kiosk.network.ApiClient;
+import com.fittodaycare.kiosk.network.ApiInterface;
+import com.fittodaycare.kiosk.network.model.Member;
+import com.fittodaycare.kiosk.network.model.MemberResponse;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -22,10 +31,12 @@ public class PhoneNumberFragment extends Fragment {
 
 	final int PHONE_NUM_LENGTH = 13;
 
+	ApiInterface apiInterface;
+
 	String phoneNo = "010-";
 
 	TextView numberView;
-	View submitView;
+	TextView submitView;
 
 	View.OnClickListener numClickListener = new View.OnClickListener() {
 		@Override
@@ -44,7 +55,6 @@ public class PhoneNumberFragment extends Fragment {
 	 *
 	 * @return A new instance of fragment PhoneNumberFragment.
 	 */
-	// TODO: Rename and change types and number of parameters
 	@NonNull
 	public static PhoneNumberFragment newInstance() {
 		PhoneNumberFragment fragment = new PhoneNumberFragment();
@@ -54,14 +64,13 @@ public class PhoneNumberFragment extends Fragment {
 	@Override
 	public void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
-		if (getArguments() != null) {
-		}
+
+		apiInterface = ApiClient.getClient(getContext()).create(ApiInterface.class);
 	}
 
 	@Override
 	public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
 							 Bundle savedInstanceState) {
-		// Inflate the layout for this fragment
 		View view = inflater.inflate(R.layout.fragment_phone_number, container, false);
 		initView(view);
 		return view;
@@ -113,8 +122,7 @@ public class PhoneNumberFragment extends Fragment {
 		submitView.setOnClickListener(new View.OnClickListener() {
 			@Override
 			public void onClick(View view) {
-				goToNext();
-//				showMemberNotFound();
+				onSubmit();
 			}
 		});
 	}
@@ -154,6 +162,16 @@ public class PhoneNumberFragment extends Fragment {
 		submitView.setEnabled(phoneNo.length() == PHONE_NUM_LENGTH);
 	}
 
+	private void setLoading(boolean loading) {
+		if (loading) {
+			submitView.setText("확인 중...");
+		} else {
+			submitView.setText("확인");
+		}
+
+		submitView.setEnabled(!loading);
+	}
+
 	private void showMemberNotFound() {
 		Utils.showTimedOkDialog(requireContext(), R.layout.dialog_member_not_found, 6, new View.OnClickListener() {
 			@Override
@@ -162,12 +180,45 @@ public class PhoneNumberFragment extends Fragment {
 		});
 	}
 
-	private void goToNext() {
+	private void goToNext(Member member) {
 		requireActivity()
 			.getSupportFragmentManager()
 			.beginTransaction()
-			.add(R.id.container, MemberConfirmFragment.newInstance())
+			.add(R.id.container, MemberConfirmFragment.newInstance(member))
 			.addToBackStack(null)
 			.commit();
+	}
+
+	private void onSubmit() {
+		setLoading(true);
+
+		apiInterface.searchMember(phoneNo.replaceAll("-", ""))
+			.enqueue(new Callback<>() {
+				@Override
+				public void onResponse(Call<MemberResponse> call, Response<MemberResponse> response) {
+					if (!response.isSuccessful()) {
+						showMemberNotFound();
+						setLoading(false);
+						return;
+					}
+
+					MemberResponse resultResponse = response.body();
+					if (resultResponse.items.isEmpty()) {
+						showMemberNotFound();
+						setLoading(false);
+						return;
+					}
+
+					setLoading(false);
+
+					goToNext(resultResponse.items.get(0));
+				}
+
+				@Override
+				public void onFailure(Call<MemberResponse> call, Throwable t) {
+					setLoading(false);
+					Toast.makeText(getContext(), t.getMessage(), Toast.LENGTH_LONG).show();
+				}
+			});
 	}
 }
