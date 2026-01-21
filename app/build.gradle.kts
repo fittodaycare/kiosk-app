@@ -39,6 +39,7 @@ dependencies {
   implementation(libs.converter.moshi)
   implementation(libs.logging.interceptor)
   implementation(libs.glide)
+  implementation(libs.moshi.adapters)
   annotationProcessor(libs.compiler)
   testImplementation(libs.junit)
   androidTestImplementation(libs.ext.junit)

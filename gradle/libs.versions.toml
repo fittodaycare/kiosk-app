@@ -10,8 +10,9 @@ constraintlayout = "2.2.1"
 retrofit = "3.0.0"
 converterMoshi = "3.0.0"
 loggingInterceptor = "5.3.2"
-glide = "4.16.0"
-compiler = "4.16.0"
+glide = "5.0.5"
+compiler = "5.0.5"
+moshiAdapters = "1.15.2"
 
 [libraries]
 junit = { group = "junit", name = "junit", version.ref = "junit" }
@@ -26,6 +27,7 @@ converter-moshi = { group = "com.squareup.retrofit2", name = "converter-moshi", 
 logging-interceptor = { group = "com.squareup.okhttp3", name = "logging-interceptor", version.ref = "loggingInterceptor" }
 glide = { group = "com.github.bumptech.glide", name = "glide", version.ref = "glide" }
 compiler = { group = "com.github.bumptech.glide", name = "compiler", version.ref = "compiler" }
+moshi-adapters = { group = "com.squareup.moshi", name = "moshi-adapters", version.ref = "moshiAdapters" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
