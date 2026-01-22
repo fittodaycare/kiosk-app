@@ -15,8 +15,12 @@ import com.fittodaycare.kiosk.R;
 import com.fittodaycare.kiosk.common.Utils;
 import com.fittodaycare.kiosk.network.ApiClient;
 import com.fittodaycare.kiosk.network.ApiInterface;
+import com.fittodaycare.kiosk.network.model.ErrorResponse;
 import com.fittodaycare.kiosk.network.model.Member;
 import com.fittodaycare.kiosk.network.model.MemberResponse;
+
+import java.util.HashMap;
+import java.util.Map;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -192,24 +196,32 @@ public class PhoneNumberFragment extends Fragment {
 	private void onSubmit() {
 		setLoading(true);
 
-		apiInterface.searchMember(phoneNo.replaceAll("-", ""))
+		Map<String, Object> params = new HashMap<>() {{
+			put("searchStr", phoneNo.replaceAll("-", ""));
+			put("status", "V");
+			put("page", 1);
+			put("limit", 1);
+		}};
+
+		apiInterface.searchMember(params)
 			.enqueue(new Callback<>() {
 				@Override
 				public void onResponse(Call<MemberResponse> call, Response<MemberResponse> response) {
+					setLoading(false);
+
 					if (!response.isSuccessful()) {
-						showMemberNotFound();
-						setLoading(false);
+						ErrorResponse errorResponse = Utils.getError(response);
+						if (errorResponse != null) {
+							Toast.makeText(getContext(), errorResponse.message, Toast.LENGTH_LONG).show();
+						}
 						return;
 					}
 
 					MemberResponse resultResponse = response.body();
 					if (resultResponse.items.isEmpty()) {
 						showMemberNotFound();
-						setLoading(false);
 						return;
 					}
-
-					setLoading(false);
 
 					goToNext(resultResponse.items.get(0));
 				}

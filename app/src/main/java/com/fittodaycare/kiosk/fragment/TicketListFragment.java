@@ -26,6 +26,7 @@ import com.google.android.material.tabs.TabLayout;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -40,18 +41,16 @@ import retrofit2.Response;
  */
 public class TicketListFragment extends Fragment {
 
-	public static final String TAG = TicketListFragment.class.getSimpleName();
-
 	private static final String ARG_MEMBER_ID = "member_id";
 
-	private static final Map<String, String> ticketTypeMap = Map.of(
-		"전체", "",
-		"개인", "P",
-		"그룹", "G",
-		"회원권", "T",
-		"운동복", "S",
-		"쿠폰", "C"
-	);
+	private static final Map<String, String> ticketTypeMap = new LinkedHashMap<>() {{
+		put("전체", "");
+		put("개인", "P");
+		put("그룹", "G");
+		put("회원권", "T");
+		put("운동복", "S");
+		put("락커", "L");
+	}};
 
 	ApiInterface apiInterface;
 
@@ -111,12 +110,9 @@ public class TicketListFragment extends Fragment {
 	private void initView(@NonNull View view) {
 		TabLayout tabLayout = view.findViewById(R.id.tabLayout);
 
-		tabLayout.addTab(tabLayout.newTab().setText("전체"));
-		tabLayout.addTab(tabLayout.newTab().setText("개인"));
-		tabLayout.addTab(tabLayout.newTab().setText("그룹"));
-		tabLayout.addTab(tabLayout.newTab().setText("회원권"));
-		tabLayout.addTab(tabLayout.newTab().setText("운동복"));
-		tabLayout.addTab(tabLayout.newTab().setText("쿠폰"));
+		for (Map.Entry<String, String> entry : ticketTypeMap.entrySet()) {
+			tabLayout.addTab(tabLayout.newTab().setText(entry.getKey()));
+		}
 
 		tabLayout.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
 			@Override

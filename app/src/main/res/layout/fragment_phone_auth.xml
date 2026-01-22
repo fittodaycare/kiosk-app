@@ -97,7 +97,7 @@
 				android:paddingVertical="32dp"
 				android:background="@android:color/transparent"
 				android:inputType="number"
-				android:maxLength="6"
+				android:maxLength="7"
 				android:textSize="48sp" />
 
 			<TextView

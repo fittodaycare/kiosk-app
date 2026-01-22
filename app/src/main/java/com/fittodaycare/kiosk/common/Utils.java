@@ -14,8 +14,17 @@ import android.widget.TextView;
 
 import androidx.annotation.LayoutRes;
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import com.fittodaycare.kiosk.R;
+import com.fittodaycare.kiosk.network.model.ErrorResponse;
+import com.squareup.moshi.JsonAdapter;
+import com.squareup.moshi.Moshi;
+
+import java.io.IOException;
+
+import okhttp3.ResponseBody;
+import retrofit2.Response;
 
 public class Utils {
 
@@ -144,6 +153,22 @@ public class Utils {
 
 		dialog.setOnShowListener(d -> timer.start());
 		dialog.show();
+	}
+
+	@Nullable
+	public static ErrorResponse getError(@NonNull Response response) {
+		try (ResponseBody errorBody = response.errorBody()) {
+			JsonAdapter<ErrorResponse> adapter = new Moshi.Builder()
+				.build()
+				.adapter(ErrorResponse.class);
+
+			if (errorBody != null) {
+				return adapter.fromJson(errorBody.source());
+			}
+		} catch (IOException e) {
+		}
+
+		return null;
 	}
 
 }

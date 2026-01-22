@@ -4,7 +4,7 @@ import com.squareup.moshi.Json;
 
 import java.util.List;
 
-public class TicketResponse extends BaseResponse {
+public class TicketResponse {
 
     @Json(name="items")
     public List<Ticket> items;

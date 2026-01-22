@@ -4,7 +4,7 @@ import com.squareup.moshi.Json;
 
 import java.util.Date;
 
-public class ConfigResponse extends BaseResponse {
+public class ConfigResponse {
 
     @Json(name="coverImageUrl")
     public String coverImageUrl;
