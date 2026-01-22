@@ -19,7 +19,12 @@ android {
   }
 
   buildTypes {
+    debug {
+      resValue("bool", "http_log_enabled", "true")
+    }
     release {
+      resValue("bool", "http_log_enabled", "false")
+
       isMinifyEnabled = false
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
     }

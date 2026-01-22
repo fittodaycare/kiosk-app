@@ -2,6 +2,7 @@ package com.fittodaycare.kiosk.network;
 
 import android.content.Context;
 
+import com.fittodaycare.kiosk.R;
 import com.fittodaycare.kiosk.storage.PreferencesManager;
 import com.squareup.moshi.Moshi;
 import com.squareup.moshi.adapters.Rfc3339DateJsonAdapter;
@@ -23,7 +24,10 @@ public class ApiClient {
     public static Retrofit getClient(Context context) {
         if (retrofit == null) {
             HttpLoggingInterceptor interceptor = new HttpLoggingInterceptor();
-            interceptor.setLevel(HttpLoggingInterceptor.Level.BODY);
+
+            if (context.getResources().getBoolean(R.bool.http_log_enabled)) {
+                interceptor.setLevel(HttpLoggingInterceptor.Level.BODY);
+            }
 
             PreferencesManager tokenManager = PreferencesManager.getInstance(context);
 
