@@ -10,6 +10,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions;
 import com.fittodaycare.kiosk.listener.ItemClickListener;
 import com.fittodaycare.kiosk.network.model.Ticket;
 
@@ -71,6 +72,8 @@ public class TicketAdapter extends RecyclerView.Adapter<TicketAdapter.TicketView
 			if (ticket.coverImageUrl != null) {
 				Glide.with(itemView)
 					.load(ticket.coverImageUrl)
+					.transition(DrawableTransitionOptions.withCrossFade(300))
+					.placeholder(ivTicket.getDrawable())   // 기존 이미지 유지
 					.into(ivTicket);
 			} else {
 				ivTicket.setImageDrawable(null);

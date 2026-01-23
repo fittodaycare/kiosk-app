@@ -8,6 +8,7 @@ import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -20,6 +21,7 @@ import com.fittodaycare.kiosk.common.Utils;
 import com.fittodaycare.kiosk.network.ApiClient;
 import com.fittodaycare.kiosk.network.ApiInterface;
 import com.fittodaycare.kiosk.network.model.AuthResponse;
+import com.fittodaycare.kiosk.network.model.ErrorResponse;
 import com.fittodaycare.kiosk.storage.PreferencesManager;
 
 import java.util.HashMap;
@@ -43,6 +45,13 @@ public class MainActivity extends AppCompatActivity {
 			Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
 			v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
 			return insets;
+		});
+
+		getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+			@Override
+			public void handleOnBackPressed() {
+				getSupportFragmentManager().popBackStack();
+			}
 		});
 
 		apiInterface = ApiClient.getClient(this).create(ApiInterface.class);
@@ -93,9 +102,15 @@ public class MainActivity extends AppCompatActivity {
 						AuthResponse authResponse = response.body();
 
 						preferencesManager.saveToken(authResponse.accessToken, authResponse.refreshToken);
-					} else if (response.code() == 401) {
-						preferencesManager.setDeviceSecret(null);
+					} else {
+						if (response.code() != 401) {
+							ErrorResponse errorResponse = Utils.getError(response);
+							if (errorResponse != null) {
+								Toast.makeText(MainActivity.this, errorResponse.message, Toast.LENGTH_LONG).show();
+							}
+						}
 
+						preferencesManager.setDeviceSecret(null);
 						promptSecret();
 					}
 				}

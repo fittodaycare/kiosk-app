@@ -12,6 +12,7 @@ import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -49,6 +50,7 @@ public class PhoneAuthFragment extends Fragment {
 	EditText authCodeView;
 	TextView timerView;
 	View authCodeLayout;
+	CheckBox agreeView;
 
 	boolean phoneAvailable = false;
 	boolean codeSent = false;
@@ -124,6 +126,8 @@ public class PhoneAuthFragment extends Fragment {
 		authCodeView = view.findViewById(R.id.auth_code);
 		timerView = view.findViewById(R.id.timer);
 
+		agreeView = view.findViewById(R.id.agree_privacy);
+
 		// 재전송
 		view.findViewById(R.id.send).setOnClickListener(new View.OnClickListener() {
 			@Override
@@ -156,15 +160,22 @@ public class PhoneAuthFragment extends Fragment {
 	private boolean verifyInput() {
 		if (!codeSent) {
 			if (nameView.getText().toString().isBlank()) {
+				Toast.makeText(getContext(), "이름을 입력해 주세요.", Toast.LENGTH_LONG).show();
 				return false;
 			}
 
 			if (phoneNumberView.getText().toString().isBlank()) {
+				Toast.makeText(getContext(), "휴대전화번호를 입력해 주세요.", Toast.LENGTH_LONG).show();
 				return false;
 			}
 		} else {
 			if (authCodeView.getText().toString().isBlank()) {
 				Toast.makeText(getContext(), "인증번호를 입력해 주세요.", Toast.LENGTH_LONG).show();
+				return false;
+			}
+
+			if (!agreeView.isChecked()) {
+				Toast.makeText(getContext(), "개인정보수집동의가 필요합니다.", Toast.LENGTH_LONG).show();
 				return false;
 			}
 		}
@@ -264,6 +275,7 @@ public class PhoneAuthFragment extends Fragment {
 						phoneNumberView.setEnabled(false);
 
 						authCodeLayout.setVisibility(View.VISIBLE);
+						agreeView.setVisibility(View.VISIBLE);
 
 						startCountDown();
 					}

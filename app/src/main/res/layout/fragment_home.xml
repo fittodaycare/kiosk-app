@@ -5,7 +5,7 @@
 	android:layout_height="match_parent"
 	android:orientation="vertical"
 	android:gravity="center_horizontal"
-	android:background="#333333"
+	android:background="@color/white"
 	tools:context=".fragment.HomeFragment">
 
 	<ImageView
@@ -13,7 +13,7 @@
 		android:layout_width="match_parent"
 		android:layout_height="480dp"
 		android:scaleType="centerCrop"
-		android:background="@color/white"/>
+		android:background="@color/black"/>
 
 	<TextView
 		android:id="@+id/headline"
@@ -27,7 +27,7 @@
 		android:fontFamily="@font/pretendard"
 		android:textSize="40sp"
 		android:textFontWeight="500"
-		android:textColor="@color/white"/>
+		android:textColor="#111827"/>
 
 	<TextView
 		android:id="@+id/subtitle"
@@ -41,7 +41,7 @@
 		android:text="센터에서 적은 한마디가 노출됩니다. 문구 길이 최대 N자까지 허용 가능합니다."
 		android:fontFamily="@font/pretendard"
 		android:textSize="32sp"
-		android:textColor="@color/white"/>
+		android:textColor="#6B7280"/>
 
 	<LinearLayout
 		android:layout_width="match_parent"
@@ -59,8 +59,9 @@
 			android:gravity="center_horizontal"
 			android:focusable="true"
 			android:clickable="true"
+			android:clipToOutline="true"
 			android:foreground="?attr/selectableItemBackgroundBorderless"
-			android:background="@drawable/bg_white_round"
+			android:background="@drawable/bg_zircon_round"
 			android:paddingVertical="90dp">
 
 			<ImageView
@@ -76,7 +77,7 @@
 				android:fontFamily="@font/pretendard"
 				android:textSize="24sp"
 				android:textFontWeight="500"
-				android:textColor="#333333"/>
+				android:textColor="#6B7280"/>
 
 			<TextView
 				android:layout_width="wrap_content"
@@ -86,7 +87,7 @@
 				android:fontFamily="@font/pretendard"
 				android:textSize="56sp"
 				android:textStyle="bold"
-				android:textColor="#333333"/>
+				android:textColor="#111827"/>
 
 		</LinearLayout>
 
@@ -103,8 +104,9 @@
 			android:gravity="center_horizontal"
 			android:focusable="true"
 			android:clickable="true"
+			android:clipToOutline="true"
 			android:foreground="?attr/selectableItemBackgroundBorderless"
-			android:background="@drawable/bg_white_round"
+			android:background="@drawable/bg_zircon_round"
 			android:paddingVertical="90dp">
 
 			<ImageView
@@ -120,7 +122,7 @@
 				android:fontFamily="@font/pretendard"
 				android:textSize="24sp"
 				android:textFontWeight="500"
-				android:textColor="#333333"/>
+				android:textColor="#6B7280"/>
 
 			<TextView
 				android:layout_width="wrap_content"
@@ -130,7 +132,7 @@
 				android:fontFamily="@font/pretendard"
 				android:textSize="56sp"
 				android:textStyle="bold"
-				android:textColor="#333333"/>
+				android:textColor="#111827"/>
 
 		</LinearLayout>
 

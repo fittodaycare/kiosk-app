@@ -16,7 +16,7 @@
 
 	<style name="TabTextStyle">
 		<item name="android:textSize">32sp</item>
-		<item name="android:fontFamily">@font/pretendard_regular</item>
+		<item name="android:fontFamily">@font/pretendard</item>
 	</style>
 
 	<style name="TabSelectedTextStyle">

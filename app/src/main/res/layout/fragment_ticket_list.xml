@@ -4,7 +4,7 @@
 	xmlns:app="http://schemas.android.com/apk/res-auto"
 	android:layout_width="match_parent"
 	android:layout_height="match_parent"
-	android:background="#333333"
+	android:background="@color/white"
 	android:orientation="vertical"
 	tools:context=".fragment.TicketListFragment">
 
@@ -19,8 +19,8 @@
 		app:tabIndicatorColor="#0078F4"
 		app:tabIndicatorFullWidth="false"
 		app:tabRippleColor="@null"
-		app:tabTextColor="#A4A4A4"
-		app:tabSelectedTextColor="@color/white"
+		app:tabTextColor="#6B7280"
+		app:tabSelectedTextColor="#0078F4"
 		app:tabTextAppearance="@style/TabTextStyle"
 		app:tabSelectedTextAppearance="@style/TabSelectedTextStyle" />
 
@@ -68,7 +68,7 @@
 				android:fontFamily="@font/pretendard_regular"
 				android:textSize="32sp"
 				android:text="이전"
-				android:textColor="@color/white"/>
+				android:textColor="#6B7280"/>
 
 		</LinearLayout>
 
@@ -76,9 +76,9 @@
 			android:id="@+id/page"
 			android:layout_width="wrap_content"
 			android:layout_height="wrap_content"
-			android:fontFamily="@font/pretendard_regular"
+			android:fontFamily="@font/pretendard"
 			android:textSize="32sp"
-			android:textColor="@color/white"
+			android:textColor="#111827"
 			android:text="0/0"/>
 
 		<LinearLayout
@@ -96,10 +96,10 @@
 				android:layout_height="wrap_content"
 				android:layout_marginLeft="24dp"
 				android:layout_marginRight="8dp"
-				android:fontFamily="@font/pretendard_regular"
+				android:fontFamily="@font/pretendard"
 				android:textSize="32sp"
 				android:text="다음"
-				android:textColor="@color/white"/>
+				android:textColor="#6B7280"/>
 
 			<ImageView
 				android:layout_width="24dp"

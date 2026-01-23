@@ -1,5 +1,5 @@
 <resources>
 	<string name="app_name">Kiosk</string>
-	<!-- TODO: Remove or change this placeholder text -->
-	<string name="hello_blank_fragment">Hello blank fragment</string>
+
+	<string name="agree_privacy"><u>개인정보수집동의(전문보기)</u></string>
 </resources>

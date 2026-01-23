@@ -12,7 +12,7 @@
 		android:layout_width="320dp"
 		android:layout_height="320dp"
 		android:layout_marginTop="160dp"
-		android:src="@drawable/user_circle"/>
+		android:src="@drawable/big_user_circle"/>
 
 	<TextView
 		android:layout_width="wrap_content"
