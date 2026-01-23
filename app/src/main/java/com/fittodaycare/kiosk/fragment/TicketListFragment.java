@@ -19,7 +19,6 @@ import com.fittodaycare.kiosk.decoration.GridSpacingItemDecoration;
 import com.fittodaycare.kiosk.listener.ItemClickListener;
 import com.fittodaycare.kiosk.network.ApiClient;
 import com.fittodaycare.kiosk.network.ApiInterface;
-import com.fittodaycare.kiosk.network.model.MemberResponse;
 import com.fittodaycare.kiosk.network.model.Ticket;
 import com.fittodaycare.kiosk.network.model.TicketResponse;
 import com.google.android.material.tabs.TabLayout;
@@ -136,11 +135,11 @@ public class TicketListFragment extends Fragment {
 		RecyclerView recyclerView = view.findViewById(R.id.list);
 		ticketAdapter = new TicketAdapter(ticketList);
 		recyclerView.setAdapter(ticketAdapter);
-		recyclerView.addItemDecoration(new GridSpacingItemDecoration(3, Utils.dpToPx(getContext(), 32), Utils.dpToPx(getContext(), 40), false));
+		recyclerView.addItemDecoration(new GridSpacingItemDecoration(3, Utils.dpToPx(getContext(), 50), Utils.dpToPx(getContext(), 62), false));
 		ticketAdapter.setOnItemClickListener(new ItemClickListener() {
 			@Override
 			public void onItemClick(int position, int id) {
-
+				goToTicket(ticketList.get(position));
 			}
 		});
 
@@ -171,6 +170,15 @@ public class TicketListFragment extends Fragment {
 
 	private void updatePageView() {
 		pageView.setText(String.format("%d/%d", pageNo, totalPage));
+	}
+
+	private void goToTicket(Ticket ticket) {
+		requireActivity()
+			.getSupportFragmentManager()
+			.beginTransaction()
+			.add(R.id.container, TicketFragment.newInstance(memberId, ticket))
+			.addToBackStack(null)
+			.commit();
 	}
 
 	private void getTickets() {

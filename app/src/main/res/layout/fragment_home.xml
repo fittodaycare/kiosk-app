@@ -11,7 +11,7 @@
 	<ImageView
 		android:id="@+id/cover"
 		android:layout_width="match_parent"
-		android:layout_height="480dp"
+		android:layout_height="768dp"
 		android:scaleType="centerCrop"
 		android:background="@color/black"/>
 
@@ -19,13 +19,13 @@
 		android:id="@+id/headline"
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
-		android:layout_marginTop="80dp"
-		android:layout_marginHorizontal="64dp"
+		android:layout_marginTop="124dp"
+		android:layout_marginHorizontal="100dp"
 		android:singleLine="true"
 		android:ellipsize="end"
 		android:text="센터에서 적은 한마디가 노출됩니다."
 		android:fontFamily="@font/pretendard"
-		android:textSize="40sp"
+		android:textSize="62sp"
 		android:textFontWeight="500"
 		android:textColor="#111827"/>
 
@@ -33,22 +33,22 @@
 		android:id="@+id/subtitle"
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
-		android:layout_marginTop="20dp"
-		android:layout_marginHorizontal="156dp"
+		android:layout_marginTop="30dp"
+		android:layout_marginHorizontal="244dp"
 		android:gravity="center_horizontal"
 		android:maxLines="2"
 		android:ellipsize="end"
 		android:text="센터에서 적은 한마디가 노출됩니다. 문구 길이 최대 N자까지 허용 가능합니다."
 		android:fontFamily="@font/pretendard"
-		android:textSize="32sp"
+		android:textSize="50sp"
 		android:textColor="#6B7280"/>
 
 	<LinearLayout
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
 		android:orientation="horizontal"
-		android:layout_marginTop="64dp"
-		android:layout_marginHorizontal="64dp">
+		android:layout_marginTop="100dp"
+		android:layout_marginHorizontal="100dp">
 
 		<LinearLayout
 			android:id="@+id/join"
@@ -62,37 +62,37 @@
 			android:clipToOutline="true"
 			android:foreground="?attr/selectableItemBackgroundBorderless"
 			android:background="@drawable/bg_zircon_round"
-			android:paddingVertical="90dp">
+			android:paddingVertical="140dp">
 
 			<ImageView
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
+				android:layout_width="376dp"
+				android:layout_height="376dp"
 				android:src="@drawable/write_circle"/>
 
 			<TextView
 				android:layout_width="wrap_content"
 				android:layout_height="wrap_content"
-				android:layout_marginTop="36dp"
+				android:layout_marginTop="56dp"
 				android:text="아직 회원이 아니에요."
 				android:fontFamily="@font/pretendard"
-				android:textSize="24sp"
+				android:textSize="38sp"
 				android:textFontWeight="500"
 				android:textColor="#6B7280"/>
 
 			<TextView
 				android:layout_width="wrap_content"
 				android:layout_height="wrap_content"
-				android:layout_marginTop="8dp"
+				android:layout_marginTop="12dp"
 				android:text="회원 가입"
 				android:fontFamily="@font/pretendard"
-				android:textSize="56sp"
+				android:textSize="88sp"
 				android:textStyle="bold"
 				android:textColor="#111827"/>
 
 		</LinearLayout>
 
 		<View
-			android:layout_width="40dp"
+			android:layout_width="62dp"
 			android:layout_height="1dp" />
 
 		<LinearLayout
@@ -107,30 +107,30 @@
 			android:clipToOutline="true"
 			android:foreground="?attr/selectableItemBackgroundBorderless"
 			android:background="@drawable/bg_zircon_round"
-			android:paddingVertical="90dp">
+			android:paddingVertical="140dp">
 
 			<ImageView
-				android:layout_width="wrap_content"
-				android:layout_height="wrap_content"
+				android:layout_width="376dp"
+				android:layout_height="376dp"
 				android:src="@drawable/user_circle"/>
 
 			<TextView
 				android:layout_width="wrap_content"
 				android:layout_height="wrap_content"
-				android:layout_marginTop="36dp"
+				android:layout_marginTop="56dp"
 				android:text="센터에 등록된 회원이라면"
 				android:fontFamily="@font/pretendard"
-				android:textSize="24sp"
+				android:textSize="38sp"
 				android:textFontWeight="500"
 				android:textColor="#6B7280"/>
 
 			<TextView
 				android:layout_width="wrap_content"
 				android:layout_height="wrap_content"
-				android:layout_marginTop="8dp"
+				android:layout_marginTop="12dp"
 				android:text="회원 인증"
 				android:fontFamily="@font/pretendard"
-				android:textSize="56sp"
+				android:textSize="88sp"
 				android:textStyle="bold"
 				android:textColor="#111827"/>
 
