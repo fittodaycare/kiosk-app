@@ -10,9 +10,18 @@ public class Ticket {
     @Json(name="cp_namee")
     public String name;
 
+    @Json(name="cp_prod_comment")
+    public String comment;
+
     @Json(name="cp_sell_price")
     public int price;
 
     @Json(name="cp_cover_image_url")
     public String coverImageUrl;
+
+    @Json(name="cp_period_type_cd")
+    public String periodType;
+
+    @Json(name="cp_period_cnt")
+    public int periodCount;
 }

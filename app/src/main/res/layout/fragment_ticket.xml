@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:orientation="vertical"
+	android:clickable="true"
+	android:focusable="true"
+	android:paddingHorizontal="100dp"
+	android:background="@color/white"
+	tools:context=".fragment.TicketFragment">
+
+	<TextView
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="188dp"
+		android:text="이용권의 옵션을 선택하신 후\n결제를 진행해주세요."
+		android:fontFamily="@font/pretendard"
+		android:textSize="88sp"
+		android:textColor="#111827"/>
+
+	<RelativeLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="125dp">
+
+		<ImageView
+			android:id="@+id/thumbnail"
+			android:layout_width="464dp"
+			android:layout_height="wrap_content"
+			android:layout_marginEnd="62dp"
+			android:layout_alignTop="@id/name"
+			android:layout_alignBottom="@id/desc"
+			android:clipToOutline="true"
+			android:scaleType="centerCrop"
+			android:background="@drawable/bg_thumbnail" />
+
+		<TextView
+			android:id="@+id/name"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_toEndOf="@id/thumbnail"
+			android:paddingTop="24dp"
+			android:lines="1"
+			android:minLines="1"
+			android:ellipsize="end"
+			android:fontFamily="@font/pretendard"
+			android:textFontWeight="600"
+			android:textColor="#0078F4"
+			android:textSize="66sp"
+			tools:text="[그룹레슨]모닝레슨 패키지 3개월" />
+
+		<TextView
+			android:id="@+id/desc"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_below="@id/name"
+			android:layout_toEndOf="@id/thumbnail"
+			android:layout_marginTop="38dp"
+			android:paddingBottom="24dp"
+			android:lines="2"
+			android:minLines="2"
+			android:ellipsize="end"
+			android:fontFamily="@font/pretendard"
+			android:textColor="#6B7280"
+			android:textSize="56sp"
+			tools:text="이용권 설명이 있는 경우 들어갑니다.\n이용권 설명이 있는 경우 들어갑니다." />
+
+	</RelativeLayout>
+
+	<TextView
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="88dp"
+		android:text="이용권 시작일"
+		android:fontFamily="@font/pretendard"
+		android:textSize="50sp"
+		android:textColor="#6B7280"/>
+
+	<LinearLayout
+		android:id="@+id/calendar"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:orientation="horizontal"
+		android:layout_marginTop="25dp"
+		android:gravity="center_vertical"
+		android:clickable="true"
+		android:focusable="true"
+		android:foreground="?attr/selectableItemBackground"
+		android:paddingHorizontal="62dp"
+		android:background="@drawable/bg_input">
+
+		<TextView
+			android:id="@+id/start_date"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:layout_weight="1"
+			android:fontFamily="@font/pretendard"
+			android:textColor="#6B7280"
+			android:textSize="75sp"
+			tools:text="26.01.23(금)" />
+
+		<ImageView
+			android:layout_width="125dp"
+			android:layout_height="125dp"
+			android:layout_marginVertical="30dp"
+			android:src="@drawable/calendar" />
+
+	</LinearLayout>
+
+	<TextView
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="88dp"
+		android:text="이용권 종료일"
+		android:fontFamily="@font/pretendard"
+		android:textSize="50sp"
+		android:textColor="#6B7280"/>
+
+	<TextView
+		android:id="@+id/end_date"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="25dp"
+		android:background="@drawable/bg_input_disable"
+		android:paddingHorizontal="62dp"
+		android:paddingVertical="50dp"
+		android:fontFamily="@font/pretendard"
+		android:textColor="#6B7280"
+		android:textSize="75sp"
+		tools:text="26.01.23(금)" />
+
+	<CheckBox
+		android:id="@+id/agree_terms"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="150dp"
+		android:fontFamily="@font/pretendard"
+		android:textSize="50sp"
+		android:textColor="#6B7280"
+		android:text="@string/agree_terms" />
+
+	<View
+		android:layout_width="match_parent"
+		android:layout_height="0dp"
+		android:layout_weight="1" />
+
+	<LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:orientation="horizontal"
+		android:gravity="center_vertical">
+
+		<TextView
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:layout_weight="1"
+			android:fontFamily="@font/pretendard"
+			android:textSize="50sp"
+			android:textColor="#6B7280"
+			android:text="결제할 금액" />
+
+		<TextView
+			android:id="@+id/price"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:fontFamily="@font/pretendard"
+			android:textFontWeight="600"
+			android:textSize="88sp"
+			android:textColor="#111827"
+			tools:text="480,000원" />
+
+	</LinearLayout>
+
+	<TextView
+		android:id="@+id/submit"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="100dp"
+		android:layout_marginBottom="125dp"
+		android:paddingVertical="72dp"
+		android:gravity="center"
+		android:clickable="true"
+		android:focusable="true"
+		android:clipToOutline="true"
+		android:foreground="?attr/selectableItemBackground"
+		android:background="@drawable/bg_submit_round"
+		android:text="결제하기"
+		android:fontFamily="@font/pretendard"
+		android:textFontWeight="600"
+		android:textSize="88sp"
+		android:textColor="@color/white"/>
+
+</LinearLayout>

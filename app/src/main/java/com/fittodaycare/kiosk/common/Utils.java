@@ -22,6 +22,8 @@ import com.squareup.moshi.JsonAdapter;
 import com.squareup.moshi.Moshi;
 
 import java.io.IOException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 
 import okhttp3.ResponseBody;
 import retrofit2.Response;
@@ -77,6 +79,14 @@ public class Utils {
 
 		// 가운데 번호 마스킹
 		return formatted.replaceAll("-(\\d+)-", "-****-");
+	}
+
+	@NonNull
+	public static String formatDate(Date date, String pattern) {
+		if (date == null) return "";
+
+		SimpleDateFormat sdf = new SimpleDateFormat(pattern);
+		return sdf.format(date);
 	}
 
 	public static String getDeviceId(@NonNull Context context) {
