@@ -17,7 +17,7 @@
 		android:text="회원정보를 확인 후 본인이\n맞다면 다음 버튼을 눌러주세요."
 		android:fontFamily="@font/pretendard"
 		android:textSize="88sp"
-		android:textColor="#111827"/>
+		android:textColor="@color/ebony"/>
 
 	<TextView
 		android:id="@+id/info"
@@ -25,7 +25,7 @@
 		android:layout_height="wrap_content"
 		android:layout_marginTop="112dp"
 		android:fontFamily="@font/pretendard"
-		android:textColor="#6B7280"
+		android:textColor="@color/pale_sky"
 		android:textSize="75sp"
 		android:text="・김*윤 (010-****-7935)" />
 

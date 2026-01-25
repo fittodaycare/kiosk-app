@@ -11,7 +11,7 @@
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
 		android:paddingVertical="50dp"
-		android:background="#222222"
+		android:background="@color/mine_shaft"
 		android:text="핏투데이 피트니스"
 		android:fontFamily="@font/pretendard"
 		android:textSize="75sp"
@@ -30,7 +30,7 @@
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
 		android:orientation="horizontal"
-		android:background="#222222">
+		android:background="@color/mine_shaft">
 
 		<LinearLayout
 			android:id="@+id/back"

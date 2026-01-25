@@ -27,7 +27,7 @@
 		android:fontFamily="@font/pretendard"
 		android:textSize="62sp"
 		android:textFontWeight="500"
-		android:textColor="#111827"/>
+		android:textColor="@color/ebony"/>
 
 	<TextView
 		android:id="@+id/subtitle"
@@ -41,7 +41,7 @@
 		android:text="센터에서 적은 한마디가 노출됩니다. 문구 길이 최대 N자까지 허용 가능합니다."
 		android:fontFamily="@font/pretendard"
 		android:textSize="50sp"
-		android:textColor="#6B7280"/>
+		android:textColor="@color/pale_sky"/>
 
 	<LinearLayout
 		android:layout_width="match_parent"
@@ -77,7 +77,7 @@
 				android:fontFamily="@font/pretendard"
 				android:textSize="38sp"
 				android:textFontWeight="500"
-				android:textColor="#6B7280"/>
+				android:textColor="@color/pale_sky"/>
 
 			<TextView
 				android:layout_width="wrap_content"
@@ -87,7 +87,7 @@
 				android:fontFamily="@font/pretendard"
 				android:textSize="88sp"
 				android:textStyle="bold"
-				android:textColor="#111827"/>
+				android:textColor="@color/ebony"/>
 
 		</LinearLayout>
 
@@ -122,7 +122,7 @@
 				android:fontFamily="@font/pretendard"
 				android:textSize="38sp"
 				android:textFontWeight="500"
-				android:textColor="#6B7280"/>
+				android:textColor="@color/pale_sky"/>
 
 			<TextView
 				android:layout_width="wrap_content"
@@ -132,7 +132,7 @@
 				android:fontFamily="@font/pretendard"
 				android:textSize="88sp"
 				android:textStyle="bold"
-				android:textColor="#111827"/>
+				android:textColor="@color/ebony"/>
 
 		</LinearLayout>
 

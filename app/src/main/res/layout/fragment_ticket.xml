@@ -17,7 +17,7 @@
 		android:text="이용권의 옵션을 선택하신 후\n결제를 진행해주세요."
 		android:fontFamily="@font/pretendard"
 		android:textSize="88sp"
-		android:textColor="#111827"/>
+		android:textColor="@color/ebony"/>
 
 	<RelativeLayout
 		android:layout_width="match_parent"
@@ -62,7 +62,7 @@
 			android:minLines="2"
 			android:ellipsize="end"
 			android:fontFamily="@font/pretendard"
-			android:textColor="#6B7280"
+			android:textColor="@color/pale_sky"
 			android:textSize="56sp"
 			tools:text="이용권 설명이 있는 경우 들어갑니다.\n이용권 설명이 있는 경우 들어갑니다." />
 
@@ -75,7 +75,7 @@
 		android:text="이용권 시작일"
 		android:fontFamily="@font/pretendard"
 		android:textSize="50sp"
-		android:textColor="#6B7280"/>
+		android:textColor="@color/pale_sky"/>
 
 	<LinearLayout
 		android:id="@+id/calendar"
@@ -96,7 +96,7 @@
 			android:layout_height="wrap_content"
 			android:layout_weight="1"
 			android:fontFamily="@font/pretendard"
-			android:textColor="#6B7280"
+			android:textColor="@color/pale_sky"
 			android:textSize="75sp"
 			tools:text="26.01.23(금)" />
 
@@ -115,7 +115,7 @@
 		android:text="이용권 종료일"
 		android:fontFamily="@font/pretendard"
 		android:textSize="50sp"
-		android:textColor="#6B7280"/>
+		android:textColor="@color/pale_sky"/>
 
 	<TextView
 		android:id="@+id/end_date"
@@ -126,7 +126,7 @@
 		android:paddingHorizontal="62dp"
 		android:paddingVertical="50dp"
 		android:fontFamily="@font/pretendard"
-		android:textColor="#6B7280"
+		android:textColor="@color/pale_sky"
 		android:textSize="75sp"
 		tools:text="26.01.23(금)" />
 
@@ -137,7 +137,7 @@
 		android:layout_marginTop="150dp"
 		android:fontFamily="@font/pretendard"
 		android:textSize="50sp"
-		android:textColor="#6B7280"
+		android:textColor="@color/pale_sky"
 		android:text="@string/agree_terms" />
 
 	<View
@@ -157,7 +157,7 @@
 			android:layout_weight="1"
 			android:fontFamily="@font/pretendard"
 			android:textSize="50sp"
-			android:textColor="#6B7280"
+			android:textColor="@color/pale_sky"
 			android:text="결제할 금액" />
 
 		<TextView
@@ -167,7 +167,7 @@
 			android:fontFamily="@font/pretendard"
 			android:textFontWeight="600"
 			android:textSize="88sp"
-			android:textColor="#111827"
+			android:textColor="@color/ebony"
 			tools:text="480,000원" />
 
 	</LinearLayout>

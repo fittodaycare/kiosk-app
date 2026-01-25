@@ -17,7 +17,7 @@
 		android:text="회원으로 등록되어 있는\n휴대전화 번호를 입력해주세요."
 		android:fontFamily="@font/pretendard"
 		android:textSize="88sp"
-		android:textColor="#111827"/>
+		android:textColor="@color/ebony"/>
 
 	<TextView
 		android:id="@+id/phone_number"
@@ -30,7 +30,7 @@
 		android:fontFamily="@font/pretendard"
 		android:textFontWeight="500"
 		android:textSize="75sp"
-		android:textColor="#111827"
+		android:textColor="@color/ebony"
 		android:text="010-"
 		tools:text="010-0000-0000"/>
 
@@ -63,7 +63,7 @@
 				android:fontFamily="@font/pretendard"
 				android:textFontWeight="500"
 				android:textSize="100sp"
-				android:textColor="#111827"
+				android:textColor="@color/ebony"
 				android:text="1"/>
 
 			<View
@@ -81,7 +81,7 @@
 				android:fontFamily="@font/pretendard"
 				android:textFontWeight="500"
 				android:textSize="100sp"
-				android:textColor="#111827"
+				android:textColor="@color/ebony"
 				android:text="2"/>
 
 			<View
@@ -99,7 +99,7 @@
 				android:fontFamily="@font/pretendard"
 				android:textFontWeight="500"
 				android:textSize="100sp"
-				android:textColor="#111827"
+				android:textColor="@color/ebony"
 				android:text="3"/>
 
 		</LinearLayout>
@@ -124,7 +124,7 @@
 				android:fontFamily="@font/pretendard"
 				android:textFontWeight="500"
 				android:textSize="100sp"
-				android:textColor="#111827"
+				android:textColor="@color/ebony"
 				android:text="4"/>
 
 			<View
@@ -142,7 +142,7 @@
 				android:fontFamily="@font/pretendard"
 				android:textFontWeight="500"
 				android:textSize="100sp"
-				android:textColor="#111827"
+				android:textColor="@color/ebony"
 				android:text="5"/>
 
 			<View
@@ -160,7 +160,7 @@
 				android:fontFamily="@font/pretendard"
 				android:textFontWeight="500"
 				android:textSize="100sp"
-				android:textColor="#111827"
+				android:textColor="@color/ebony"
 				android:text="6"/>
 
 		</LinearLayout>
@@ -185,7 +185,7 @@
 				android:fontFamily="@font/pretendard"
 				android:textFontWeight="500"
 				android:textSize="100sp"
-				android:textColor="#111827"
+				android:textColor="@color/ebony"
 				android:text="7"/>
 
 			<View
@@ -203,7 +203,7 @@
 				android:fontFamily="@font/pretendard"
 				android:textFontWeight="500"
 				android:textSize="100sp"
-				android:textColor="#111827"
+				android:textColor="@color/ebony"
 				android:text="8"/>
 
 			<View
@@ -221,7 +221,7 @@
 				android:fontFamily="@font/pretendard"
 				android:textFontWeight="500"
 				android:textSize="100sp"
-				android:textColor="#111827"
+				android:textColor="@color/ebony"
 				android:text="9"/>
 
 		</LinearLayout>
@@ -247,7 +247,7 @@
 				android:fontFamily="@font/pretendard"
 				android:textFontWeight="500"
 				android:textSize="100sp"
-				android:textColor="#111827"
+				android:textColor="@color/ebony"
 				android:text="010"/>
 
 			<View
@@ -265,7 +265,7 @@
 				android:fontFamily="@font/pretendard"
 				android:textFontWeight="500"
 				android:textSize="100sp"
-				android:textColor="#111827"
+				android:textColor="@color/ebony"
 				android:text="0"/>
 
 			<View

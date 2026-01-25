@@ -17,7 +17,7 @@
 		android:text="원활한 서비스 이용을 위해\n휴대전화 번호를 인증해주세요."
 		android:fontFamily="@font/pretendard"
 		android:textSize="88sp"
-		android:textColor="#111827"/>
+		android:textColor="@color/ebony"/>
 
 	<TextView
 		android:layout_width="wrap_content"
@@ -26,7 +26,7 @@
 		android:text="이름"
 		android:fontFamily="@font/pretendard"
 		android:textSize="50sp"
-		android:textColor="#6B7280"/>
+		android:textColor="@color/pale_sky"/>
 
 	<EditText
 		android:id="@+id/name"
@@ -38,7 +38,7 @@
 		android:background="@drawable/bg_input"
 		android:inputType="textPersonName"
 		android:textSize="75sp"
-		android:textColor="#111827"
+		android:textColor="@color/ebony"
 		android:hint="홍길동"
 		android:textColorHint="#33000001"/>
 
@@ -49,7 +49,7 @@
 		android:text="휴대전화 번호"
 		android:fontFamily="@font/pretendard"
 		android:textSize="50sp"
-		android:textColor="#6B7280"/>
+		android:textColor="@color/pale_sky"/>
 
 	<EditText
 		android:id="@+id/phone_number"
@@ -61,7 +61,7 @@
 		android:background="@drawable/bg_input"
 		android:inputType="phone"
 		android:textSize="75sp"
-		android:textColor="#111827"
+		android:textColor="@color/ebony"
 		android:hint="010-0000-0000"
 		android:textColorHint="#33000001"/>
 
@@ -80,7 +80,7 @@
 			android:text="인증번호"
 			android:fontFamily="@font/pretendard"
 			android:textSize="50sp"
-			android:textColor="#6B7280"/>
+			android:textColor="@color/pale_sky"/>
 
 		<LinearLayout
 			android:layout_width="match_parent"
@@ -101,7 +101,7 @@
 				android:inputType="number"
 				android:maxLength="7"
 				android:textSize="75sp"
-				android:textColor="#111827" />
+				android:textColor="@color/ebony" />
 
 			<TextView
 				android:id="@+id/timer"
@@ -139,7 +139,7 @@
 			android:layout_marginTop="150dp"
 			android:fontFamily="@font/pretendard"
 			android:textSize="50sp"
-			android:textColor="#6B7280"
+			android:textColor="@color/pale_sky"
 			android:text="@string/agree_privacy"
 			android:visibility="gone"
 			tools:visibility="visible" />

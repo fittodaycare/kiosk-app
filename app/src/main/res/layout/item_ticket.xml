@@ -24,7 +24,7 @@
 		android:fontFamily="@font/pretendard"
 		android:textFontWeight="600"
 		android:textSize="50sp"
-		android:textColor="#111827"
+		android:textColor="@color/ebony"
 		tools:text="이용권명"/>
 
 	<TextView
@@ -34,7 +34,7 @@
 		android:layout_marginTop="12dp"
 		android:fontFamily="@font/pretendard"
 		android:textSize="38sp"
-		android:textColor="#6B7280"
+		android:textColor="@color/pale_sky"
 		tools:text="50,000원"/>
 
 </LinearLayout>

@@ -19,7 +19,7 @@
 		app:tabIndicatorColor="#0078F4"
 		app:tabIndicatorFullWidth="false"
 		app:tabRippleColor="@null"
-		app:tabTextColor="#6B7280"
+		app:tabTextColor="@color/pale_sky"
 		app:tabSelectedTextColor="#0078F4"
 		app:tabTextAppearance="@style/TabTextStyle"
 		app:tabSelectedTextAppearance="@style/TabSelectedTextStyle" />
@@ -67,7 +67,7 @@
 				android:layout_marginRight="38dp"
 				android:fontFamily="@font/pretendard"
 				android:textSize="50sp"
-				android:textColor="#6B7280"
+				android:textColor="@color/pale_sky"
 				android:text="이전" />
 
 		</LinearLayout>
@@ -78,7 +78,7 @@
 			android:layout_height="wrap_content"
 			android:fontFamily="@font/pretendard"
 			android:textSize="50sp"
-			android:textColor="#111827"
+			android:textColor="@color/ebony"
 			android:text="0/0"/>
 
 		<LinearLayout
@@ -98,7 +98,7 @@
 				android:layout_marginRight="12dp"
 				android:fontFamily="@font/pretendard"
 				android:textSize="50sp"
-				android:textColor="#6B7280"
+				android:textColor="@color/pale_sky"
 				android:text="다음" />
 
 			<ImageView
