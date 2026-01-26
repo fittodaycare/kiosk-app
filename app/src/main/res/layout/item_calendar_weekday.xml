@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:layout_width="0dp"
+	android:layout_height="match_parent"
+	android:layout_weight="1"
+	android:gravity="center"
+	android:textColor="@color/ebony"
+	android:fontFamily="@font/pretendard"
+	android:textFontWeight="600"
+	android:textSize="75sp"
+	tools:text="일" />

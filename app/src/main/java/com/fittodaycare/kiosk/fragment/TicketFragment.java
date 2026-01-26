@@ -1,14 +1,22 @@
 package com.fittodaycare.kiosk.fragment;
 
+import android.app.DatePickerDialog;
+import android.app.Dialog;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
 import android.widget.CheckBox;
+import android.widget.DatePicker;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -16,11 +24,30 @@ import android.widget.Toast;
 import com.bumptech.glide.Glide;
 import com.fittodaycare.kiosk.R;
 import com.fittodaycare.kiosk.common.Utils;
+import com.fittodaycare.kiosk.network.ApiClient;
+import com.fittodaycare.kiosk.network.ApiInterface;
 import com.fittodaycare.kiosk.network.model.Ticket;
+import com.fittodaycare.kiosk.storage.PreferencesManager;
+import com.kizitonwose.calendar.core.CalendarDay;
+import com.kizitonwose.calendar.core.CalendarMonth;
+import com.kizitonwose.calendar.core.DayPosition;
+import com.kizitonwose.calendar.view.CalendarView;
+import com.kizitonwose.calendar.view.MonthDayBinder;
+import com.kizitonwose.calendar.view.MonthHeaderFooterBinder;
+import com.kizitonwose.calendar.view.ViewContainer;
 
 import java.text.NumberFormat;
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.YearMonth;
+import java.time.ZoneId;
+import java.time.format.TextStyle;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.Locale;
+
+import kotlin.Unit;
+import kotlin.jvm.functions.Function1;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -38,6 +65,9 @@ public class TicketFragment extends Fragment {
 	private static final String ARG_TICKET_PERIOD_TYPE = "ticket_period_type";
 	private static final String ARG_TICKET_PERIOD_COUNT = "ticket_period_count";
 
+	ApiInterface apiInterface;
+	PreferencesManager prefsManager;
+
 	private int memberId;
 	private int ticketId;
 	private int price;
@@ -47,10 +77,34 @@ public class TicketFragment extends Fragment {
 	private String periodType;
 	private int periodCount;
 
-	TextView descView;
+	String transactionNo;	// 거래일련번호
+
+	Date startDate;
+	Date endDate;
+
+	YearMonth currentYearMonth;
+	LocalDate selectedDate;
+
 	TextView startDateView;
 	TextView endDateView;
 	CheckBox agreeTermsView;
+
+	ActivityResultLauncher<Intent> paymentLauncher = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
+		Intent resultIntent = result.getData();
+		if (resultIntent == null) return;
+
+		String byActive = resultIntent.getStringExtra("rtn_byActive");
+		String ledCode = resultIntent.getStringExtra("rtn_LEDCode");
+		String serverMsg1 = resultIntent.getStringExtra("rtn_ServerMsg1");
+
+		if (result.getResultCode() == 1) {
+			if (byActive.equals("OutSideAppr")) {
+			}
+		} else {
+			if (byActive.equals("OutSideAppr")) {
+			}
+		}
+	});
 
 	public TicketFragment() {
 		// Required empty public constructor
@@ -62,9 +116,8 @@ public class TicketFragment extends Fragment {
 	 *
 	 * @return A new instance of fragment TicketFragment.
 	 */
-	// TODO: Rename and change types and number of parameters
 	@NonNull
-	public static TicketFragment newInstance(int memberId, Ticket ticket) {
+	public static TicketFragment newInstance(int memberId, @NonNull Ticket ticket) {
 		TicketFragment fragment = new TicketFragment();
 
 		Bundle args = new Bundle();
@@ -94,6 +147,9 @@ public class TicketFragment extends Fragment {
 			periodType = getArguments().getString(ARG_TICKET_PERIOD_TYPE);
 			periodCount = getArguments().getInt(ARG_TICKET_PERIOD_COUNT);
 		}
+
+		apiInterface = ApiClient.getClient(getContext()).create(ApiInterface.class);
+		prefsManager = PreferencesManager.getInstance(getContext());
 	}
 
 	@Override
@@ -113,10 +169,18 @@ public class TicketFragment extends Fragment {
 		((TextView) view.findViewById(R.id.name)).setText(ticketName);
 		((TextView) view.findViewById(R.id.desc)).setText(comment);
 
+		view.findViewById(R.id.calendar).setOnClickListener(new View.OnClickListener() {
+			@Override
+			public void onClick(View view) {
+				showDatePicker();
+			}
+		});
+
 		startDateView = view.findViewById(R.id.start_date);
 		endDateView = view.findViewById(R.id.end_date);
 
-		showDate(new Date());
+		startDate = new Date();
+		showDate();
 
 		agreeTermsView = view.findViewById(R.id.agree_terms);
 
@@ -129,18 +193,157 @@ public class TicketFragment extends Fragment {
 			public void onClick(View view) {
 				if (!verifyInput()) return;
 
+				startPayment();
 			}
 		});
 	}
 
-	private void showDate(Date startDate) {
+	private void showDate() {
 		startDateView.setText(Utils.formatDate(startDate, "yy.MM.dd(E)"));
 
 		Calendar cldr = Calendar.getInstance();
 		cldr.setTime(startDate);
 		cldr.add(periodType.equals("M") ? Calendar.MONTH : Calendar.DATE, periodCount);
 
-		endDateView.setText(Utils.formatDate(cldr.getTime(), "yy.MM.dd(E)"));
+		endDate = cldr.getTime();
+
+		endDateView.setText(Utils.formatDate(endDate, "yy.MM.dd(E)"));
+	}
+
+	private void showDatePicker() {
+		selectedDate = startDate.toInstant()
+			.atZone(ZoneId.systemDefault())
+			.toLocalDate();
+
+		Dialog dialog = new Dialog(getContext());
+		dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+		dialog.setContentView(R.layout.dialog_date_picker);
+
+		TextView yearMonthView = dialog.findViewById(R.id.year_month);
+		yearMonthView.setText(Utils.formatDate(startDate, "yyyy년 MM월"));
+
+		dialog.findViewById(R.id.close).setOnClickListener(new View.OnClickListener() {
+			@Override
+			public void onClick(View view) {
+				dialog.dismiss();
+			}
+		});
+
+		// 확인
+		dialog.findViewById(R.id.ok).setOnClickListener(new View.OnClickListener() {
+			@Override
+			public void onClick(View view) {
+				startDate = Date.from(selectedDate.atStartOfDay(ZoneId.systemDefault()).toInstant());
+
+				showDate();
+
+				dialog.dismiss();
+			}
+		});
+
+		CalendarView calendarView = dialog.findViewById(R.id.calendar);
+
+		calendarView.setDayBinder(new MonthDayBinder<DayViewContainer>() {
+			@NonNull
+			@Override
+			public DayViewContainer create(@NonNull View view) {
+				return new DayViewContainer(view);
+			}
+
+			@Override
+			public void bind(@NonNull DayViewContainer container, CalendarDay calendarDay) {
+				container.dayView.setOnClickListener(new View.OnClickListener() {
+					@Override
+					public void onClick(View view) {
+						if (calendarDay.getPosition() != DayPosition.MonthDate) return;
+
+						LocalDate beforeDate = selectedDate;
+						selectedDate = calendarDay.getDate();
+
+						calendarView.notifyDateChanged(selectedDate);
+						calendarView.notifyDateChanged(beforeDate);
+					}
+				});
+
+				container.dayView.setText(String.valueOf(calendarDay.getDate().getDayOfMonth()));
+
+				int colorResId;
+				if (calendarDay.getPosition() == DayPosition.MonthDate) {
+					if (calendarDay.getDate().isEqual(selectedDate)) {
+						colorResId = R.color.white;
+
+						container.dayView.setBackgroundResource(R.drawable.bg_day_selected);
+					} else {
+						colorResId = calendarDay.getDate().getDayOfWeek() == DayOfWeek.SUNDAY
+							? R.color.flamingo : R.color.ebony;
+
+						container.dayView.setBackground(null);
+					}
+				} else {
+					colorResId = R.color.gray_chateau;
+				}
+				container.dayView.setTextColor(getResources().getColor(colorResId));
+			}
+		});
+		calendarView.setMonthHeaderBinder(new MonthHeaderFooterBinder<MonthViewContainer>() {
+			@NonNull
+			@Override
+			public MonthViewContainer create(@NonNull View view) {
+				return new MonthViewContainer(view);
+			}
+
+			@Override
+			public void bind(@NonNull MonthViewContainer container, CalendarMonth calendarMonth) {
+				if (container.weekDayContainer.getTag() == null) {
+					container.weekDayContainer.setTag(calendarMonth.getYearMonth());
+
+					for (int i = 0; i < container.weekDayContainer.getChildCount(); i++) {
+						TextView weekDayView = (TextView) container.weekDayContainer.getChildAt(i);
+
+						weekDayView.setText(DayOfWeek.values()[(i + 6) % 7].getDisplayName(TextStyle.SHORT, Locale.KOREAN));
+					}
+				}
+			}
+		});
+
+		calendarView.setMonthScrollListener(new Function1<CalendarMonth, Unit>() {
+			@Override
+			public Unit invoke(CalendarMonth calendarMonth) {
+				currentYearMonth = calendarMonth.getYearMonth();
+
+				yearMonthView.setText(currentYearMonth.getYear() + "년 " + currentYearMonth.getMonthValue() + "월");
+
+				return null;
+			}
+		});
+
+		calendarView.setup(YearMonth.now(), YearMonth.now().plusMonths(12), DayOfWeek.SUNDAY);
+
+		currentYearMonth = YearMonth.from(selectedDate);
+		calendarView.scrollToMonth(currentYearMonth);
+
+		// 이전
+		dialog.findViewById(R.id.prev).setOnClickListener(new View.OnClickListener() {
+			@Override
+			public void onClick(View view) {
+				calendarView.scrollToMonth(currentYearMonth.minusMonths(1));
+			}
+		});
+		// 다음
+		dialog.findViewById(R.id.next).setOnClickListener(new View.OnClickListener() {
+			@Override
+			public void onClick(View view) {
+				calendarView.scrollToMonth(currentYearMonth.plusMonths(1));
+			}
+		});
+
+		Window window = dialog.getWindow();
+		window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+		window.setBackgroundDrawableResource(android.R.color.transparent);
+
+		Utils.hideSystemBar(window);
+
+		dialog.show();
 	}
 
 	private boolean verifyInput() {
@@ -151,4 +354,50 @@ public class TicketFragment extends Fragment {
 
 		return true;
 	}
+
+	private void startPayment() {
+		try {
+			Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("newvpos_app://vpos_auth_activity"));
+			intent.putExtra("byActive", "OutSideAppr");
+			intent.putExtra("byTran", "S0");			// 거래구분 - 신용승인
+			intent.putExtra("byTID", prefsManager.getVanTid());	// 단말기번호
+			intent.putExtra("byInstall", "00");		// 할부개월 - 일시불
+			intent.putExtra("byAmt", String.valueOf(price));	// 승인금액
+			transactionNo = Utils.formatDate(new Date(), "HHmmss");
+			intent.putExtra("byTranSerial", transactionNo);	// 거래일련번호
+			intent.putExtra("byTaxAmt", "");			// 세금
+			intent.putExtra("bySfeeAmt", "");			// 봉사료
+			intent.putExtra("byFreeAmt", "");			// 비과세
+			intent.putExtra("bySeumGbun", "  ");		// 세움거래구분
+			intent.putExtra("byPrintBill", "Y");		// 코밴향 영수증 출력여부
+
+			paymentLauncher.launch(intent);
+		} catch (Exception e) {
+			Toast.makeText(getContext(), e.getMessage(), Toast.LENGTH_LONG).show();
+		}
+	}
+
+	class DayViewContainer extends ViewContainer {
+
+		TextView dayView;
+
+		public DayViewContainer(@NonNull View view) {
+			super(view);
+
+			dayView = (TextView) view;
+		}
+	}
+
+	class MonthViewContainer extends ViewContainer {
+
+		ViewGroup weekDayContainer;
+
+		public MonthViewContainer(@NonNull View view) {
+			super(view);
+
+			weekDayContainer = (ViewGroup) view;
+		}
+	}
+
+
 }

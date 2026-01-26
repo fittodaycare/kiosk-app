@@ -15,6 +15,9 @@ public class ConfigResponse {
     @Json(name="subtitle")
     public String subtitle;
 
+    @Json(name="vanTid")
+    public String vanTid;
+
     @Json(name="updatedAt")
     public Date updatedAt;
 }

@@ -10,7 +10,7 @@ android {
 
   defaultConfig {
     applicationId = "com.fittodaycare.kiosk"
-    minSdk = 24
+    minSdk = 26
     targetSdk = 36
     versionCode = 1
     versionName = "1.0"
@@ -45,6 +45,7 @@ dependencies {
   implementation(libs.logging.interceptor)
   implementation(libs.glide)
   implementation(libs.moshi.adapters)
+  implementation(libs.view)
   annotationProcessor(libs.compiler)
   testImplementation(libs.junit)
   androidTestImplementation(libs.ext.junit)

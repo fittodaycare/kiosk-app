@@ -24,6 +24,7 @@ public class PreferencesManager {
     static final String KEY_COVER_URL = "cover_url";
     static final String KEY_HEADLINE = "headline";
     static final String KEY_SUBTITLE = "subtitle";
+    static final String KEY_VAN_TID = "van_tid";
     static final String KEY_CONFIG_UPDATE_AT = "config_update_at";
 
     private PreferencesManager(@NonNull Context context) {
@@ -73,6 +74,7 @@ public class PreferencesManager {
             .putString(KEY_COVER_URL, config.coverImageUrl)
             .putString(KEY_HEADLINE, config.headline)
             .putString(KEY_SUBTITLE, config.subtitle)
+            .putString(KEY_VAN_TID, config.vanTid)
             .putLong(KEY_CONFIG_UPDATE_AT, config.updatedAt.getTime())
             .apply();
     }
@@ -87,6 +89,10 @@ public class PreferencesManager {
 
     public String getSubtitle() {
         return prefs.getString(KEY_SUBTITLE, null);
+    }
+
+    public String getVanTid() {
+        return prefs.getString(KEY_VAN_TID, null);
     }
 
     public long getConfigUpdateAt() {

@@ -13,6 +13,7 @@ loggingInterceptor = "5.3.2"
 glide = "5.0.5"
 compiler = "5.0.5"
 moshiAdapters = "1.15.2"
+view = "2.7.0"
 
 [libraries]
 junit = { group = "junit", name = "junit", version.ref = "junit" }
@@ -28,6 +29,7 @@ logging-interceptor = { group = "com.squareup.okhttp3", name = "logging-intercep
 glide = { group = "com.github.bumptech.glide", name = "glide", version.ref = "glide" }
 compiler = { group = "com.github.bumptech.glide", name = "compiler", version.ref = "compiler" }
 moshi-adapters = { group = "com.squareup.moshi", name = "moshi-adapters", version.ref = "moshiAdapters" }
+view = { group = "com.kizitonwose.calendar", name = "view", version.ref = "view" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

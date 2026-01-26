@@ -97,13 +97,9 @@ public class Utils {
 		if (window == null) return;
 
 		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-			WindowInsetsController controller =
-				window.getInsetsController();
+			WindowInsetsController controller = window.getInsetsController();
 			if (controller != null) {
-				controller.hide(
-					WindowInsets.Type.statusBars()
-						| WindowInsets.Type.navigationBars()
-				);
+				controller.hide(WindowInsets.Type.statusBars() | WindowInsets.Type.navigationBars());
 			}
 		} else {
 			window.getDecorView().setSystemUiVisibility(

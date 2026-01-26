@@ -21,7 +21,6 @@ import com.fittodaycare.kiosk.R;
 import com.fittodaycare.kiosk.common.Utils;
 import com.fittodaycare.kiosk.network.ApiClient;
 import com.fittodaycare.kiosk.network.ApiInterface;
-import com.fittodaycare.kiosk.network.model.AvailableResponse;
 import com.fittodaycare.kiosk.network.model.ErrorResponse;
 import com.fittodaycare.kiosk.network.model.SignupResponse;
 

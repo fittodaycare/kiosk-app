@@ -1,7 +1,6 @@
 package com.fittodaycare.kiosk.network;
 
 import com.fittodaycare.kiosk.network.model.AuthResponse;
-import com.fittodaycare.kiosk.network.model.AvailableResponse;
 import com.fittodaycare.kiosk.network.model.ConfigResponse;
 import com.fittodaycare.kiosk.network.model.MemberResponse;
 import com.fittodaycare.kiosk.network.model.SignupResponse;

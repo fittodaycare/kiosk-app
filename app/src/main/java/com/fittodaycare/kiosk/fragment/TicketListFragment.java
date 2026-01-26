@@ -53,6 +53,8 @@ public class TicketListFragment extends Fragment {
 
 	ApiInterface apiInterface;
 
+	Call<TicketResponse> ticketCall;
+
 	private TicketAdapter ticketAdapter;
 	private TextView pageView;
 
@@ -182,6 +184,8 @@ public class TicketListFragment extends Fragment {
 	}
 
 	private void getTickets() {
+		if (ticketCall != null) ticketCall.cancel();
+
 		if (ticketType == null) ticketType = "";
 
 		Map<String, Object> body = new HashMap<>() {{
@@ -192,32 +196,33 @@ public class TicketListFragment extends Fragment {
 			put("limit", 12);
 		}};
 
-		apiInterface.searchTicket(body)
-			.enqueue(new Callback<>() {
-				@Override
-				public void onResponse(Call<TicketResponse> call, Response<TicketResponse> response) {
-					if (!body.get("ticketType").equals(ticketType)) return;
+		ticketCall = apiInterface.searchTicket(body);
+		ticketCall.enqueue(new Callback<>() {
+			@Override
+			public void onResponse(Call<TicketResponse> call, Response<TicketResponse> response) {
+				if (!body.get("ticketType").equals(ticketType)) return;
 
-					ticketList.clear();
+				ticketList.clear();
 
-					if (response.isSuccessful()) {
-						TicketResponse ticketResponse = response.body();
+				if (response.isSuccessful()) {
+					TicketResponse ticketResponse = response.body();
 
-						ticketList.addAll(ticketResponse.items);
+					ticketList.addAll(ticketResponse.items);
 
-						totalPage = ticketResponse.pageMeta.totalPages;
-					}
-
-					ticketAdapter.notifyDataSetChanged();
-
-					updatePageView();
+					totalPage = ticketResponse.pageMeta.totalPages;
 				}
 
-				@Override
-				public void onFailure(Call<TicketResponse> call, Throwable t) {
+				ticketAdapter.notifyDataSetChanged();
+
+				updatePageView();
+			}
+
+			@Override
+			public void onFailure(Call<TicketResponse> call, Throwable t) {
+				if (!"Canceled".equals(t.getMessage()) && !"Socket closed".equals(t.getMessage())) {
 					Toast.makeText(getContext(), t.getMessage(), Toast.LENGTH_LONG).show();
 				}
-			});
+			}
+		});
 	}
-
 }
