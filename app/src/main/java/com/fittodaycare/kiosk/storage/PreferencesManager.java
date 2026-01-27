@@ -9,8 +9,6 @@ import com.fittodaycare.kiosk.network.model.ConfigResponse;
 
 public class PreferencesManager {
 
-    public static final String TAG = PreferencesManager.class.getSimpleName();
-
     private static PreferencesManager instance;
 
     private final SharedPreferences prefs;

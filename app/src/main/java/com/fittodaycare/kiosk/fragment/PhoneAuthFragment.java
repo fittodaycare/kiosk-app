@@ -1,5 +1,6 @@
 package com.fittodaycare.kiosk.fragment;
 
+import android.content.DialogInterface;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -13,6 +14,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.CheckBox;
+import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -22,10 +24,12 @@ import com.fittodaycare.kiosk.common.Utils;
 import com.fittodaycare.kiosk.network.ApiClient;
 import com.fittodaycare.kiosk.network.ApiInterface;
 import com.fittodaycare.kiosk.network.model.ErrorResponse;
+import com.fittodaycare.kiosk.network.model.PrivacyPolicy;
 import com.fittodaycare.kiosk.network.model.SignupResponse;
 
 import java.io.IOException;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import okhttp3.ResponseBody;
@@ -51,12 +55,14 @@ public class PhoneAuthFragment extends Fragment {
 	View authCodeLayout;
 	CheckBox agreeView;
 
+	String privacyPolicy = "";
+
 	boolean phoneAvailable = false;
 	boolean codeSent = false;
 
 	CountDownTimer timer;
 
-	public int memberId;
+	int memberId;
 
 	public PhoneAuthFragment() {
 		// Required empty public constructor
@@ -81,6 +87,8 @@ public class PhoneAuthFragment extends Fragment {
 		}
 
 		apiInterface = ApiClient.getClient(getContext()).create(ApiInterface.class);
+
+		getPrivacyPolicy();
 	}
 
 	@Override
@@ -125,7 +133,20 @@ public class PhoneAuthFragment extends Fragment {
 		authCodeView = view.findViewById(R.id.auth_code);
 		timerView = view.findViewById(R.id.timer);
 
+		// 개인정보수집동의
 		agreeView = view.findViewById(R.id.agree_privacy);
+		agreeView.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+			@Override
+			public void onCheckedChanged(@NonNull CompoundButton compoundButton, boolean checked) {
+				if (checked) {
+					Utils.showTermsDialog(getContext(), "개인정보수집동의", privacyPolicy, (dialog, which) -> {
+						if (which == DialogInterface.BUTTON_NEGATIVE) {
+							agreeView.setChecked(false);
+						}
+					});
+				}
+			}
+		});
 
 		// 재전송
 		view.findViewById(R.id.send).setOnClickListener(new View.OnClickListener() {
@@ -230,6 +251,23 @@ public class PhoneAuthFragment extends Fragment {
 			.add(R.id.container, TicketListFragment.newInstance(memberId))
 			.addToBackStack(null)
 			.commit();
+	}
+
+	private void getPrivacyPolicy() {
+		apiInterface.getPrivacyPolicy()
+			.enqueue(new Callback<>() {
+				@Override
+				public void onResponse(Call<List<PrivacyPolicy>> call, Response<List<PrivacyPolicy>> response) {
+					if (response.isSuccessful()) {
+						privacyPolicy = response.body().get(0).content;
+					}
+				}
+
+				@Override
+				public void onFailure(Call<List<PrivacyPolicy>> call, Throwable t) {
+					Toast.makeText(getContext(), t.getMessage(), Toast.LENGTH_LONG).show();
+				}
+			});
 	}
 
 	private void checkPhoneNumberExists() {

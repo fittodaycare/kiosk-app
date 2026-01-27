@@ -3,9 +3,11 @@ package com.fittodaycare.kiosk.network;
 import com.fittodaycare.kiosk.network.model.AuthResponse;
 import com.fittodaycare.kiosk.network.model.ConfigResponse;
 import com.fittodaycare.kiosk.network.model.MemberResponse;
+import com.fittodaycare.kiosk.network.model.PrivacyPolicy;
 import com.fittodaycare.kiosk.network.model.SignupResponse;
 import com.fittodaycare.kiosk.network.model.TicketResponse;
 
+import java.util.List;
 import java.util.Map;
 
 import okhttp3.ResponseBody;
@@ -24,6 +26,9 @@ public interface ApiInterface {
 
     @GET("center/0/kiosk/config")
     Call<ConfigResponse> getConfig();
+
+    @GET("customer-app/center/0/setting/person-info/lastest")
+    Call<List<PrivacyPolicy>> getPrivacyPolicy();
 
     @GET("center/0/customer")
     Call<MemberResponse> searchMember(@QueryMap Map<String, Object> queries);

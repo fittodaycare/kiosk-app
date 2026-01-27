@@ -1,7 +1,7 @@
 package com.fittodaycare.kiosk.fragment;
 
-import android.app.DatePickerDialog;
 import android.app.Dialog;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -16,10 +16,9 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.widget.CheckBox;
-import android.widget.DatePicker;
+import android.widget.CompoundButton;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import com.bumptech.glide.Glide;
 import com.fittodaycare.kiosk.R;
@@ -76,6 +75,8 @@ public class TicketFragment extends Fragment {
 	private String coverImageUrl;
 	private String periodType;
 	private int periodCount;
+
+	String termsService;	// 회원이용약관
 
 	String transactionNo;	// 거래일련번호
 
@@ -182,7 +183,20 @@ public class TicketFragment extends Fragment {
 		startDate = new Date();
 		showDate();
 
+		// 이용약관
 		agreeTermsView = view.findViewById(R.id.agree_terms);
+		agreeTermsView.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+			@Override
+			public void onCheckedChanged(@NonNull CompoundButton compoundButton, boolean checked) {
+				if (checked) {
+					Utils.showTermsDialog(getContext(), "회원이용약관", termsService, (dialog, which) -> {
+						if (which == DialogInterface.BUTTON_NEGATIVE) {
+							agreeTermsView.setChecked(false);
+						}
+					});
+				}
+			}
+		});
 
 		// 가격
 		((TextView) view.findViewById(R.id.price)).setText(NumberFormat.getInstance().format(price) + "원");
@@ -297,10 +311,12 @@ public class TicketFragment extends Fragment {
 				if (container.weekDayContainer.getTag() == null) {
 					container.weekDayContainer.setTag(calendarMonth.getYearMonth());
 
+					DayOfWeek dayOfWeek = DayOfWeek.SUNDAY;
 					for (int i = 0; i < container.weekDayContainer.getChildCount(); i++) {
 						TextView weekDayView = (TextView) container.weekDayContainer.getChildAt(i);
 
-						weekDayView.setText(DayOfWeek.values()[(i + 6) % 7].getDisplayName(TextStyle.SHORT, Locale.KOREAN));
+						weekDayView.setText(dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.KOREAN));
+						dayOfWeek = dayOfWeek.plus(1);
 					}
 				}
 			}
@@ -348,7 +364,8 @@ public class TicketFragment extends Fragment {
 
 	private boolean verifyInput() {
 		if (!agreeTermsView.isChecked()) {
-			Toast.makeText(getContext(), "회원이용약관 동의가 필요합니다.", Toast.LENGTH_LONG).show();
+			Utils.showToast(getContext(), "회원이용약관 동의가 필요합니다.");
+//			Toast.makeText(getContext(), "회원이용약관 동의가 필요합니다.", Toast.LENGTH_LONG).show();
 			return false;
 		}
 
@@ -373,7 +390,8 @@ public class TicketFragment extends Fragment {
 
 			paymentLauncher.launch(intent);
 		} catch (Exception e) {
-			Toast.makeText(getContext(), e.getMessage(), Toast.LENGTH_LONG).show();
+			Utils.showToast(getContext(), e.getMessage());
+//			Toast.makeText(getContext(), e.getMessage(), Toast.LENGTH_LONG).show();
 		}
 	}
 

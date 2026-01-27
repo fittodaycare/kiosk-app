@@ -2,15 +2,19 @@ package com.fittodaycare.kiosk.common;
 
 import android.app.Dialog;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.os.Build;
 import android.os.CountDownTimer;
 import android.provider.Settings;
+import android.text.SpannableStringBuilder;
+import android.text.style.RelativeSizeSpan;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.LayoutRes;
 import androidx.annotation.NonNull;
@@ -21,7 +25,10 @@ import com.fittodaycare.kiosk.network.model.ErrorResponse;
 import com.squareup.moshi.JsonAdapter;
 import com.squareup.moshi.Moshi;
 
+import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
@@ -110,6 +117,13 @@ public class Utils {
 		}
 	}
 
+	public static void showToast(Context context, String message) {
+		SpannableStringBuilder biggerText = new SpannableStringBuilder(message);
+		biggerText.setSpan(new RelativeSizeSpan(4f), 0, message.length(), 0);
+
+		Toast.makeText(context, biggerText, Toast.LENGTH_LONG).show();
+	}
+
 	public static void showTimedOkDialog(Context context, @LayoutRes int layoutResId, long timeoutSeconds, View.OnClickListener okListener) {
 		final Dialog dialog = new Dialog(context);
 		dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
@@ -161,6 +175,41 @@ public class Utils {
 		dialog.show();
 	}
 
+	public static void showTermsDialog(Context context, String title, String content, DialogInterface.OnClickListener okListener) {
+		final Dialog dialog = new Dialog(context);
+		dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+		dialog.setContentView(R.layout.dialog_terms);
+
+		((TextView) dialog.findViewById(R.id.title)).setText(title);
+		((TextView) dialog.findViewById(R.id.content)).setText(content);
+
+		dialog.findViewById(R.id.close).setOnClickListener(new View.OnClickListener() {
+			@Override
+			public void onClick(View view) {
+				dialog.dismiss();
+
+				if (okListener != null) okListener.onClick(dialog, DialogInterface.BUTTON_NEGATIVE);
+			}
+		});
+
+		dialog.findViewById(R.id.ok).setOnClickListener(new View.OnClickListener() {
+			@Override
+			public void onClick(View view) {
+				dialog.dismiss();
+
+				if (okListener != null) okListener.onClick(dialog, DialogInterface.BUTTON_POSITIVE);
+			}
+		});
+
+		Window window = dialog.getWindow();
+		window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+		window.setBackgroundDrawableResource(android.R.color.transparent);
+
+		hideSystemBar(window);
+
+		dialog.show();
+	}
+
 	@Nullable
 	public static ErrorResponse getError(@NonNull Response response) {
 		try (ResponseBody errorBody = response.errorBody()) {
@@ -177,4 +226,22 @@ public class Utils {
 		return null;
 	}
 
+	@NonNull
+	public static String readTextFileResource(@NonNull Context context, int fileResId) {
+		try {
+			InputStream is = context.getResources().openRawResource(fileResId);
+			BufferedReader reader = new BufferedReader(new InputStreamReader(is));
+			StringBuilder sb = new StringBuilder();
+			String line;
+			while ((line = reader.readLine()) != null) {
+				sb.append(line).append("\n");
+			}
+			reader.close();
+
+			return sb.toString();
+		} catch (Exception e) {
+		}
+
+		return "";
+	}
 }
