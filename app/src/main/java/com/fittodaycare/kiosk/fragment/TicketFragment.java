@@ -189,7 +189,7 @@ public class TicketFragment extends Fragment {
 			@Override
 			public void onCheckedChanged(@NonNull CompoundButton compoundButton, boolean checked) {
 				if (checked) {
-					Utils.showTermsDialog(getContext(), "회원이용약관", termsService, (dialog, which) -> {
+					Utils.showTermsDialog(getContext(), "회원이용약관", prefsManager.getTermsService(), (dialog, which) -> {
 						if (which == DialogInterface.BUTTON_NEGATIVE) {
 							agreeTermsView.setChecked(false);
 						}

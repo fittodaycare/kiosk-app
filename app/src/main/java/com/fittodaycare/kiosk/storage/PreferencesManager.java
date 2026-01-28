@@ -26,7 +26,7 @@ public class PreferencesManager {
     static final String KEY_HEADLINE = "headline";
     static final String KEY_SUBTITLE = "subtitle";
     static final String KEY_VAN_TID = "van_tid";
-    static final String KEY_CATEGORY_CONFIG = "category_config";
+    static final String KEY_TERMS_SERVICE = "terms_service";
     static final String KEY_CONFIG_UPDATE_AT = "config_update_at";
 
     private List<TicketCategory> categoryConfig;
@@ -79,6 +79,7 @@ public class PreferencesManager {
             .putString(KEY_HEADLINE, config.headline)
             .putString(KEY_SUBTITLE, config.subtitle)
             .putString(KEY_VAN_TID, config.vanTid)
+            .putString(KEY_TERMS_SERVICE, config.termsService)
             .putLong(KEY_CONFIG_UPDATE_AT, config.updatedAt.getTime())
             .apply();
     }
@@ -97,6 +98,10 @@ public class PreferencesManager {
 
     public String getVanTid() {
         return prefs.getString(KEY_VAN_TID, null);
+    }
+
+    public String getTermsService() {
+        return prefs.getString(KEY_TERMS_SERVICE, null);
     }
 
     public void setCategoryConfig(List<TicketCategory> config) {

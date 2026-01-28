@@ -19,6 +19,9 @@ public class ConfigResponse {
     @Json(name="vanTid")
     public String vanTid;
 
+    @Json(name="termsService")
+    public String termsService;
+
     @Json(name="categoryConfig")
     public List<TicketCategory> categoryConfig;
 

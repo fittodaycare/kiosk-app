@@ -24,7 +24,6 @@
 		android:id="@+id/title"
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
-		android:layout_marginTop="100dp"
 		android:fontFamily="@font/pretendard"
 		android:textFontWeight="600"
 		android:textSize="88sp"
