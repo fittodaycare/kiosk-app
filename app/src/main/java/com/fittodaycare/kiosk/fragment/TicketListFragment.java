@@ -20,7 +20,9 @@ import com.fittodaycare.kiosk.listener.ItemClickListener;
 import com.fittodaycare.kiosk.network.ApiClient;
 import com.fittodaycare.kiosk.network.ApiInterface;
 import com.fittodaycare.kiosk.network.model.Ticket;
+import com.fittodaycare.kiosk.network.model.TicketCategory;
 import com.fittodaycare.kiosk.network.model.TicketResponse;
+import com.fittodaycare.kiosk.storage.PreferencesManager;
 import com.google.android.material.tabs.TabLayout;
 
 import java.util.ArrayList;
@@ -42,15 +44,6 @@ public class TicketListFragment extends Fragment {
 
 	private static final String ARG_MEMBER_ID = "member_id";
 
-	private static final Map<String, String> ticketTypeMap = new LinkedHashMap<>() {{
-		put("전체", "");
-		put("개인", "P");
-		put("그룹", "G");
-		put("회원권", "T");
-		put("운동복", "S");
-		put("락커", "L");
-	}};
-
 	ApiInterface apiInterface;
 
 	Call<TicketResponse> ticketCall;
@@ -62,7 +55,7 @@ public class TicketListFragment extends Fragment {
 
 	private List<Ticket> ticketList = new ArrayList<>();
 
-	private String ticketType = "";
+	private String ticketType;
 	private int pageNo = 1;
 	private int totalPage = 0;
 
@@ -111,8 +104,16 @@ public class TicketListFragment extends Fragment {
 	private void initView(@NonNull View view) {
 		TabLayout tabLayout = view.findViewById(R.id.tabLayout);
 
-		for (Map.Entry<String, String> entry : ticketTypeMap.entrySet()) {
-			tabLayout.addTab(tabLayout.newTab().setText(entry.getKey()));
+		List<TicketCategory> categoryConfig = PreferencesManager.getInstance(getContext()).getCategoryConfig();
+
+		for (TicketCategory config : categoryConfig) {
+			if (config.visible) {
+				tabLayout.addTab(tabLayout.newTab().setText(config.label).setTag(config.type));
+
+				if (ticketType == null) {
+					ticketType = config.type;
+				}
+			}
 		}
 
 		tabLayout.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
@@ -120,7 +121,7 @@ public class TicketListFragment extends Fragment {
 			public void onTabSelected(TabLayout.Tab tab) {
 				pageNo = 1;
 
-				ticketType = ticketTypeMap.get(tab.getText().toString());
+				ticketType = tab.getTag().toString();
 
 				getTickets();
 			}

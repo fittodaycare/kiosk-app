@@ -3,6 +3,7 @@ package com.fittodaycare.kiosk.network.model;
 import com.squareup.moshi.Json;
 
 import java.util.Date;
+import java.util.List;
 
 public class ConfigResponse {
 
@@ -17,6 +18,9 @@ public class ConfigResponse {
 
     @Json(name="vanTid")
     public String vanTid;
+
+    @Json(name="categoryConfig")
+    public List<TicketCategory> categoryConfig;
 
     @Json(name="updatedAt")
     public Date updatedAt;

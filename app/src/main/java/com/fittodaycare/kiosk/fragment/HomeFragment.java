@@ -86,6 +86,8 @@ public class HomeFragment extends Fragment {
 
 		updateInfo();
 
+		getConfig();
+
 		return view;
 	}
 
@@ -125,6 +127,8 @@ public class HomeFragment extends Fragment {
 				public void onResponse(Call<ConfigResponse> call, Response<ConfigResponse> response) {
 					if (response.isSuccessful()) {
 						ConfigResponse configResponse = response.body();
+
+						preferencesManager.setCategoryConfig(configResponse.categoryConfig);
 
 						if (preferencesManager.getConfigUpdateAt() != configResponse.updatedAt.getTime()) {
 							preferencesManager.saveConfig(configResponse);

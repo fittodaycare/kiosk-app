@@ -6,6 +6,9 @@ import android.content.SharedPreferences;
 import androidx.annotation.NonNull;
 
 import com.fittodaycare.kiosk.network.model.ConfigResponse;
+import com.fittodaycare.kiosk.network.model.TicketCategory;
+
+import java.util.List;
 
 public class PreferencesManager {
 
@@ -23,7 +26,10 @@ public class PreferencesManager {
     static final String KEY_HEADLINE = "headline";
     static final String KEY_SUBTITLE = "subtitle";
     static final String KEY_VAN_TID = "van_tid";
+    static final String KEY_CATEGORY_CONFIG = "category_config";
     static final String KEY_CONFIG_UPDATE_AT = "config_update_at";
+
+    private List<TicketCategory> categoryConfig;
 
     private PreferencesManager(@NonNull Context context) {
         prefs = context.getApplicationContext()
@@ -91,6 +97,14 @@ public class PreferencesManager {
 
     public String getVanTid() {
         return prefs.getString(KEY_VAN_TID, null);
+    }
+
+    public void setCategoryConfig(List<TicketCategory> config) {
+        categoryConfig = config;
+    }
+
+    public List<TicketCategory> getCategoryConfig() {
+        return categoryConfig;
     }
 
     public long getConfigUpdateAt() {
