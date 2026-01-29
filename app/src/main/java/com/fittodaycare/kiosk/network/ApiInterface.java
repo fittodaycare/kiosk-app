@@ -2,6 +2,7 @@ package com.fittodaycare.kiosk.network;
 
 import com.fittodaycare.kiosk.network.model.AuthResponse;
 import com.fittodaycare.kiosk.network.model.ConfigResponse;
+import com.fittodaycare.kiosk.network.model.ContractResponse;
 import com.fittodaycare.kiosk.network.model.MemberResponse;
 import com.fittodaycare.kiosk.network.model.PrivacyPolicy;
 import com.fittodaycare.kiosk.network.model.SignupResponse;
@@ -47,4 +48,7 @@ public interface ApiInterface {
 
     @POST("center/0/customer")
     Call<SignupResponse> registerUser(@Body Map<String, Object> body);
+
+    @POST("center/0/customer/{customerId}/contract")
+    Call<ContractResponse> createContract(@Path("customerId") int customerId, @Body Map<String, Object> body);
 }

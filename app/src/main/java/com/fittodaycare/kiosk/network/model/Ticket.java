@@ -10,6 +10,12 @@ public class Ticket {
     @Json(name="cp_namee")
     public String name;
 
+    @Json(name="cp_prod_type_cd")
+    public String productType;
+
+    @Json(name="cp_center_prod_ver")
+    public int productVersion;
+
     @Json(name="cp_prod_comment")
     public String comment;
 
@@ -24,4 +30,10 @@ public class Ticket {
 
     @Json(name="cp_period_cnt")
     public int periodCount;
+
+    @Json(name="cp_less_cnt")
+    public int lessonCount;
+
+    @Json(name="cp_less_cnt_type_cd")
+    public String lessonCountType;
 }

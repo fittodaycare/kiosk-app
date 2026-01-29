@@ -24,6 +24,8 @@ import com.fittodaycare.kiosk.network.model.AuthResponse;
 import com.fittodaycare.kiosk.network.model.ErrorResponse;
 import com.fittodaycare.kiosk.storage.PreferencesManager;
 
+import org.json.JSONObject;
+
 import java.util.HashMap;
 import java.util.Map;
 

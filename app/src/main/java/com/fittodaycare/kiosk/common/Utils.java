@@ -8,6 +8,7 @@ import android.os.CountDownTimer;
 import android.provider.Settings;
 import android.text.SpannableStringBuilder;
 import android.text.style.RelativeSizeSpan;
+import android.util.Base64;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
@@ -24,6 +25,8 @@ import com.fittodaycare.kiosk.R;
 import com.fittodaycare.kiosk.network.model.ErrorResponse;
 import com.squareup.moshi.JsonAdapter;
 import com.squareup.moshi.Moshi;
+
+import org.json.JSONObject;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -226,22 +229,16 @@ public class Utils {
 		return null;
 	}
 
-	@NonNull
-	public static String readTextFileResource(@NonNull Context context, int fileResId) {
+	@Nullable
+	public static JSONObject decodeJWT(String jwt) {
 		try {
-			InputStream is = context.getResources().openRawResource(fileResId);
-			BufferedReader reader = new BufferedReader(new InputStreamReader(is));
-			StringBuilder sb = new StringBuilder();
-			String line;
-			while ((line = reader.readLine()) != null) {
-				sb.append(line).append("\n");
-			}
-			reader.close();
+			String[] parts = jwt.split("\\.");
+			if (parts.length != 3) return null;
 
-			return sb.toString();
+			String payload = new String(Base64.decode(parts[1], Base64.URL_SAFE));
+			return new JSONObject(payload);
 		} catch (Exception e) {
+			return null;
 		}
-
-		return "";
 	}
 }

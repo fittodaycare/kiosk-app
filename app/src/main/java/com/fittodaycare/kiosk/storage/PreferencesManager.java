@@ -5,8 +5,12 @@ import android.content.SharedPreferences;
 
 import androidx.annotation.NonNull;
 
+import com.fittodaycare.kiosk.common.Utils;
 import com.fittodaycare.kiosk.network.model.ConfigResponse;
 import com.fittodaycare.kiosk.network.model.TicketCategory;
+
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.util.List;
 
@@ -22,6 +26,7 @@ public class PreferencesManager {
     static final String KEY_ACCESS_TOKEN = "access_token";
     static final String KEY_REFRESH_TOKEN = "refresh_token";
 
+    static final String KEY_KIOSK_ID = "kiosk_id";
     static final String KEY_COVER_URL = "cover_url";
     static final String KEY_HEADLINE = "headline";
     static final String KEY_SUBTITLE = "subtitle";
@@ -56,6 +61,16 @@ public class PreferencesManager {
             .putString(KEY_ACCESS_TOKEN, access)
             .putString(KEY_REFRESH_TOKEN, refresh)
             .apply();
+
+        JSONObject payload = Utils.decodeJWT(access);
+        try {
+            int kioskId = Integer.parseInt(payload.getString("uid"));
+
+            prefs.edit()
+                .putInt(KEY_KIOSK_ID, kioskId)
+                .apply();
+        } catch (JSONException e) {
+        }
     }
 
     public String getAccessToken() {
@@ -94,6 +109,10 @@ public class PreferencesManager {
 
     public String getSubtitle() {
         return prefs.getString(KEY_SUBTITLE, null);
+    }
+
+    public int getKioskId() {
+        return prefs.getInt(KEY_KIOSK_ID, 0);
     }
 
     public String getVanTid() {

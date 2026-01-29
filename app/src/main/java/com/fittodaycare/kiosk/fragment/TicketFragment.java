@@ -19,12 +19,14 @@ import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.bumptech.glide.Glide;
 import com.fittodaycare.kiosk.R;
 import com.fittodaycare.kiosk.common.Utils;
 import com.fittodaycare.kiosk.network.ApiClient;
 import com.fittodaycare.kiosk.network.ApiInterface;
+import com.fittodaycare.kiosk.network.model.ContractResponse;
 import com.fittodaycare.kiosk.network.model.Ticket;
 import com.fittodaycare.kiosk.storage.PreferencesManager;
 import com.kizitonwose.calendar.core.CalendarDay;
@@ -34,19 +36,27 @@ import com.kizitonwose.calendar.view.CalendarView;
 import com.kizitonwose.calendar.view.MonthDayBinder;
 import com.kizitonwose.calendar.view.MonthHeaderFooterBinder;
 import com.kizitonwose.calendar.view.ViewContainer;
+import com.squareup.moshi.Moshi;
 
+import java.io.IOException;
 import java.text.NumberFormat;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.time.ZoneId;
 import java.time.format.TextStyle;
+import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.Locale;
+import java.util.Map;
 
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -56,27 +66,13 @@ import kotlin.jvm.functions.Function1;
 public class TicketFragment extends Fragment {
 
 	private static final String ARG_MEMBER_ID = "member_id";
-	private static final String ARG_TICKET_ID = "ticket_id";
-	private static final String ARG_TICKET_NAME = "ticket_name";
-	private static final String ARG_TICKET_COMMENT = "ticket_comment";
-	private static final String ARG_TICKET_PRICE = "ticket_price";
-	private static final String ARG_TICKET_IMAGE_URL = "ticket_image_url";
-	private static final String ARG_TICKET_PERIOD_TYPE = "ticket_period_type";
-	private static final String ARG_TICKET_PERIOD_COUNT = "ticket_period_count";
+	private static final String ARG_TICKET = "ticket";
 
 	ApiInterface apiInterface;
 	PreferencesManager prefsManager;
 
 	private int memberId;
-	private int ticketId;
-	private int price;
-	private String ticketName;
-	private String comment;
-	private String coverImageUrl;
-	private String periodType;
-	private int periodCount;
-
-	String termsService;	// 회원이용약관
+	private Ticket ticket;
 
 	String transactionNo;	// 거래일련번호
 
@@ -100,6 +96,7 @@ public class TicketFragment extends Fragment {
 
 		if (result.getResultCode() == 1) {
 			if (byActive.equals("OutSideAppr")) {
+				createContract();
 			}
 		} else {
 			if (byActive.equals("OutSideAppr")) {
@@ -123,13 +120,9 @@ public class TicketFragment extends Fragment {
 
 		Bundle args = new Bundle();
 		args.putInt(ARG_MEMBER_ID, memberId);
-		args.putInt(ARG_TICKET_ID, ticket.id);
-		args.putString(ARG_TICKET_NAME, ticket.name);
-		args.putString(ARG_TICKET_COMMENT, ticket.comment);
-		args.putInt(ARG_TICKET_PRICE, ticket.price);
-		args.putString(ARG_TICKET_IMAGE_URL, ticket.coverImageUrl);
-		args.putString(ARG_TICKET_PERIOD_TYPE, ticket.periodType);
-		args.putInt(ARG_TICKET_PERIOD_COUNT, ticket.periodCount);
+
+		args.putString(ARG_TICKET, new Moshi.Builder().build().adapter(Ticket.class).toJson(ticket));
+
 		fragment.setArguments(args);
 
 		return fragment;
@@ -140,13 +133,14 @@ public class TicketFragment extends Fragment {
 		super.onCreate(savedInstanceState);
 		if (getArguments() != null) {
 			memberId = getArguments().getInt(ARG_MEMBER_ID);
-			ticketId = getArguments().getInt(ARG_TICKET_ID);
-			ticketName = getArguments().getString(ARG_TICKET_NAME);
-			comment = getArguments().getString(ARG_TICKET_COMMENT);
-			price = getArguments().getInt(ARG_TICKET_PRICE);
-			coverImageUrl = getArguments().getString(ARG_TICKET_IMAGE_URL);
-			periodType = getArguments().getString(ARG_TICKET_PERIOD_TYPE);
-			periodCount = getArguments().getInt(ARG_TICKET_PERIOD_COUNT);
+
+			try {
+				ticket = new Moshi.Builder()
+					.build()
+					.adapter(Ticket.class)
+					.fromJson(getArguments().getString(ARG_TICKET));
+			} catch (IOException e) {
+			}
 		}
 
 		apiInterface = ApiClient.getClient(getContext()).create(ApiInterface.class);
@@ -164,11 +158,11 @@ public class TicketFragment extends Fragment {
 	private void initView(@NonNull View view) {
 		ImageView thumbnailView = view.findViewById(R.id.thumbnail);
 		Glide.with(view)
-			.load(coverImageUrl)
+			.load(ticket.coverImageUrl)
 			.into(thumbnailView);
 
-		((TextView) view.findViewById(R.id.name)).setText(ticketName);
-		((TextView) view.findViewById(R.id.desc)).setText(comment);
+		((TextView) view.findViewById(R.id.name)).setText(ticket.name);
+		((TextView) view.findViewById(R.id.desc)).setText(ticket.comment);
 
 		view.findViewById(R.id.calendar).setOnClickListener(new View.OnClickListener() {
 			@Override
@@ -199,7 +193,7 @@ public class TicketFragment extends Fragment {
 		});
 
 		// 가격
-		((TextView) view.findViewById(R.id.price)).setText(NumberFormat.getInstance().format(price) + "원");
+		((TextView) view.findViewById(R.id.price)).setText(NumberFormat.getInstance().format(ticket.price) + "원");
 
 		// 결제하기
 		view.findViewById(R.id.submit).setOnClickListener(new View.OnClickListener() {
@@ -217,7 +211,7 @@ public class TicketFragment extends Fragment {
 
 		Calendar cldr = Calendar.getInstance();
 		cldr.setTime(startDate);
-		cldr.add(periodType.equals("M") ? Calendar.MONTH : Calendar.DATE, periodCount);
+		cldr.add(ticket.periodType.equals("M") ? Calendar.MONTH : Calendar.DATE, ticket.periodCount);
 
 		endDate = cldr.getTime();
 
@@ -379,7 +373,7 @@ public class TicketFragment extends Fragment {
 			intent.putExtra("byTran", "S0");			// 거래구분 - 신용승인
 			intent.putExtra("byTID", prefsManager.getVanTid());	// 단말기번호
 			intent.putExtra("byInstall", "00");		// 할부개월 - 일시불
-			intent.putExtra("byAmt", String.valueOf(price));	// 승인금액
+			intent.putExtra("byAmt", String.valueOf(ticket.price));	// 승인금액
 			transactionNo = Utils.formatDate(new Date(), "HHmmss");
 			intent.putExtra("byTranSerial", transactionNo);	// 거래일련번호
 			intent.putExtra("byTaxAmt", "");			// 세금
@@ -393,6 +387,56 @@ public class TicketFragment extends Fragment {
 			Utils.showToast(getContext(), e.getMessage());
 //			Toast.makeText(getContext(), e.getMessage(), Toast.LENGTH_LONG).show();
 		}
+	}
+
+	private void createContract() {
+		Map<String, Object> product = new HashMap<>() {{
+			put("centerProductId", ticket.id);
+			put("centerProductVersion", ticket.productVersion);
+			put("productOrgPrice", ticket.price);
+			put("productBuyPrice", ticket.price);
+			put("saleStaffId", prefsManager.getKioskId());
+			put("saleStaffContractType", "N");
+			put("lessStaffContractType", "N");
+			put("expireStartDt", Utils.formatDate(startDate, "yyyy-MM-dd"));
+			put("expireEndDt", Utils.formatDate(endDate, "yyyy-MM-dd"));
+			put("lessonCountType", ticket.lessonCountType);
+			put("lessonCount", ticket.lessonCount);
+			put("lessonResverStaffYn", "N");
+		}};
+
+		Map<String, Object> body = new HashMap<>() {{
+			put("contractType", "N");
+			put("productType", ticket.productType);
+			put("centerProductId", ticket.id);
+			put("centerProductVersion", ticket.productVersion);
+			put("totalProductCount", 1);
+			put("totalOrgPrice", ticket.price);
+			put("totalBuyPrice", ticket.price);
+			put("mileageUsePrice", 0);
+			put("totalEtcPrice", 0);
+			put("retunYn", "N");
+			put("totalDebtPrice", 0);
+			put("regStaffId", prefsManager.getKioskId());
+			put("products", new ArrayList() {{
+				add(product);
+			}});
+		}};
+
+		apiInterface.createContract(memberId, body).enqueue(new Callback<>() {
+			@Override
+			public void onResponse(Call<ContractResponse> call, Response<ContractResponse> response) {
+				if (response.isSuccessful()) {
+				}
+			}
+
+			@Override
+			public void onFailure(Call<ContractResponse> call, Throwable t) {
+				if (!"Canceled".equals(t.getMessage()) && !"Socket closed".equals(t.getMessage())) {
+					Toast.makeText(getContext(), t.getMessage(), Toast.LENGTH_LONG).show();
+				}
+			}
+		});
 	}
 
 	class DayViewContainer extends ViewContainer {
