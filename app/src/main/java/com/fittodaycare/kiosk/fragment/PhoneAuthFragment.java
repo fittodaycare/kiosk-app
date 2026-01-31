@@ -24,6 +24,7 @@ import com.fittodaycare.kiosk.common.Utils;
 import com.fittodaycare.kiosk.network.ApiClient;
 import com.fittodaycare.kiosk.network.ApiInterface;
 import com.fittodaycare.kiosk.network.model.ErrorResponse;
+import com.fittodaycare.kiosk.network.model.Member;
 import com.fittodaycare.kiosk.network.model.PrivacyPolicy;
 import com.fittodaycare.kiosk.network.model.SignupResponse;
 
@@ -62,7 +63,7 @@ public class PhoneAuthFragment extends Fragment {
 
 	CountDownTimer timer;
 
-	int memberId;
+	private Member member;
 
 	public PhoneAuthFragment() {
 		// Required empty public constructor
@@ -171,7 +172,6 @@ public class PhoneAuthFragment extends Fragment {
 					sendAuthCode();
 				} else {
 					verifyAuthCode();
-//					showSignupSuccess();
 				}
 			}
 		});
@@ -248,7 +248,7 @@ public class PhoneAuthFragment extends Fragment {
 
 		fm.beginTransaction()
 			.setReorderingAllowed(true)
-			.add(R.id.container, TicketListFragment.newInstance(memberId))
+			.add(R.id.container, TicketListFragment.newInstance(member))
 			.addToBackStack(null)
 			.commit();
 	}
@@ -373,7 +373,11 @@ public class PhoneAuthFragment extends Fragment {
 				public void onResponse(Call<SignupResponse> call, Response<SignupResponse> response) {
 					if (response.isSuccessful()) {
 						SignupResponse signupResponse = response.body();
-						memberId = signupResponse.memberId;
+
+						member = new Member();
+						member.id = signupResponse.memberId;
+						member.name = signupResponse.name;
+						member.phone = signupResponse.phone;
 
 						showSignupSuccess();
 					} else {

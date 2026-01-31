@@ -10,6 +10,7 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -27,6 +28,7 @@ import com.fittodaycare.kiosk.common.Utils;
 import com.fittodaycare.kiosk.network.ApiClient;
 import com.fittodaycare.kiosk.network.ApiInterface;
 import com.fittodaycare.kiosk.network.model.ContractResponse;
+import com.fittodaycare.kiosk.network.model.Member;
 import com.fittodaycare.kiosk.network.model.Ticket;
 import com.fittodaycare.kiosk.storage.PreferencesManager;
 import com.kizitonwose.calendar.core.CalendarDay;
@@ -65,13 +67,13 @@ import retrofit2.Response;
  */
 public class TicketFragment extends Fragment {
 
-	private static final String ARG_MEMBER_ID = "member_id";
+	private static final String ARG_MEMBER = "member";
 	private static final String ARG_TICKET = "ticket";
 
 	ApiInterface apiInterface;
 	PreferencesManager prefsManager;
 
-	private int memberId;
+	private Member member;
 	private Ticket ticket;
 
 	String transactionNo;	// 거래일련번호
@@ -115,14 +117,13 @@ public class TicketFragment extends Fragment {
 	 * @return A new instance of fragment TicketFragment.
 	 */
 	@NonNull
-	public static TicketFragment newInstance(int memberId, @NonNull Ticket ticket) {
+	public static TicketFragment newInstance(Member member, @NonNull Ticket ticket) {
 		TicketFragment fragment = new TicketFragment();
 
 		Bundle args = new Bundle();
-		args.putInt(ARG_MEMBER_ID, memberId);
-
-		args.putString(ARG_TICKET, new Moshi.Builder().build().adapter(Ticket.class).toJson(ticket));
-
+		Moshi moshi = new Moshi.Builder().build();
+		args.putString(ARG_MEMBER, moshi.adapter(Member.class).toJson(member));
+		args.putString(ARG_TICKET, moshi.adapter(Ticket.class).toJson(ticket));
 		fragment.setArguments(args);
 
 		return fragment;
@@ -132,13 +133,11 @@ public class TicketFragment extends Fragment {
 	public void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 		if (getArguments() != null) {
-			memberId = getArguments().getInt(ARG_MEMBER_ID);
-
 			try {
-				ticket = new Moshi.Builder()
-					.build()
-					.adapter(Ticket.class)
-					.fromJson(getArguments().getString(ARG_TICKET));
+				Moshi moshi = new Moshi.Builder().build();
+
+				member = moshi.adapter(Member.class).fromJson(getArguments().getString(ARG_MEMBER));
+				ticket = moshi.adapter(Ticket.class).fromJson(getArguments().getString(ARG_TICKET));
 			} catch (IOException e) {
 			}
 		}
@@ -201,7 +200,8 @@ public class TicketFragment extends Fragment {
 			public void onClick(View view) {
 				if (!verifyInput()) return;
 
-				startPayment();
+//				startPayment();
+				goToResult();
 			}
 		});
 	}
@@ -389,6 +389,18 @@ public class TicketFragment extends Fragment {
 		}
 	}
 
+	private void goToResult() {
+		FragmentManager fm = requireActivity().getSupportFragmentManager();
+
+		fm.popBackStack();
+
+		requireActivity().getSupportFragmentManager()
+			.beginTransaction()
+			.add(R.id.container, PurchaseResultFragment.newInstance(member, ticket, startDate, "신한카드 / 일시불"))
+			.addToBackStack(null)
+			.commit();
+	}
+
 	private void createContract() {
 		Map<String, Object> product = new HashMap<>() {{
 			put("centerProductId", ticket.id);
@@ -423,7 +435,7 @@ public class TicketFragment extends Fragment {
 			}});
 		}};
 
-		apiInterface.createContract(memberId, body).enqueue(new Callback<>() {
+		apiInterface.createContract(member.id, body).enqueue(new Callback<>() {
 			@Override
 			public void onResponse(Call<ContractResponse> call, Response<ContractResponse> response) {
 				if (response.isSuccessful()) {

@@ -19,15 +19,17 @@ import com.fittodaycare.kiosk.decoration.GridSpacingItemDecoration;
 import com.fittodaycare.kiosk.listener.ItemClickListener;
 import com.fittodaycare.kiosk.network.ApiClient;
 import com.fittodaycare.kiosk.network.ApiInterface;
+import com.fittodaycare.kiosk.network.model.Member;
 import com.fittodaycare.kiosk.network.model.Ticket;
 import com.fittodaycare.kiosk.network.model.TicketCategory;
 import com.fittodaycare.kiosk.network.model.TicketResponse;
 import com.fittodaycare.kiosk.storage.PreferencesManager;
 import com.google.android.material.tabs.TabLayout;
+import com.squareup.moshi.Moshi;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -42,7 +44,7 @@ import retrofit2.Response;
  */
 public class TicketListFragment extends Fragment {
 
-	private static final String ARG_MEMBER_ID = "member_id";
+	private static final String ARG_MEMBER = "member";
 
 	ApiInterface apiInterface;
 
@@ -51,7 +53,7 @@ public class TicketListFragment extends Fragment {
 	private TicketAdapter ticketAdapter;
 	private TextView pageView;
 
-	private int memberId;
+	private Member member;
 
 	private List<Ticket> ticketList = new ArrayList<>();
 
@@ -67,15 +69,17 @@ public class TicketListFragment extends Fragment {
 	 * Use this factory method to create a new instance of
 	 * this fragment using the provided parameters.
 	 *
-	 * @param memberId .
+	 * @param member .
 	 * @return A new instance of fragment TicketListFragment.
 	 */
 	@NonNull
-	public static TicketListFragment newInstance(int memberId) {
+	public static TicketListFragment newInstance(Member member) {
 		TicketListFragment fragment = new TicketListFragment();
+
 		Bundle args = new Bundle();
-		args.putInt(ARG_MEMBER_ID, memberId);
+		args.putString(ARG_MEMBER, new Moshi.Builder().build().adapter(Member.class).toJson(member));
 		fragment.setArguments(args);
+
 		return fragment;
 	}
 
@@ -83,7 +87,10 @@ public class TicketListFragment extends Fragment {
 	public void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 		if (getArguments() != null) {
-			memberId = getArguments().getInt(ARG_MEMBER_ID);
+			try {
+				member = new Moshi.Builder().build().adapter(Member.class).fromJson(getArguments().getString(ARG_MEMBER));
+			} catch (IOException e) {
+			}
 		}
 
 		apiInterface = ApiClient.getClient(getContext()).create(ApiInterface.class);
@@ -179,7 +186,7 @@ public class TicketListFragment extends Fragment {
 		requireActivity()
 			.getSupportFragmentManager()
 			.beginTransaction()
-			.add(R.id.container, TicketFragment.newInstance(memberId, ticket))
+			.add(R.id.container, TicketFragment.newInstance(member, ticket))
 			.addToBackStack(null)
 			.commit();
 	}

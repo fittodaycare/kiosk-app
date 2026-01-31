@@ -3,4 +3,6 @@
 
 	<string name="agree_privacy"> <u>개인정보수집동의(전문보기)</u></string>
 	<string name="agree_terms"> <u>회원이용약관 동의(전문보기)</u></string>
+
+	<string name="purchase_complete">%s님 (%s)\n이용권 결제가 완료되었습니다.</string>
 </resources>

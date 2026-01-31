@@ -40,7 +40,7 @@ import retrofit2.Response;
 
 public class Utils {
 
-	public static int dpToPx(Context context, int dp) {
+	public static int dpToPx(@NonNull Context context, int dp) {
 		return Math.round(dp * context.getResources().getDisplayMetrics().density);
 	}
 

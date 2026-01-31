@@ -91,7 +91,7 @@ public class MemberConfirmFragment extends Fragment {
 
 		fm.beginTransaction()
 			.setReorderingAllowed(true)
-			.add(R.id.container, TicketListFragment.newInstance(member.id))
+			.add(R.id.container, TicketListFragment.newInstance(member))
 			.addToBackStack(null)
 			.commit();
 	}
