@@ -5,6 +5,7 @@ import android.text.InputType;
 import android.text.TextUtils;
 import android.util.TypedValue;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -21,10 +22,10 @@ import com.fittodaycare.kiosk.common.Utils;
 import com.fittodaycare.kiosk.network.ApiClient;
 import com.fittodaycare.kiosk.network.ApiInterface;
 import com.fittodaycare.kiosk.network.model.AuthResponse;
+import com.fittodaycare.kiosk.network.model.Center;
+import com.fittodaycare.kiosk.network.model.ConfigResponse;
 import com.fittodaycare.kiosk.network.model.ErrorResponse;
 import com.fittodaycare.kiosk.storage.PreferencesManager;
-
-import org.json.JSONObject;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -35,8 +36,10 @@ import retrofit2.Response;
 
 public class MainActivity extends AppCompatActivity {
 
+	TextView titleView;
+
 	ApiInterface apiInterface;
-	PreferencesManager preferencesManager;
+	PreferencesManager prefsManager;
 
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
@@ -57,7 +60,7 @@ public class MainActivity extends AppCompatActivity {
 		});
 
 		apiInterface = ApiClient.getClient(this).create(ApiInterface.class);
-		preferencesManager = PreferencesManager.getInstance(this);
+		prefsManager = PreferencesManager.getInstance(this);
 
 		authenticate();
 
@@ -66,6 +69,10 @@ public class MainActivity extends AppCompatActivity {
 
 	private void initView() {
 		Utils.hideSystemBar(getWindow());
+
+		titleView = findViewById(R.id.title);
+
+		showTitle();
 
 		getSupportFragmentManager()
 			.beginTransaction()
@@ -83,8 +90,12 @@ public class MainActivity extends AppCompatActivity {
 		});
 	}
 
+	private void showTitle() {
+		titleView.setText(prefsManager.getCenterName());
+	}
+
 	private void authenticate() {
-		String deviceSecret = preferencesManager.getDeviceSecret();
+		String deviceSecret = prefsManager.getDeviceSecret();
 		if (TextUtils.isEmpty(deviceSecret)) {
 			promptSecret();
 			return;
@@ -103,7 +114,9 @@ public class MainActivity extends AppCompatActivity {
 					if (response.isSuccessful()) {
 						AuthResponse authResponse = response.body();
 
-						preferencesManager.saveToken(authResponse.accessToken, authResponse.refreshToken);
+						prefsManager.saveToken(authResponse.accessToken, authResponse.refreshToken);
+
+						getCenter();
 					} else {
 						if (response.code() != 401) {
 							ErrorResponse errorResponse = Utils.getError(response);
@@ -112,7 +125,7 @@ public class MainActivity extends AppCompatActivity {
 							}
 						}
 
-						preferencesManager.setDeviceSecret(null);
+						prefsManager.setDeviceSecret(null);
 						promptSecret();
 					}
 				}
@@ -139,11 +152,33 @@ public class MainActivity extends AppCompatActivity {
 		builder.setPositiveButton("확인", (dialog, which) -> {
 			String text = input.getText().toString();
 
-			preferencesManager.setDeviceSecret(text);
+			prefsManager.setDeviceSecret(text);
 
 			authenticate();
 		});
 
 		builder.show();
 	}
+
+	private void getCenter() {
+		apiInterface.getCenter(prefsManager.getCenterId())
+			.enqueue(new Callback<>() {
+				@Override
+				public void onResponse(Call<Center> call, Response<Center> response) {
+					if (response.isSuccessful()) {
+						Center center = response.body();
+
+						prefsManager.setCenterName(center.name);
+
+						showTitle();
+					}
+				}
+
+				@Override
+				public void onFailure(Call<Center> call, Throwable t) {
+					Toast.makeText(MainActivity.this, t.getMessage(), Toast.LENGTH_LONG).show();
+				}
+			});
+	}
+
 }

@@ -1,6 +1,7 @@
 package com.fittodaycare.kiosk.network;
 
 import com.fittodaycare.kiosk.network.model.AuthResponse;
+import com.fittodaycare.kiosk.network.model.Center;
 import com.fittodaycare.kiosk.network.model.ConfigResponse;
 import com.fittodaycare.kiosk.network.model.ContractResponse;
 import com.fittodaycare.kiosk.network.model.MemberResponse;
@@ -27,6 +28,9 @@ public interface ApiInterface {
 
     @GET("center/0/kiosk/config")
     Call<ConfigResponse> getConfig();
+
+    @GET("center/{centerId}")
+    Call<Center> getCenter(@Path("centerId") int centerId);
 
     @GET("customer-app/center/0/setting/person-info/lastest")
     Call<List<PrivacyPolicy>> getPrivacyPolicy();

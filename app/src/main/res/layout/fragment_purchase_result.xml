@@ -92,42 +92,72 @@
 		android:textSize="75sp"
 		tools:text="26.01.23(금)" />
 
-	<TextView
+	<LinearLayout
 		android:layout_width="match_parent"
 		android:layout_height="0dp"
 		android:layout_weight="1"
-		android:gravity="center_vertical"
-		android:paddingHorizontal="62dp"
-		android:lineSpacingExtra="50dp"
-		android:fontFamily="@font/pretendard"
-		android:textSize="50sp"
-		android:textColor="@color/ebony"
-		android:text="결제내역 및 앱 다운로드 링크를\n카카오 알림톡으로 전송했어요."/>
-
-	<LinearLayout
-		android:layout_width="match_parent"
-		android:layout_height="wrap_content"
-		android:orientation="horizontal"
+		android:orientation="vertical"
 		android:gravity="center_vertical">
 
-		<TextView
-			android:layout_width="0dp"
+		<LinearLayout
+			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
-			android:layout_weight="1"
-			android:fontFamily="@font/pretendard"
-			android:textSize="50sp"
-			android:textColor="@color/pale_sky"
-			android:text="결제방식" />
+			android:orientation="horizontal"
+			android:gravity="center_vertical">
 
-		<TextView
-			android:id="@+id/payment_method"
-			android:layout_width="wrap_content"
+			<TextView
+				android:layout_width="0dp"
+				android:layout_height="wrap_content"
+				android:layout_weight="1"
+				android:fontFamily="@font/pretendard"
+				android:textSize="50sp"
+				android:textColor="@color/pale_sky"
+				android:text="결제수단" />
+
+			<TextView
+				android:id="@+id/payment_method"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:fontFamily="@font/pretendard"
+				android:textFontWeight="600"
+				android:textSize="50sp"
+				android:textColor="@color/ebony"
+				tools:text="신한카드 / 일시불" />
+
+		</LinearLayout>
+
+		<View
+			android:layout_width="match_parent"
+			android:layout_height="1dp"
+			android:layout_marginVertical="50dp"
+			android:background="#D1D5DB"/>
+
+		<LinearLayout
+			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
-			android:fontFamily="@font/pretendard"
-			android:textFontWeight="600"
-			android:textSize="88sp"
-			android:textColor="@color/ebony"
-			tools:text="신한카드 / 일시불" />
+			android:orientation="horizontal"
+			android:gravity="center_vertical">
+
+			<TextView
+				android:layout_width="0dp"
+				android:layout_height="wrap_content"
+				android:layout_weight="1"
+				android:fontFamily="@font/pretendard"
+				android:textSize="50sp"
+				android:textColor="@color/pale_sky"
+				android:text="결제금액" />
+
+			<TextView
+				android:id="@+id/price"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:fontFamily="@font/pretendard"
+				android:textFontWeight="600"
+				android:textSize="50sp"
+				android:textColor="@color/ebony"
+				tools:text="480,000원" />
+
+		</LinearLayout>
 
 	</LinearLayout>
 
@@ -135,27 +165,43 @@
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
 		android:orientation="horizontal"
-		android:layout_marginTop="54dp"
-		android:gravity="center_vertical">
+		android:background="@drawable/bg_submit_round"
+		android:gravity="center_vertical"
+		android:paddingStart="100dp"
+		android:paddingEnd="94dp"
+		android:paddingVertical="62dp">
 
-		<TextView
+		<ImageView
+			android:layout_width="178dp"
+			android:layout_height="wrap_content"
+			android:layout_marginRight="62dp"
+			android:src="@drawable/note" />
+
+		<LinearLayout
 			android:layout_width="0dp"
 			android:layout_height="wrap_content"
 			android:layout_weight="1"
-			android:fontFamily="@font/pretendard"
-			android:textSize="50sp"
-			android:textColor="@color/pale_sky"
-			android:text="결제한 금액" />
+			android:orientation="vertical">
 
-		<TextView
-			android:id="@+id/price"
-			android:layout_width="wrap_content"
-			android:layout_height="wrap_content"
-			android:fontFamily="@font/pretendard"
-			android:textFontWeight="600"
-			android:textSize="88sp"
-			android:textColor="@color/ebony"
-			tools:text="480,000원" />
+			<TextView
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:fontFamily="@font/pretendard"
+				android:textFontWeight="500"
+				android:textColor="@color/white"
+				android:textSize="54sp"
+				android:text="결제 내역 및 수업 이용을 위한 앱 다운로드 링크를 카카오톡으로 전송했어요." />
+
+			<TextView
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="6dp"
+				android:fontFamily="@font/pretendard"
+				android:textColor="#FFF701"
+				android:textSize="44sp"
+				android:text="지금 앱을 설치하고 수업을 예약해보세요!" />
+
+		</LinearLayout>
 
 	</LinearLayout>
 
@@ -163,7 +209,7 @@
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
 		android:orientation="horizontal"
-		android:layout_marginTop="100dp"
+		android:layout_marginTop="62dp"
 		android:layout_marginBottom="125dp"
 		android:layout_gravity="center_horizontal"
 		android:gravity="center_vertical">
@@ -172,15 +218,15 @@
 			android:id="@+id/timer"
 			android:layout_width="wrap_content"
 			android:layout_height="wrap_content"
-			android:text="10"
+			android:text="10초"
 			android:textSize="50sp"
-			android:textColor="#777777" />
+			android:textColor="@color/flamingo" />
 
 		<TextView
 			android:layout_width="wrap_content"
 			android:layout_height="wrap_content"
 			android:gravity="center_horizontal"
-			android:text="초 후 초기 화면으로 돌아갑니다."
+			android:text=" 후 초기 화면으로 돌아갑니다."
 			android:fontFamily="@font/pretendard"
 			android:textSize="50sp"
 			android:textColor="#777777"/>

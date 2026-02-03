@@ -26,6 +26,8 @@ public class PreferencesManager {
     static final String KEY_ACCESS_TOKEN = "access_token";
     static final String KEY_REFRESH_TOKEN = "refresh_token";
 
+    static final String KEY_CENTER_ID = "center_id";
+    static final String KEY_CENTER_NAME = "center_name";
     static final String KEY_KIOSK_ID = "kiosk_id";
     static final String KEY_COVER_URL = "cover_url";
     static final String KEY_HEADLINE = "headline";
@@ -64,10 +66,9 @@ public class PreferencesManager {
 
         JSONObject payload = Utils.decodeJWT(access);
         try {
-            int kioskId = Integer.parseInt(payload.getString("uid"));
-
             prefs.edit()
-                .putInt(KEY_KIOSK_ID, kioskId)
+                .putInt(KEY_CENTER_ID, Integer.parseInt(payload.getString("cid")))
+                .putInt(KEY_KIOSK_ID, Integer.parseInt(payload.getString("uid")))
                 .apply();
         } catch (JSONException e) {
         }
@@ -109,6 +110,20 @@ public class PreferencesManager {
 
     public String getSubtitle() {
         return prefs.getString(KEY_SUBTITLE, null);
+    }
+
+    public int getCenterId() {
+        return prefs.getInt(KEY_CENTER_ID, 0);
+    }
+
+    public void setCenterName(String name) {
+        prefs.edit()
+            .putString(KEY_CENTER_NAME, name)
+            .apply();
+    }
+
+    public String getCenterName() {
+        return prefs.getString(KEY_CENTER_NAME, null);
     }
 
     public int getKioskId() {

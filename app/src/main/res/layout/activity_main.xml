@@ -8,16 +8,17 @@
 	tools:context=".MainActivity">
 
 	<TextView
+		android:id="@+id/title"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
-		android:paddingVertical="50dp"
+		android:paddingVertical="16dp"
 		android:background="@color/mine_shaft"
-		android:text="핏투데이 피트니스"
 		android:fontFamily="@font/pretendard"
-		android:textSize="75sp"
+		android:textSize="24sp"
 		android:textColor="@color/white"
 		android:textFontWeight="600"
-		android:textAlignment="center" />
+		android:textAlignment="center"
+		tools:text="핏투데이 피트니스" />
 
 	<FrameLayout
 		android:id="@+id/container"
@@ -42,19 +43,19 @@
 			android:clickable="true"
 			android:background="?attr/selectableItemBackground"
 			android:gravity="center"
-			android:paddingVertical="50dp">
+			android:paddingVertical="16dp">
 
 			<ImageView
-				android:layout_width="100dp"
-				android:layout_height="100dp"
+				android:layout_width="32dp"
+				android:layout_height="32dp"
 				android:src="@drawable/arrow_back" />
 
 			<TextView
 				android:layout_width="wrap_content"
 				android:layout_height="wrap_content"
-				android:layout_marginTop="12dp"
+				android:layout_marginTop="4dp"
 				android:text="이전 화면"
-				android:textSize="38sp"
+				android:textSize="12sp"
 				android:textFontWeight="500"
 				android:textColor="@color/white"/>
 
@@ -70,19 +71,19 @@
 			android:clickable="true"
 			android:background="?attr/selectableItemBackground"
 			android:gravity="center"
-			android:paddingVertical="50dp">
+			android:paddingVertical="16dp">
 
 			<ImageView
-				android:layout_width="100dp"
-				android:layout_height="100dp"
+				android:layout_width="32dp"
+				android:layout_height="32dp"
 				android:src="@drawable/home" />
 
 			<TextView
 				android:layout_width="wrap_content"
 				android:layout_height="wrap_content"
-				android:layout_marginTop="12dp"
+				android:layout_marginTop="4dp"
 				android:text="처음으로"
-				android:textSize="38sp"
+				android:textSize="12sp"
 				android:textFontWeight="500"
 				android:textColor="@color/white"/>
 
@@ -98,19 +99,19 @@
 			android:clickable="true"
 			android:background="?attr/selectableItemBackground"
 			android:gravity="center"
-			android:paddingVertical="50dp">
+			android:paddingVertical="16dp">
 
 			<ImageView
-				android:layout_width="100dp"
-				android:layout_height="100dp"
+				android:layout_width="32dp"
+				android:layout_height="32dp"
 				android:src="@drawable/bell" />
 
 			<TextView
 				android:layout_width="wrap_content"
 				android:layout_height="wrap_content"
-				android:layout_marginTop="12dp"
+				android:layout_marginTop="4dp"
 				android:text="직원 호출"
-				android:textSize="38sp"
+				android:textSize="12sp"
 				android:textFontWeight="500"
 				android:textColor="@color/white"/>
 
