@@ -5,16 +5,16 @@
 	android:layout_width="match_parent"
 	android:layout_height="wrap_content"
 	android:orientation="vertical"
-	android:layout_margin="100dp"
-	android:paddingVertical="126dp"
+	android:layout_margin="32dp"
+	android:paddingVertical="40dp"
 	android:gravity="center_horizontal"
 	android:background="@drawable/bg_dialog">
 
 	<ImageView
 		android:id="@+id/close"
-		android:layout_width="112dp"
-		android:layout_height="112dp"
-		android:layout_marginRight="100dp"
+		android:layout_width="36dp"
+		android:layout_height="36dp"
+		android:layout_marginRight="32dp"
 		android:layout_gravity="end"
 		android:background="?attr/selectableItemBackgroundBorderless"
 		android:src="@drawable/close"
@@ -26,25 +26,24 @@
 		android:layout_height="wrap_content"
 		android:fontFamily="@font/pretendard"
 		android:textFontWeight="600"
-		android:textSize="88sp"
+		android:textSize="28sp"
 		android:textColor="@color/ebony"
 		tools:text="회원이용약관" />
 
 	<ScrollView
 		android:layout_width="match_parent"
 		android:layout_height="0dp"
-		android:layout_weight="1"
-		android:layout_marginVertical="100dp">
+		android:layout_marginVertical="32dp"
+		android:layout_weight="1">
 
 		<TextView
 			android:id="@+id/content"
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
-			android:paddingHorizontal="100dp"
-			android:justificationMode="inter_word"
 			android:fontFamily="@font/pretendard"
-			android:textSize="62sp"
+			android:paddingHorizontal="32dp"
 			android:textColor="@color/pale_sky"
+			android:textSize="20sp"
 			tools:text="회원가입이 완료되었습니다." />
 
 	</ScrollView>
@@ -53,8 +52,8 @@
 		android:id="@+id/ok"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
-		android:layout_marginHorizontal="100dp"
-		android:paddingVertical="72dp"
+		android:layout_marginHorizontal="32dp"
+		android:paddingVertical="24dp"
 		android:gravity="center"
 		android:clickable="true"
 		android:focusable="true"
@@ -63,7 +62,7 @@
 		android:text="동의하고 계속하기"
 		android:fontFamily="@font/pretendard"
 		android:textFontWeight="600"
-		android:textSize="88sp"
+		android:textSize="28sp"
 		android:textColor="@color/white"/>
 
 </LinearLayout>

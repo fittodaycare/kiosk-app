@@ -7,7 +7,7 @@
 	android:orientation="vertical"
 	android:clickable="true"
 	android:focusable="true"
-	android:paddingHorizontal="100dp"
+	android:paddingHorizontal="32dp"
 	android:background="@color/white"
 	tools:context=".fragment.PurchaseResultFragment">
 
@@ -15,22 +15,22 @@
 		android:id="@+id/message"
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
-		android:layout_marginTop="188dp"
+		android:layout_marginTop="60dp"
 		android:fontFamily="@font/pretendard"
-		android:textSize="88sp"
+		android:textSize="28sp"
 		android:textColor="@color/ebony"
 		tools:text="@string/purchase_complete" />
 
 	<RelativeLayout
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
-		android:layout_marginTop="125dp">
+		android:layout_marginTop="40dp">
 
 		<ImageView
 			android:id="@+id/thumbnail"
-			android:layout_width="464dp"
+			android:layout_width="148dp"
 			android:layout_height="wrap_content"
-			android:layout_marginEnd="62dp"
+			android:layout_marginEnd="20dp"
 			android:layout_alignTop="@id/name"
 			android:layout_alignBottom="@id/desc"
 			android:clipToOutline="true"
@@ -42,14 +42,14 @@
 			android:layout_width="wrap_content"
 			android:layout_height="wrap_content"
 			android:layout_toEndOf="@id/thumbnail"
-			android:paddingTop="24dp"
+			android:paddingTop="8dp"
 			android:lines="1"
 			android:minLines="1"
 			android:ellipsize="end"
 			android:fontFamily="@font/pretendard"
 			android:textFontWeight="600"
 			android:textColor="#0078F4"
-			android:textSize="66sp"
+			android:textSize="21sp"
 			tools:text="[그룹레슨]모닝레슨 패키지 3개월" />
 
 		<TextView
@@ -57,15 +57,15 @@
 			android:layout_width="wrap_content"
 			android:layout_height="wrap_content"
 			android:layout_below="@id/name"
+			android:layout_marginTop="4dp"
 			android:layout_toEndOf="@id/thumbnail"
-			android:layout_marginTop="38dp"
-			android:paddingBottom="24dp"
-			android:lines="2"
-			android:minLines="2"
 			android:ellipsize="end"
 			android:fontFamily="@font/pretendard"
+			android:lines="2"
+			android:minLines="2"
+			android:paddingBottom="8dp"
 			android:textColor="@color/pale_sky"
-			android:textSize="56sp"
+			android:textSize="18sp"
 			tools:text="이용권 설명이 있는 경우 들어갑니다.\n이용권 설명이 있는 경우 들어갑니다." />
 
 	</RelativeLayout>
@@ -73,23 +73,23 @@
 	<TextView
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
-		android:layout_marginTop="88dp"
+		android:layout_marginTop="28dp"
 		android:text="이용권 시작일"
 		android:fontFamily="@font/pretendard"
-		android:textSize="50sp"
+		android:textSize="16sp"
 		android:textColor="@color/pale_sky"/>
 
 	<TextView
 		android:id="@+id/start_date"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
-		android:layout_marginTop="25dp"
+		android:layout_marginTop="8dp"
 		android:background="@drawable/bg_input_disable"
-		android:paddingHorizontal="62dp"
-		android:paddingVertical="50dp"
+		android:paddingHorizontal="20dp"
+		android:paddingVertical="16dp"
 		android:fontFamily="@font/pretendard"
 		android:textColor="@color/pale_sky"
-		android:textSize="75sp"
+		android:textSize="24sp"
 		tools:text="26.01.23(금)" />
 
 	<LinearLayout
@@ -110,7 +110,7 @@
 				android:layout_height="wrap_content"
 				android:layout_weight="1"
 				android:fontFamily="@font/pretendard"
-				android:textSize="50sp"
+				android:textSize="16sp"
 				android:textColor="@color/pale_sky"
 				android:text="결제수단" />
 
@@ -120,7 +120,7 @@
 				android:layout_height="wrap_content"
 				android:fontFamily="@font/pretendard"
 				android:textFontWeight="600"
-				android:textSize="50sp"
+				android:textSize="16sp"
 				android:textColor="@color/ebony"
 				tools:text="신한카드 / 일시불" />
 
@@ -129,7 +129,7 @@
 		<View
 			android:layout_width="match_parent"
 			android:layout_height="1dp"
-			android:layout_marginVertical="50dp"
+			android:layout_marginVertical="16dp"
 			android:background="#D1D5DB"/>
 
 		<LinearLayout
@@ -143,7 +143,7 @@
 				android:layout_height="wrap_content"
 				android:layout_weight="1"
 				android:fontFamily="@font/pretendard"
-				android:textSize="50sp"
+				android:textSize="16sp"
 				android:textColor="@color/pale_sky"
 				android:text="결제금액" />
 
@@ -153,7 +153,7 @@
 				android:layout_height="wrap_content"
 				android:fontFamily="@font/pretendard"
 				android:textFontWeight="600"
-				android:textSize="50sp"
+				android:textSize="16sp"
 				android:textColor="@color/ebony"
 				tools:text="480,000원" />
 
@@ -167,14 +167,13 @@
 		android:orientation="horizontal"
 		android:background="@drawable/bg_submit_round"
 		android:gravity="center_vertical"
-		android:paddingStart="100dp"
-		android:paddingEnd="94dp"
-		android:paddingVertical="62dp">
+		android:paddingHorizontal="30dp"
+		android:paddingVertical="20dp">
 
 		<ImageView
-			android:layout_width="178dp"
-			android:layout_height="wrap_content"
-			android:layout_marginRight="62dp"
+			android:layout_width="54dp"
+			android:layout_height="59dp"
+			android:layout_marginRight="20dp"
 			android:src="@drawable/note" />
 
 		<LinearLayout
@@ -189,7 +188,7 @@
 				android:fontFamily="@font/pretendard"
 				android:textFontWeight="500"
 				android:textColor="@color/white"
-				android:textSize="54sp"
+				android:textSize="18sp"
 				android:text="결제 내역 및 수업 이용을 위한 앱 다운로드 링크를 카카오톡으로 전송했어요." />
 
 			<TextView
@@ -198,7 +197,7 @@
 				android:layout_marginTop="6dp"
 				android:fontFamily="@font/pretendard"
 				android:textColor="#FFF701"
-				android:textSize="44sp"
+				android:textSize="14sp"
 				android:text="지금 앱을 설치하고 수업을 예약해보세요!" />
 
 		</LinearLayout>
@@ -209,8 +208,8 @@
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
 		android:orientation="horizontal"
-		android:layout_marginTop="62dp"
-		android:layout_marginBottom="125dp"
+		android:layout_marginTop="20dp"
+		android:layout_marginBottom="40dp"
 		android:layout_gravity="center_horizontal"
 		android:gravity="center_vertical">
 
@@ -219,7 +218,7 @@
 			android:layout_width="wrap_content"
 			android:layout_height="wrap_content"
 			android:text="10초"
-			android:textSize="50sp"
+			android:textSize="16sp"
 			android:textColor="@color/flamingo" />
 
 		<TextView
@@ -228,7 +227,7 @@
 			android:gravity="center_horizontal"
 			android:text=" 후 초기 화면으로 돌아갑니다."
 			android:fontFamily="@font/pretendard"
-			android:textSize="50sp"
+			android:textSize="16sp"
 			android:textColor="#777777"/>
 
 	</LinearLayout>

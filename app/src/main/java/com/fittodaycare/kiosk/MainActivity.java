@@ -94,6 +94,29 @@ public class MainActivity extends AppCompatActivity {
 		titleView.setText(prefsManager.getCenterName());
 	}
 
+	private void promptSecret() {
+		AlertDialog.Builder builder = new AlertDialog.Builder(this)
+			.setTitle(Utils.getDeviceId(this))
+			.setCancelable(false);
+
+		final EditText input = new EditText(this);
+		input.setInputType(InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
+		input.setHint("비밀키를 입력하세요");
+		input.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f);
+
+		builder.setView(input);
+
+		builder.setPositiveButton("확인", (dialog, which) -> {
+			String text = input.getText().toString();
+
+			prefsManager.setDeviceSecret(text);
+
+			authenticate();
+		});
+
+		builder.show();
+	}
+
 	private void authenticate() {
 		String deviceSecret = prefsManager.getDeviceSecret();
 		if (TextUtils.isEmpty(deviceSecret)) {
@@ -135,29 +158,6 @@ public class MainActivity extends AppCompatActivity {
 					Toast.makeText(MainActivity.this, t.getMessage(), Toast.LENGTH_LONG).show();
 				}
 			});
-	}
-
-	private void promptSecret() {
-		AlertDialog.Builder builder = new AlertDialog.Builder(this)
-			.setTitle(Utils.getDeviceId(this))
-			.setCancelable(false);
-
-		final EditText input = new EditText(this);
-		input.setInputType(InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
-		input.setHint("비밀키를 입력하세요");
-		input.setTextSize(TypedValue.COMPLEX_UNIT_SP, 32f);
-
-		builder.setView(input);
-
-		builder.setPositiveButton("확인", (dialog, which) -> {
-			String text = input.getText().toString();
-
-			prefsManager.setDeviceSecret(text);
-
-			authenticate();
-		});
-
-		builder.show();
 	}
 
 	private void getCenter() {

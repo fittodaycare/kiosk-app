@@ -9,5 +9,5 @@
 	android:textColor="@color/ebony"
 	android:fontFamily="@font/pretendard"
 	android:textFontWeight="600"
-	android:textSize="75sp"
+	android:textSize="24sp"
 	tools:text="일" />

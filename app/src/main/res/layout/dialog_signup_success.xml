@@ -1,46 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-	xmlns:tools="http://schemas.android.com/tools"
 	android:layout_width="match_parent"
 	android:layout_height="wrap_content"
 	android:orientation="vertical"
-	android:layout_marginHorizontal="156dp"
+	android:layout_marginHorizontal="60dp"
 	android:gravity="center_horizontal"
 	android:background="@drawable/bg_dialog">
 
 	<ImageView
-		android:layout_width="500dp"
-		android:layout_height="500dp"
-		android:layout_marginTop="250dp"
+		android:layout_width="160dp"
+		android:layout_height="160dp"
+		android:layout_marginTop="80dp"
 		android:src="@drawable/check_circle"/>
 
 	<TextView
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
-		android:layout_marginTop="150dp"
+		android:layout_marginTop="48dp"
 		android:text="회원가입이 완료되었습니다."
 		android:fontFamily="@font/pretendard"
-		android:textSize="88sp"
+		android:textSize="28sp"
 		android:textStyle="bold"
 		android:textColor="#333333"/>
 
 	<TextView
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
-		android:layout_marginTop="38dp"
+		android:layout_marginTop="12dp"
 		android:gravity="center_horizontal"
 		android:text="회원을 인증하시면 더욱 다양한 서비스와\n혜택을 확인하실 수 있습니다."
 		android:fontFamily="@font/pretendard"
-		android:textSize="62sp"
+		android:textSize="20sp"
 		android:textColor="#333333"/>
 
 	<TextView
 		android:id="@+id/ok"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
-		android:layout_marginTop="150dp"
-		android:layout_marginHorizontal="100dp"
-		android:paddingVertical="72dp"
+		android:layout_marginTop="48dp"
+		android:layout_marginHorizontal="32dp"
+		android:paddingVertical="24dp"
 		android:gravity="center"
 		android:clickable="true"
 		android:focusable="true"
@@ -49,33 +48,33 @@
 		android:text="시작하기"
 		android:fontFamily="@font/pretendard"
 		android:textFontWeight="600"
-		android:textSize="88sp"
+		android:textSize="28sp"
 		android:textColor="@color/white"/>
 
 	<LinearLayout
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
 		android:orientation="horizontal"
-		android:layout_marginTop="25dp"
-		android:layout_marginBottom="125dp"
+		android:layout_marginTop="8dp"
+		android:layout_marginBottom="40dp"
 		android:gravity="center_vertical">
 
 		<TextView
 			android:id="@+id/timer"
 			android:layout_width="wrap_content"
 			android:layout_height="wrap_content"
-			android:text="5"
-			android:textSize="50sp"
-			android:textColor="#777777" />
+			android:text="5초"
+			android:textSize="16sp"
+			android:textColor="@color/flamingo" />
 
 		<TextView
 			android:layout_width="wrap_content"
 			android:layout_height="wrap_content"
 			android:gravity="center_horizontal"
-			android:text="초 후 초기 화면으로 돌아갑니다."
+			android:text=" 후 초기 화면으로 돌아갑니다."
 			android:fontFamily="@font/pretendard"
-			android:textSize="50sp"
-			android:textColor="#777777"/>
+			android:textSize="16sp"
+			android:textColor="#9CA3AF"/>
 
 	</LinearLayout>
 

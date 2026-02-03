@@ -120,13 +120,6 @@ public class Utils {
 		}
 	}
 
-	public static void showToast(Context context, String message) {
-		SpannableStringBuilder biggerText = new SpannableStringBuilder(message);
-		biggerText.setSpan(new RelativeSizeSpan(4f), 0, message.length(), 0);
-
-		Toast.makeText(context, biggerText, Toast.LENGTH_LONG).show();
-	}
-
 	public static void showTimedOkDialog(Context context, @LayoutRes int layoutResId, long timeoutSeconds, View.OnClickListener okListener) {
 		final Dialog dialog = new Dialog(context);
 		dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
@@ -143,7 +136,7 @@ public class Utils {
 			public void onTick(long millisUntilFinished) {
 				if (timerView != null) {
 					long sec = millisUntilFinished / 1000;
-					timerView.setText(String.valueOf(sec));
+					timerView.setText(sec + "초");
 				}
 			}
 

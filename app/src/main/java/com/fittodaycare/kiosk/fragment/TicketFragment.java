@@ -358,8 +358,7 @@ public class TicketFragment extends Fragment {
 
 	private boolean verifyInput() {
 		if (!agreeTermsView.isChecked()) {
-			Utils.showToast(getContext(), "회원이용약관 동의가 필요합니다.");
-//			Toast.makeText(getContext(), "회원이용약관 동의가 필요합니다.", Toast.LENGTH_LONG).show();
+			Toast.makeText(getContext(), "회원이용약관 동의가 필요합니다.", Toast.LENGTH_LONG).show();
 			return false;
 		}
 
@@ -384,8 +383,7 @@ public class TicketFragment extends Fragment {
 
 			paymentLauncher.launch(intent);
 		} catch (Exception e) {
-			Utils.showToast(getContext(), e.getMessage());
-//			Toast.makeText(getContext(), e.getMessage(), Toast.LENGTH_LONG).show();
+			Toast.makeText(getContext(), e.getMessage(), Toast.LENGTH_LONG).show();
 		}
 	}
 

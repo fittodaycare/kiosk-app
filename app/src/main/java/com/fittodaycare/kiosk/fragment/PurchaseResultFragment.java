@@ -133,7 +133,7 @@ public class PurchaseResultFragment extends Fragment {
 			public void onTick(long millisUntilFinished) {
 				if (timerView != null) {
 					long sec = millisUntilFinished / 1000;
-					timerView.setText(String.valueOf(sec));
+					timerView.setText(String.format("%d초", sec));
 				}
 			}
 
