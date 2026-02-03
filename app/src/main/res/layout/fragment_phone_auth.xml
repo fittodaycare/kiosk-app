@@ -61,6 +61,7 @@
 		android:paddingVertical="16dp"
 		android:background="@drawable/bg_input"
 		android:inputType="phone"
+		android:maxLength="13"
 		android:textSize="24sp"
 		android:textColor="@color/ebony"
 		android:hint="010-0000-0000"

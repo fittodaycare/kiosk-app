@@ -180,6 +180,9 @@ public class PhoneNumberFragment extends Fragment {
 		Utils.showTimedOkDialog(requireContext(), R.layout.dialog_member_not_found, 6, new View.OnClickListener() {
 			@Override
 			public void onClick(View view) {
+				requireActivity()
+					.getSupportFragmentManager()
+					.popBackStack();
 			}
 		});
 	}

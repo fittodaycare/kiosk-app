@@ -8,6 +8,7 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 
 import android.os.CountDownTimer;
+import android.telephony.PhoneNumberFormattingTextWatcher;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.LayoutInflater;
@@ -31,6 +32,7 @@ import com.fittodaycare.kiosk.network.model.SignupResponse;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 import okhttp3.ResponseBody;
@@ -113,22 +115,7 @@ public class PhoneAuthFragment extends Fragment {
 		nameView = view.findViewById(R.id.name);
 
 		phoneNumberView = view.findViewById(R.id.phone_number);
-		phoneNumberView.addTextChangedListener(new TextWatcher() {
-			@Override
-			public void afterTextChanged(Editable editable) {
-
-			}
-
-			@Override
-			public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
-
-			}
-
-			@Override
-			public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
-				phoneAvailable = false;
-			}
-		});
+		phoneNumberView.addTextChangedListener(new PhoneNumberFormattingTextWatcher(Locale.KOREA.getCountry()));
 
 		authCodeLayout = view.findViewById(R.id.auth_code_layout);
 		authCodeView = view.findViewById(R.id.auth_code);
@@ -281,7 +268,14 @@ public class PhoneAuthFragment extends Fragment {
 							if (phoneAvailable) {
 								sendAuthCode();
 							} else {
-								Toast.makeText(getContext(), "이미 가입된 전화번호 입니다", Toast.LENGTH_LONG).show();
+								Utils.showTimedOkDialog(requireContext(), R.layout.dialog_member_exists, 6, new View.OnClickListener() {
+									@Override
+									public void onClick(View view) {
+										requireActivity()
+											.getSupportFragmentManager()
+											.popBackStack();
+									}
+								});
 							}
 						} catch (IOException e) {
 						}
