@@ -4,6 +4,7 @@ import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
 
 import android.os.CountDownTimer;
 import android.view.LayoutInflater;
@@ -78,7 +79,6 @@ public class PurchaseResultFragment extends Fragment {
 		if (getArguments() != null) {
 			try {
 				Moshi moshi = new Moshi.Builder().build();
-
 				member = moshi.adapter(Member.class).fromJson(getArguments().getString(ARG_MEMBER));
 				ticket = moshi.adapter(Ticket.class).fromJson(getArguments().getString(ARG_TICKET));
 				startDate = new Date(getArguments().getLong(ARG_START_DATE));
@@ -139,7 +139,8 @@ public class PurchaseResultFragment extends Fragment {
 
 			@Override
 			public void onFinish() {
-				requireActivity().getSupportFragmentManager().popBackStack();
+				requireActivity().getSupportFragmentManager()
+					.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
 			}
 		};
 		timer.start();
