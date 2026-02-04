@@ -211,6 +211,7 @@ public class TicketFragment extends Fragment {
 		Calendar cldr = Calendar.getInstance();
 		cldr.setTime(startDate);
 		cldr.add(ticket.periodType.equals("M") ? Calendar.MONTH : Calendar.DATE, ticket.periodCount);
+		cldr.add(Calendar.DATE, -1);
 
 		endDate = cldr.getTime();
 
