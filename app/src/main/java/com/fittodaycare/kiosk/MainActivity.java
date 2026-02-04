@@ -3,6 +3,7 @@ package com.fittodaycare.kiosk;
 import android.os.Bundle;
 import android.text.InputType;
 import android.text.TextUtils;
+import android.util.Log;
 import android.util.TypedValue;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -10,6 +11,7 @@ import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -23,18 +25,27 @@ import com.fittodaycare.kiosk.network.ApiClient;
 import com.fittodaycare.kiosk.network.ApiInterface;
 import com.fittodaycare.kiosk.network.model.AuthResponse;
 import com.fittodaycare.kiosk.network.model.Center;
-import com.fittodaycare.kiosk.network.model.ConfigResponse;
 import com.fittodaycare.kiosk.network.model.ErrorResponse;
 import com.fittodaycare.kiosk.storage.PreferencesManager;
 
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
+import okhttp3.MediaType;
+import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.RequestBody;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
 public class MainActivity extends AppCompatActivity {
+
+	public static final String TAG = MainActivity.class.getSimpleName();
 
 	TextView titleView;
 
@@ -88,6 +99,11 @@ public class MainActivity extends AppCompatActivity {
 		findViewById(R.id.home).setOnClickListener(view -> {
 			getSupportFragmentManager().popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
 		});
+
+		// 직원호출
+		findViewById(R.id.call).setOnClickListener(view -> {
+			requestStaff();
+		});
 	}
 
 	private void showTitle() {
@@ -133,7 +149,7 @@ public class MainActivity extends AppCompatActivity {
 		apiInterface.authenticate(body)
 			.enqueue(new Callback<>() {
 				@Override
-				public void onResponse(Call<AuthResponse> call, Response<AuthResponse> response) {
+				public void onResponse(@NonNull Call<AuthResponse> call, @NonNull Response<AuthResponse> response) {
 					if (response.isSuccessful()) {
 						AuthResponse authResponse = response.body();
 
@@ -154,7 +170,7 @@ public class MainActivity extends AppCompatActivity {
 				}
 
 				@Override
-				public void onFailure(Call<AuthResponse> call, Throwable t) {
+				public void onFailure(@NonNull Call<AuthResponse> call, @NonNull Throwable t) {
 					Toast.makeText(MainActivity.this, t.getMessage(), Toast.LENGTH_LONG).show();
 				}
 			});
@@ -164,7 +180,7 @@ public class MainActivity extends AppCompatActivity {
 		apiInterface.getCenter(prefsManager.getCenterId())
 			.enqueue(new Callback<>() {
 				@Override
-				public void onResponse(Call<Center> call, Response<Center> response) {
+				public void onResponse(@NonNull Call<Center> call, @NonNull Response<Center> response) {
 					if (response.isSuccessful()) {
 						Center center = response.body();
 
@@ -175,10 +191,48 @@ public class MainActivity extends AppCompatActivity {
 				}
 
 				@Override
-				public void onFailure(Call<Center> call, Throwable t) {
+				public void onFailure(@NonNull Call<Center> call, @NonNull Throwable t) {
 					Toast.makeText(MainActivity.this, t.getMessage(), Toast.LENGTH_LONG).show();
 				}
 			});
+	}
+
+	/**
+	 * 직원호출
+	 */
+	private void requestStaff() {
+		JSONObject body = new JSONObject();
+		try {
+			body.put("centerId", String.valueOf(prefsManager.getCenterId()));
+		} catch (JSONException e) {
+			Log.e(TAG, "Exception", e);
+			return;
+		}
+
+		Request request = new Request.Builder()
+			.url("https://sse-dev.fittodayplus.com/sse/touch/monitor/alert/employee")
+			.header("Authorization", "Bearer " + prefsManager.getAccessToken())
+			.post(RequestBody.create(
+				body.toString(),
+				MediaType.get("application/json; charset=utf-8")
+			))
+			.build();
+
+		OkHttpClient client = new OkHttpClient();
+
+		client.newCall(request).enqueue(new okhttp3.Callback() {
+			@Override
+			public void onFailure(@NonNull okhttp3.Call call, @NonNull IOException e) {
+				Toast.makeText(MainActivity.this, "직원호출에 실패했습니다.", Toast.LENGTH_LONG).show();
+			}
+
+			@Override
+			public void onResponse(@NonNull okhttp3.Call call, @NonNull okhttp3.Response response) {
+				if (!response.isSuccessful()) {
+					Toast.makeText(MainActivity.this, "직원호출에 실패했습니다.", Toast.LENGTH_LONG).show();
+				}
+			}
+		});
 	}
 
 }
