@@ -6,8 +6,6 @@ import android.content.DialogInterface;
 import android.os.Build;
 import android.os.CountDownTimer;
 import android.provider.Settings;
-import android.text.SpannableStringBuilder;
-import android.text.style.RelativeSizeSpan;
 import android.util.Base64;
 import android.view.View;
 import android.view.ViewGroup;
@@ -15,7 +13,6 @@ import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.LayoutRes;
 import androidx.annotation.NonNull;
@@ -28,10 +25,7 @@ import com.squareup.moshi.Moshi;
 
 import org.json.JSONObject;
 
-import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
@@ -110,6 +104,7 @@ public class Utils {
 			WindowInsetsController controller = window.getInsetsController();
 			if (controller != null) {
 				controller.hide(WindowInsets.Type.statusBars() | WindowInsets.Type.navigationBars());
+				controller.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
 			}
 		} else {
 			window.getDecorView().setSystemUiVisibility(
@@ -165,7 +160,7 @@ public class Utils {
 		window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
 		window.setBackgroundDrawableResource(android.R.color.transparent);
 
-		hideSystemBar(window);
+//		hideSystemBar(window);
 
 		dialog.setOnShowListener(d -> timer.start());
 		dialog.show();
@@ -201,7 +196,7 @@ public class Utils {
 		window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
 		window.setBackgroundDrawableResource(android.R.color.transparent);
 
-		hideSystemBar(window);
+//		hideSystemBar(window);
 
 		dialog.show();
 	}
@@ -209,8 +204,7 @@ public class Utils {
 	@Nullable
 	public static ErrorResponse getError(@NonNull Response response) {
 		try (ResponseBody errorBody = response.errorBody()) {
-			JsonAdapter<ErrorResponse> adapter = new Moshi.Builder()
-				.build()
+			JsonAdapter<ErrorResponse> adapter = new Moshi.Builder().build()
 				.adapter(ErrorResponse.class);
 
 			if (errorBody != null) {
