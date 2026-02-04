@@ -135,7 +135,6 @@ public class TicketFragment extends Fragment {
 		if (getArguments() != null) {
 			try {
 				Moshi moshi = new Moshi.Builder().build();
-
 				member = moshi.adapter(Member.class).fromJson(getArguments().getString(ARG_MEMBER));
 				ticket = moshi.adapter(Ticket.class).fromJson(getArguments().getString(ARG_TICKET));
 			} catch (IOException e) {
@@ -263,7 +262,8 @@ public class TicketFragment extends Fragment {
 				container.dayView.setOnClickListener(new View.OnClickListener() {
 					@Override
 					public void onClick(View view) {
-						if (calendarDay.getPosition() != DayPosition.MonthDate) return;
+						if (calendarDay.getPosition() != DayPosition.MonthDate
+							|| calendarDay.getDate().isBefore(LocalDate.now())) return;
 
 						LocalDate beforeDate = selectedDate;
 						selectedDate = calendarDay.getDate();
@@ -276,7 +276,7 @@ public class TicketFragment extends Fragment {
 				container.dayView.setText(String.valueOf(calendarDay.getDate().getDayOfMonth()));
 
 				int colorResId;
-				if (calendarDay.getPosition() == DayPosition.MonthDate) {
+				if (calendarDay.getPosition() == DayPosition.MonthDate && !calendarDay.getDate().isBefore(LocalDate.now())) {
 					if (calendarDay.getDate().isEqual(selectedDate)) {
 						colorResId = R.color.white;
 
@@ -327,7 +327,7 @@ public class TicketFragment extends Fragment {
 			}
 		});
 
-		calendarView.setup(YearMonth.now(), YearMonth.now().plusMonths(12), DayOfWeek.SUNDAY);
+		calendarView.setup(YearMonth.now(), YearMonth.now().plusMonths(6), DayOfWeek.SUNDAY);
 
 		currentYearMonth = YearMonth.from(selectedDate);
 		calendarView.scrollToMonth(currentYearMonth);
@@ -351,7 +351,7 @@ public class TicketFragment extends Fragment {
 		window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
 		window.setBackgroundDrawableResource(android.R.color.transparent);
 
-		Utils.hideSystemBar(window);
+//		Utils.hideSystemBar(window);
 
 		dialog.show();
 	}
