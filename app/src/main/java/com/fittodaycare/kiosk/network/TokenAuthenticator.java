@@ -2,6 +2,8 @@ package com.fittodaycare.kiosk.network;
 
 import android.util.Log;
 
+import androidx.annotation.NonNull;
+
 import com.fittodaycare.kiosk.storage.PreferencesManager;
 
 import org.json.JSONException;
@@ -28,7 +30,7 @@ public class TokenAuthenticator implements Authenticator {
 	}
 
 	@Override
-	public Request authenticate(Route route, Response response) throws IOException {
+	public Request authenticate(Route route, @NonNull Response response) {
 
 		// 무한 루프 방지
 		if (responseCount(response) >= 2) {
@@ -73,7 +75,7 @@ public class TokenAuthenticator implements Authenticator {
 
 			accessToken = body.getString("accessToken");
 			tokenManager.saveToken(accessToken, body.getString("refreshToken"));
-		} catch (JSONException e) {
+		} catch (JSONException | IOException e) {
 			Log.e(TAG, "Exception", e);
 			return null;
 		}

@@ -9,8 +9,6 @@ import androidx.fragment.app.FragmentManager;
 
 import android.os.CountDownTimer;
 import android.telephony.PhoneNumberFormattingTextWatcher;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -220,7 +218,7 @@ public class PhoneAuthFragment extends Fragment {
 	}
 
 	private void showSignupSuccess() {
-		Utils.showTimedOkDialog(requireContext(), R.layout.dialog_signup_success, 6, new View.OnClickListener() {
+		Utils.showAlertTimed(requireContext(), R.drawable.check_circle, getString(R.string.signup_success), getString(R.string.msg_signup_success), 6, new View.OnClickListener() {
 			@Override
 			public void onClick(View view) {
 				goToNext();
@@ -244,14 +242,14 @@ public class PhoneAuthFragment extends Fragment {
 		apiInterface.getPrivacyPolicy()
 			.enqueue(new Callback<>() {
 				@Override
-				public void onResponse(Call<List<PrivacyPolicy>> call, Response<List<PrivacyPolicy>> response) {
+				public void onResponse(@NonNull Call<List<PrivacyPolicy>> call, @NonNull Response<List<PrivacyPolicy>> response) {
 					if (response.isSuccessful()) {
 						privacyPolicy = response.body().get(0).content;
 					}
 				}
 
 				@Override
-				public void onFailure(Call<List<PrivacyPolicy>> call, Throwable t) {
+				public void onFailure(@NonNull Call<List<PrivacyPolicy>> call, @NonNull Throwable t) {
 					Toast.makeText(getContext(), t.getMessage(), Toast.LENGTH_LONG).show();
 				}
 			});
@@ -261,14 +259,14 @@ public class PhoneAuthFragment extends Fragment {
 		apiInterface.existsByPhoneNumber(phoneNumberView.getText().toString().replaceAll("-", ""), false)
 			.enqueue(new Callback<>() {
 				@Override
-				public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
+				public void onResponse(@NonNull Call<ResponseBody> call, @NonNull Response<ResponseBody> response) {
 					if (response.isSuccessful()) {
 						try (ResponseBody responseBody = response.body()) {
 							phoneAvailable = !responseBody.string().equals("true");
 							if (phoneAvailable) {
 								sendAuthCode();
 							} else {
-								Utils.showTimedOkDialog(requireContext(), R.layout.dialog_member_exists, 6, new View.OnClickListener() {
+								Utils.showAlertTimed(requireContext(), R.drawable.big_user_circle, getString(R.string.member_already_exists), getString(R.string.msg_member_already_exists), 6, new View.OnClickListener() {
 									@Override
 									public void onClick(View view) {
 										requireActivity()
@@ -283,7 +281,7 @@ public class PhoneAuthFragment extends Fragment {
 				}
 
 				@Override
-				public void onFailure(Call<ResponseBody> call, Throwable t) {
+				public void onFailure(@NonNull Call<ResponseBody> call, @NonNull Throwable t) {
 					Toast.makeText(getContext(), t.getMessage(), Toast.LENGTH_LONG).show();
 				}
 			});
@@ -298,7 +296,7 @@ public class PhoneAuthFragment extends Fragment {
 		apiInterface.sendPhoneAuthCode(body)
 			.enqueue(new Callback<>() {
 				@Override
-				public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
+				public void onResponse(@NonNull Call<ResponseBody> call, @NonNull Response<ResponseBody> response) {
 					if (response.isSuccessful()) {
 						codeSent = true;
 
@@ -313,7 +311,7 @@ public class PhoneAuthFragment extends Fragment {
 				}
 
 				@Override
-				public void onFailure(Call<ResponseBody> call, Throwable t) {
+				public void onFailure(@NonNull Call<ResponseBody> call, @NonNull Throwable t) {
 					Toast.makeText(getContext(), t.getMessage(), Toast.LENGTH_LONG).show();
 				}
 			});
@@ -329,7 +327,7 @@ public class PhoneAuthFragment extends Fragment {
 		apiInterface.verifyPhoneCode(body)
 			.enqueue(new Callback<>() {
 				@Override
-				public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
+				public void onResponse(@NonNull Call<ResponseBody> call, @NonNull Response<ResponseBody> response) {
 					if (response.isSuccessful()) {
 						signUp();
 					} else {
@@ -341,7 +339,7 @@ public class PhoneAuthFragment extends Fragment {
 				}
 
 				@Override
-				public void onFailure(Call<ResponseBody> call, Throwable t) {
+				public void onFailure(@NonNull Call<ResponseBody> call, @NonNull Throwable t) {
 					Toast.makeText(getContext(), t.getMessage(), Toast.LENGTH_LONG).show();
 				}
 			});
@@ -364,7 +362,7 @@ public class PhoneAuthFragment extends Fragment {
 		apiInterface.registerUser(body)
 			.enqueue(new Callback<>() {
 				@Override
-				public void onResponse(Call<SignupResponse> call, Response<SignupResponse> response) {
+				public void onResponse(@NonNull Call<SignupResponse> call, @NonNull Response<SignupResponse> response) {
 					if (response.isSuccessful()) {
 						SignupResponse signupResponse = response.body();
 
@@ -383,7 +381,7 @@ public class PhoneAuthFragment extends Fragment {
 				}
 
 				@Override
-				public void onFailure(Call<SignupResponse> call, Throwable t) {
+				public void onFailure(@NonNull Call<SignupResponse> call, @NonNull Throwable t) {
 					Toast.makeText(getContext(), t.getMessage(), Toast.LENGTH_LONG).show();
 				}
 			});

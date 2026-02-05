@@ -88,7 +88,9 @@ public class TicketListFragment extends Fragment {
 		super.onCreate(savedInstanceState);
 		if (getArguments() != null) {
 			try {
-				member = new Moshi.Builder().build().adapter(Member.class).fromJson(getArguments().getString(ARG_MEMBER));
+				member = new Moshi.Builder().build()
+					.adapter(Member.class)
+					.fromJson(getArguments().getString(ARG_MEMBER));
 			} catch (IOException e) {
 			}
 		}
@@ -207,7 +209,7 @@ public class TicketListFragment extends Fragment {
 		ticketCall = apiInterface.searchTicket(body);
 		ticketCall.enqueue(new Callback<>() {
 			@Override
-			public void onResponse(Call<TicketResponse> call, Response<TicketResponse> response) {
+			public void onResponse(@NonNull Call<TicketResponse> call, @NonNull Response<TicketResponse> response) {
 				if (!body.get("ticketType").equals(ticketType)) return;
 
 				ticketList.clear();
@@ -226,7 +228,7 @@ public class TicketListFragment extends Fragment {
 			}
 
 			@Override
-			public void onFailure(Call<TicketResponse> call, Throwable t) {
+			public void onFailure(@NonNull Call<TicketResponse> call, @NonNull Throwable t) {
 				if (!"Canceled".equals(t.getMessage()) && !"Socket closed".equals(t.getMessage())) {
 					Toast.makeText(getContext(), t.getMessage(), Toast.LENGTH_LONG).show();
 				}

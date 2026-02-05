@@ -177,7 +177,7 @@ public class PhoneNumberFragment extends Fragment {
 	}
 
 	private void showMemberNotFound() {
-		Utils.showTimedOkDialog(requireContext(), R.layout.dialog_member_not_found, 6, new View.OnClickListener() {
+		Utils.showAlertTimed(requireContext(), R.drawable.big_user_circle, getString(R.string.member_not_found), getString(R.string.msg_member_not_found), 6, new View.OnClickListener() {
 			@Override
 			public void onClick(View view) {
 				requireActivity()

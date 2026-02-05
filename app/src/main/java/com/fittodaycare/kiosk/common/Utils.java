@@ -12,9 +12,10 @@ import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
+import android.widget.ImageView;
 import android.widget.TextView;
 
-import androidx.annotation.LayoutRes;
+import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
@@ -115,13 +116,17 @@ public class Utils {
 		}
 	}
 
-	public static void showTimedOkDialog(Context context, @LayoutRes int layoutResId, long timeoutSeconds, View.OnClickListener okListener) {
+	public static void showAlertTimed(Context context, @DrawableRes int iconResId, String headline, String message, long timeoutSeconds, View.OnClickListener okListener) {
 		final Dialog dialog = new Dialog(context);
 		dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
-		dialog.setContentView(layoutResId);
+		dialog.setContentView(R.layout.dialog_timer_alert);
 
 		dialog.setCanceledOnTouchOutside(false);
 		dialog.setCancelable(false);
+
+		((ImageView) dialog.findViewById(R.id.icon)).setImageResource(iconResId);
+		((TextView) dialog.findViewById(R.id.headline)).setText(headline);
+		((TextView) dialog.findViewById(R.id.message)).setText(message);
 
 		TextView timerView = dialog.findViewById(R.id.timer);
 
