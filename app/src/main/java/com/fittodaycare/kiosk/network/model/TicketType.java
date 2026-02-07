@@ -2,10 +2,10 @@ package com.fittodaycare.kiosk.network.model;
 
 import com.squareup.moshi.Json;
 
-public class TicketCategory {
+public class TicketType {
 
     @Json(name="type")
-    public String type;
+    public String code;
 
     @Json(name="label")
     public String label;

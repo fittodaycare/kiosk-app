@@ -11,7 +11,8 @@
 	<ImageView
 		android:id="@+id/cover"
 		android:layout_width="match_parent"
-		android:layout_height="300dp"
+		android:layout_height="0dp"
+		android:layout_weight="1"
 		android:scaleType="centerCrop"
 		android:background="@color/black"/>
 
@@ -19,13 +20,13 @@
 		android:id="@+id/headline"
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
-		android:layout_marginTop="40dp"
+		android:layout_marginTop="32dp"
 		android:layout_marginHorizontal="50dp"
 		android:singleLine="true"
 		android:ellipsize="end"
 		android:text="센터에서 적은 한마디가 노출됩니다."
 		android:fontFamily="@font/pretendard"
-		android:textSize="20sp"
+		android:textSize="26sp"
 		android:textFontWeight="500"
 		android:textColor="@color/ebony"/>
 
@@ -33,21 +34,22 @@
 		android:id="@+id/subtitle"
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
-		android:layout_marginTop="10dp"
-		android:layout_marginHorizontal="78dp"
+		android:layout_marginTop="12dp"
+		android:layout_marginHorizontal="32dp"
 		android:gravity="center_horizontal"
 		android:maxLines="2"
 		android:ellipsize="end"
 		android:text="센터에서 적은 한마디가 노출됩니다. 문구 길이 최대 N자까지 허용 가능합니다."
 		android:fontFamily="@font/pretendard"
-		android:textSize="16sp"
+		android:textSize="20sp"
 		android:textColor="@color/pale_sky"/>
 
 	<LinearLayout
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
 		android:orientation="horizontal"
-		android:layout_marginTop="32dp"
+		android:layout_marginTop="20dp"
+		android:layout_marginBottom="46dp"
 		android:layout_marginHorizontal="32dp">
 
 		<LinearLayout
@@ -62,7 +64,7 @@
 			android:clipToOutline="true"
 			android:foreground="?attr/selectableItemBackgroundBorderless"
 			android:background="@drawable/bg_zircon_round"
-			android:paddingVertical="45dp">
+			android:paddingVertical="24dp">
 
 			<ImageView
 				android:layout_width="120dp"
@@ -72,10 +74,10 @@
 			<TextView
 				android:layout_width="wrap_content"
 				android:layout_height="wrap_content"
-				android:layout_marginTop="18dp"
+				android:layout_marginTop="32dp"
 				android:text="아직 회원이 아니에요."
 				android:fontFamily="@font/pretendard"
-				android:textSize="12sp"
+				android:textSize="16sp"
 				android:textFontWeight="500"
 				android:textColor="@color/pale_sky"/>
 
@@ -85,7 +87,7 @@
 				android:layout_marginTop="4dp"
 				android:text="회원 가입"
 				android:fontFamily="@font/pretendard"
-				android:textSize="28sp"
+				android:textSize="32sp"
 				android:textStyle="bold"
 				android:textColor="@color/ebony"/>
 
@@ -107,7 +109,7 @@
 			android:clipToOutline="true"
 			android:foreground="?attr/selectableItemBackgroundBorderless"
 			android:background="@drawable/bg_zircon_round"
-			android:paddingVertical="45dp">
+			android:paddingVertical="24dp">
 
 			<ImageView
 				android:layout_width="120dp"
@@ -117,10 +119,10 @@
 			<TextView
 				android:layout_width="wrap_content"
 				android:layout_height="wrap_content"
-				android:layout_marginTop="18dp"
+				android:layout_marginTop="32dp"
 				android:text="센터에 등록된 회원이라면"
 				android:fontFamily="@font/pretendard"
-				android:textSize="12sp"
+				android:textSize="16sp"
 				android:textFontWeight="500"
 				android:textColor="@color/pale_sky"/>
 
@@ -130,7 +132,7 @@
 				android:layout_marginTop="4dp"
 				android:text="회원 인증"
 				android:fontFamily="@font/pretendard"
-				android:textSize="28sp"
+				android:textSize="32sp"
 				android:textStyle="bold"
 				android:textColor="@color/ebony"/>
 

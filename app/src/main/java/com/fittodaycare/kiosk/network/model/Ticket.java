@@ -19,6 +19,9 @@ public class Ticket {
     @Json(name="cp_prod_comment")
     public String comment;
 
+    @Json(name="cp_ticket_type_cd")
+    public String ticketType;
+
     @Json(name="cp_sell_price")
     public int price;
 
@@ -36,4 +39,21 @@ public class Ticket {
 
     @Json(name="cp_less_cnt_type_cd")
     public String lessonCountType;
+
+    public String getDurationLabel() {
+        String duration = "";
+
+        if (!ticketType.equals("S") && !ticketType.equals("L")) {
+            if (lessonCountType.equals("U")) {
+                duration = "무제한";
+            } else {
+                duration = String.format("%d회", lessonCount);
+            }
+
+            duration += " / ";
+        }
+        duration += String.format("%s%s", periodCount, periodType.equals("M") ? "개월" : "일");
+
+        return duration;
+    }
 }

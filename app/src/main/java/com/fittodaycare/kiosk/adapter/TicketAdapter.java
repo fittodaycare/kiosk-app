@@ -18,6 +18,7 @@ import java.text.NumberFormat;
 import java.util.List;
 
 import com.fittodaycare.kiosk.R;
+import com.fittodaycare.kiosk.storage.PreferencesManager;
 
 public class TicketAdapter extends RecyclerView.Adapter<TicketAdapter.TicketViewHolder> {
 
@@ -55,6 +56,7 @@ public class TicketAdapter extends RecyclerView.Adapter<TicketAdapter.TicketView
 
 		ImageView ivTicket;
 		TextView tvName;
+		TextView tvDuration;
 		TextView tvPrice;
 
 		TicketViewHolder(@NonNull View itemView) {
@@ -62,11 +64,17 @@ public class TicketAdapter extends RecyclerView.Adapter<TicketAdapter.TicketView
 
 			ivTicket = itemView.findViewById(R.id.thumbnail);
 			tvName   = itemView.findViewById(R.id.name);
+			tvDuration = itemView.findViewById(R.id.duration);
 			tvPrice  = itemView.findViewById(R.id.price);
 		}
 
 		void bind(int position, @NonNull Ticket ticket) {
-			tvName.setText(ticket.name);
+			PreferencesManager prefsManager = PreferencesManager.getInstance(itemView.getContext());
+
+			tvName.setText(String.format("[%s]%s", prefsManager.getTicketTypeLabel(ticket.ticketType), ticket.name));
+
+			tvDuration.setText(ticket.getDurationLabel());
+
 			tvPrice.setText(NumberFormat.getInstance().format(ticket.price) + "원");
 
 			if (ticket.coverImageUrl != null) {

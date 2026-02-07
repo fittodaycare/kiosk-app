@@ -21,7 +21,7 @@ import com.fittodaycare.kiosk.network.ApiClient;
 import com.fittodaycare.kiosk.network.ApiInterface;
 import com.fittodaycare.kiosk.network.model.Member;
 import com.fittodaycare.kiosk.network.model.Ticket;
-import com.fittodaycare.kiosk.network.model.TicketCategory;
+import com.fittodaycare.kiosk.network.model.TicketType;
 import com.fittodaycare.kiosk.network.model.TicketResponse;
 import com.fittodaycare.kiosk.storage.PreferencesManager;
 import com.google.android.material.tabs.TabLayout;
@@ -113,14 +113,14 @@ public class TicketListFragment extends Fragment {
 	private void initView(@NonNull View view) {
 		TabLayout tabLayout = view.findViewById(R.id.tabLayout);
 
-		List<TicketCategory> categoryConfig = PreferencesManager.getInstance(getContext()).getCategoryConfig();
+		List<TicketType> categoryConfig = PreferencesManager.getInstance(getContext()).getCategoryConfig();
 
-		for (TicketCategory config : categoryConfig) {
+		for (TicketType config : categoryConfig) {
 			if (config.visible) {
-				tabLayout.addTab(tabLayout.newTab().setText(config.label).setTag(config.type));
+				tabLayout.addTab(tabLayout.newTab().setText(config.label).setTag(config.code));
 
 				if (ticketType == null) {
-					ticketType = config.type;
+					ticketType = config.code;
 				}
 			}
 		}
@@ -147,7 +147,7 @@ public class TicketListFragment extends Fragment {
 		RecyclerView recyclerView = view.findViewById(R.id.list);
 		ticketAdapter = new TicketAdapter(ticketList);
 		recyclerView.setAdapter(ticketAdapter);
-		recyclerView.addItemDecoration(new GridSpacingItemDecoration(3, Utils.dpToPx(getContext(), 16), Utils.dpToPx(getContext(), 20), false));
+		recyclerView.addItemDecoration(new GridSpacingItemDecoration(3, Utils.dpToPx(getContext(), 16), Utils.dpToPx(getContext(), 32), false));
 		ticketAdapter.setOnItemClickListener(new ItemClickListener() {
 			@Override
 			public void onItemClick(int position, int id) {
@@ -203,7 +203,7 @@ public class TicketListFragment extends Fragment {
 			put("stockUseYn", true);
 			put("kioskUsable", true);
 			put("page", pageNo);
-			put("limit", 12);
+			put("limit", 6);
 		}};
 
 		ticketCall = apiInterface.searchTicket(body);

@@ -7,7 +7,7 @@ import androidx.annotation.NonNull;
 
 import com.fittodaycare.kiosk.common.Utils;
 import com.fittodaycare.kiosk.network.model.ConfigResponse;
-import com.fittodaycare.kiosk.network.model.TicketCategory;
+import com.fittodaycare.kiosk.network.model.TicketType;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -36,7 +36,7 @@ public class PreferencesManager {
     static final String KEY_TERMS_SERVICE = "terms_service";
     static final String KEY_CONFIG_UPDATE_AT = "config_update_at";
 
-    private List<TicketCategory> categoryConfig;
+    private List<TicketType> categoryConfig;
 
     private PreferencesManager(@NonNull Context context) {
         prefs = context.getApplicationContext()
@@ -138,15 +138,23 @@ public class PreferencesManager {
         return prefs.getString(KEY_TERMS_SERVICE, null);
     }
 
-    public void setCategoryConfig(List<TicketCategory> config) {
+    public void setCategoryConfig(List<TicketType> config) {
         categoryConfig = config;
     }
 
-    public List<TicketCategory> getCategoryConfig() {
+    public List<TicketType> getCategoryConfig() {
         return categoryConfig;
     }
 
     public long getConfigUpdateAt() {
         return prefs.getLong(KEY_CONFIG_UPDATE_AT, 0);
+    }
+
+    public String getTicketTypeLabel(String code) {
+        for (TicketType ticketType : categoryConfig) {
+            if (ticketType.code.equals(code)) return ticketType.label;
+        }
+
+        return null;
     }
 }

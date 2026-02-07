@@ -23,7 +23,7 @@ public class ConfigResponse {
     public String termsService;
 
     @Json(name="categoryConfig")
-    public List<TicketCategory> categoryConfig;
+    public List<TicketType> categoryConfig;
 
     @Json(name="updatedAt")
     public Date updatedAt;

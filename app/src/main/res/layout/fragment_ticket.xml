@@ -41,7 +41,7 @@
 			android:layout_width="wrap_content"
 			android:layout_height="wrap_content"
 			android:layout_toEndOf="@id/thumbnail"
-			android:paddingTop="8dp"
+			android:paddingTop="4dp"
 			android:lines="1"
 			android:minLines="1"
 			android:ellipsize="end"
@@ -52,13 +52,25 @@
 			tools:text="[그룹레슨]모닝레슨 패키지 3개월" />
 
 		<TextView
-			android:id="@+id/desc"
+			android:id="@+id/duration"
 			android:layout_width="wrap_content"
 			android:layout_height="wrap_content"
 			android:layout_below="@id/name"
 			android:layout_toEndOf="@id/thumbnail"
 			android:layout_marginTop="12dp"
-			android:paddingBottom="8dp"
+			android:fontFamily="@font/pretendard"
+			android:textColor="#1F2937"
+			android:textSize="18sp"
+			tools:text="30회 / 3개월" />
+
+		<TextView
+			android:id="@+id/desc"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_below="@id/duration"
+			android:layout_toEndOf="@id/thumbnail"
+			android:layout_marginTop="8dp"
+			android:paddingBottom="4dp"
 			android:lines="2"
 			android:minLines="2"
 			android:ellipsize="end"

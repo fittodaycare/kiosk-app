@@ -159,7 +159,10 @@ public class TicketFragment extends Fragment {
 			.load(ticket.coverImageUrl)
 			.into(thumbnailView);
 
-		((TextView) view.findViewById(R.id.name)).setText(ticket.name);
+		((TextView) view.findViewById(R.id.name)).setText(String.format("[%s]%s", prefsManager.getTicketTypeLabel(ticket.ticketType), ticket.name));
+
+		((TextView) view.findViewById(R.id.duration)).setText(ticket.getDurationLabel());
+
 		((TextView) view.findViewById(R.id.desc)).setText(ticket.comment);
 
 		view.findViewById(R.id.calendar).setOnClickListener(new View.OnClickListener() {
