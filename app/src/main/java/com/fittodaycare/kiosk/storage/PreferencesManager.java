@@ -6,6 +6,7 @@ import android.content.SharedPreferences;
 import androidx.annotation.NonNull;
 
 import com.fittodaycare.kiosk.common.Utils;
+import com.fittodaycare.kiosk.network.model.Center;
 import com.fittodaycare.kiosk.network.model.ConfigResponse;
 import com.fittodaycare.kiosk.network.model.TicketType;
 
@@ -37,6 +38,8 @@ public class PreferencesManager {
     static final String KEY_CONFIG_UPDATE_AT = "config_update_at";
 
     private List<TicketType> categoryConfig;
+
+    private Center center;
 
     private PreferencesManager(@NonNull Context context) {
         prefs = context.getApplicationContext()
@@ -116,14 +119,20 @@ public class PreferencesManager {
         return prefs.getInt(KEY_CENTER_ID, 0);
     }
 
-    public void setCenterName(String name) {
+    public void setCenter(Center center) {
+        this.center = center;
+
         prefs.edit()
-            .putString(KEY_CENTER_NAME, name)
+            .putString(KEY_CENTER_NAME, center.name)
             .apply();
     }
 
     public String getCenterName() {
         return prefs.getString(KEY_CENTER_NAME, null);
+    }
+
+    public Center getCenter() {
+        return center;
     }
 
     public int getKioskId() {

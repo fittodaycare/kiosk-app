@@ -3,9 +3,16 @@ package com.fittodaycare.kiosk.common;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.DialogInterface;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
 import android.os.Build;
+import android.os.Bundle;
 import android.os.CountDownTimer;
 import android.provider.Settings;
+import android.text.TextPaint;
 import android.util.Base64;
 import android.view.View;
 import android.view.ViewGroup;
@@ -92,6 +99,16 @@ public class Utils {
 
 		SimpleDateFormat sdf = new SimpleDateFormat(pattern);
 		return sdf.format(date);
+	}
+
+	@Nullable
+	public static Date parseDate(String dateString, String pattern) {
+		try {
+			SimpleDateFormat sdf = new SimpleDateFormat(pattern);
+			return sdf.parse(dateString);
+		} catch (Exception e) {
+			return null;
+		}
 	}
 
 	public static String getDeviceId(@NonNull Context context) {
@@ -232,5 +249,70 @@ public class Utils {
 		} catch (Exception e) {
 			return null;
 		}
+	}
+
+	@NonNull
+	public static JSONObject intentToJson(Intent intent) {
+		JSONObject json = new JSONObject();
+
+		try {
+			Bundle extras = intent.getExtras();
+			if (extras != null) {
+				for (String key : extras.keySet()) {
+					Object value = extras.get(key);
+					json.put(key, value);
+				}
+			}
+		} catch (Exception e) {
+		}
+
+		return json;
+	}
+
+	/**
+	 * POS 프린터에 필드 형식의 텍스트 출력을 위한 비트맵 생성
+	 * @param texts
+	 * @param lineWidth
+	 * @param fontSize
+	 * @return
+	 */
+	@Nullable
+	public static Bitmap DrawTexts(@NonNull String[] texts, int lineWidth, int fontSize) {
+		if (texts.length == 0) return null;
+
+		TextPaint textPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+		textPaint.setColor(Color.BLACK);
+		textPaint.setTextSize(fontSize);
+
+		Paint.FontMetrics fm = textPaint.getFontMetrics();
+		int height = (int)(Math.abs(fm.top) + Math.abs(fm.bottom));
+
+		Bitmap b = Bitmap.createBitmap(lineWidth, height, Bitmap.Config.RGB_565);
+
+		Canvas c = new Canvas(b);
+
+		Paint bg = new Paint();
+		bg.setColor(Color.WHITE);
+		c.drawRect(0, 0, lineWidth, height, bg);
+
+		float baseline = Math.abs(fm.top);
+
+		// 좌측
+		textPaint.setTextAlign(Paint.Align.LEFT);
+		c.drawText(texts[0], 0, baseline, textPaint);
+
+		// 중앙
+		if (texts.length > 2) {
+			textPaint.setTextAlign(Paint.Align.CENTER);
+			c.drawText(texts[1], lineWidth/2f, baseline, textPaint);
+		}
+
+		// 우측
+		if (texts.length > 1) {
+			textPaint.setTextAlign(Paint.Align.RIGHT);
+			c.drawText(texts[texts.length-1], lineWidth, baseline, textPaint);
+		}
+
+		return b;
 	}
 }

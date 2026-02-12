@@ -3,6 +3,7 @@ package com.fittodaycare.kiosk.fragment;
 import android.app.Dialog;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Bundle;
 
@@ -12,6 +13,7 @@ import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -23,11 +25,14 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.bumptech.glide.Glide;
+import com.fittodaycare.kiosk.MainActivity;
 import com.fittodaycare.kiosk.R;
 import com.fittodaycare.kiosk.common.Utils;
 import com.fittodaycare.kiosk.network.ApiClient;
 import com.fittodaycare.kiosk.network.ApiInterface;
+import com.fittodaycare.kiosk.network.model.Center;
 import com.fittodaycare.kiosk.network.model.ContractResponse;
+import com.fittodaycare.kiosk.network.model.ErrorResponse;
 import com.fittodaycare.kiosk.network.model.Member;
 import com.fittodaycare.kiosk.network.model.Ticket;
 import com.fittodaycare.kiosk.storage.PreferencesManager;
@@ -38,6 +43,9 @@ import com.kizitonwose.calendar.view.CalendarView;
 import com.kizitonwose.calendar.view.MonthDayBinder;
 import com.kizitonwose.calendar.view.MonthHeaderFooterBinder;
 import com.kizitonwose.calendar.view.ViewContainer;
+import com.sewoo.jpos.command.ESCPOSConst;
+import com.sewoo.jpos.printer.ESCPOSPrinter;
+import com.sewoo.jpos.printer.LKPrint;
 import com.squareup.moshi.Moshi;
 
 import java.io.IOException;
@@ -67,6 +75,10 @@ import retrofit2.Response;
  */
 public class TicketFragment extends Fragment {
 
+	public static final String TAG = TicketFragment.class.getSimpleName();
+
+	private static final String APP_LINK = "https://fittoday-user.onelink.me/4RLe/yqvs8tr4";
+
 	private static final String ARG_MEMBER = "member";
 	private static final String ARG_TICKET = "ticket";
 
@@ -80,6 +92,8 @@ public class TicketFragment extends Fragment {
 
 	Date startDate;
 	Date endDate;
+
+	String purchaseName;
 
 	YearMonth currentYearMonth;
 	LocalDate selectedDate;
@@ -96,14 +110,18 @@ public class TicketFragment extends Fragment {
 		String ledCode = resultIntent.getStringExtra("rtn_LEDCode");
 		String serverMsg1 = resultIntent.getStringExtra("rtn_ServerMsg1");
 
-		if (result.getResultCode() == 1) {
-			if (byActive.equals("OutSideAppr")) {
-				createContract();
-			}
-		} else {
-			if (byActive.equals("OutSideAppr")) {
+		if (byActive.equals("OutSideAppr")) {
+			if (result.getResultCode() == 1) {
+				purchaseName = resultIntent.getStringExtra("rtn_PurchaseName");
+
+				createContract(resultIntent);
+
+				printReceipt(resultIntent);
+			} else {
+				Toast.makeText(getContext(), serverMsg1, Toast.LENGTH_LONG).show();
 			}
 		}
+
 	});
 
 	public TicketFragment() {
@@ -202,8 +220,8 @@ public class TicketFragment extends Fragment {
 			public void onClick(View view) {
 				if (!verifyInput()) return;
 
-//				startPayment();
-				goToResult();
+				showPayType();
+//				goToResult();
 			}
 		});
 	}
@@ -369,25 +387,127 @@ public class TicketFragment extends Fragment {
 		return true;
 	}
 
-	private void startPayment() {
+	private void showPayType() {
+		final Dialog dialog = new Dialog(getContext());
+		dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+		dialog.setContentView(R.layout.dialog_transaction);
+
+		dialog.findViewById(R.id.cancel).setOnClickListener(new View.OnClickListener() {
+			@Override
+			public void onClick(View view) {
+				dialog.dismiss();
+			}
+		});
+
+		dialog.findViewById(R.id.card).setOnClickListener(new View.OnClickListener() {
+			@Override
+			public void onClick(View view) {
+				dialog.dismiss();
+
+				startPayment("S0");
+			}
+		});
+
+		dialog.findViewById(R.id.pay).setOnClickListener(new View.OnClickListener() {
+			@Override
+			public void onClick(View view) {
+				dialog.dismiss();
+
+				startPayment("Q0");
+			}
+		});
+
+		Window window = dialog.getWindow();
+		window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+		window.setBackgroundDrawableResource(android.R.color.transparent);
+
+//		hideSystemBar(window);
+
+		dialog.show();
+	}
+
+	private void startPayment(String transType) {
 		try {
 			Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("newvpos_app://vpos_auth_activity"));
 			intent.putExtra("byActive", "OutSideAppr");
-			intent.putExtra("byTran", "S0");			// 거래구분 - 신용승인
+			intent.putExtra("byTran", transType);			// 거래구분 - 신용승인
 			intent.putExtra("byTID", prefsManager.getVanTid());	// 단말기번호
 			intent.putExtra("byInstall", "00");		// 할부개월 - 일시불
 			intent.putExtra("byAmt", String.valueOf(ticket.price));	// 승인금액
 			transactionNo = Utils.formatDate(new Date(), "HHmmss");
 			intent.putExtra("byTranSerial", transactionNo);	// 거래일련번호
-			intent.putExtra("byTaxAmt", "");			// 세금
-			intent.putExtra("bySfeeAmt", "");			// 봉사료
-			intent.putExtra("byFreeAmt", "");			// 비과세
+			intent.putExtra("byTaxAmt", "000000000");	// 세금
+			intent.putExtra("bySfeeAmt", "000000000");	// 봉사료
+			intent.putExtra("byFreeAmt", "000000000");	// 비과세
 			intent.putExtra("bySeumGbun", "  ");		// 세움거래구분
 			intent.putExtra("byPrintBill", "Y");		// 코밴향 영수증 출력여부
 
 			paymentLauncher.launch(intent);
 		} catch (Exception e) {
 			Toast.makeText(getContext(), e.getMessage(), Toast.LENGTH_LONG).show();
+		}
+	}
+
+	private void printReceipt(Intent paymentResult)	{
+		ESCPOSPrinter escposPrinter = ((MainActivity) getActivity()).escposPrinter;
+		if (escposPrinter == null) {
+			Toast.makeText(getContext(), "프린터를 찾을수 없습니다.", Toast.LENGTH_LONG).show();
+			return;
+		}
+
+		Center center = prefsManager.getCenter();
+
+		int nLineWidth = 576;
+		int contentTextSize = 26;
+
+		Bitmap bitmap;
+
+		try {
+			escposPrinter.printAndroidFont("영수증(회원용)", nLineWidth, LKPrint.LK_TXT_4WIDTH, ESCPOSConst.LK_ALIGNMENT_CENTER);
+			escposPrinter.printNormal("------------------------------------------------\r\n");
+			escposPrinter.printAndroidFont("매\u3000장\u3000명 : " + center.name, nLineWidth, contentTextSize, ESCPOSConst.LK_ALIGNMENT_LEFT);
+			escposPrinter.printAndroidFont("대\u3000\u3000\u3000표 : " + center.contactUserName, nLineWidth, contentTextSize, ESCPOSConst.LK_ALIGNMENT_LEFT);
+			escposPrinter.printAndroidFont("사업자번호 : ", nLineWidth, contentTextSize, ESCPOSConst.LK_ALIGNMENT_LEFT);
+			escposPrinter.printAndroidFont("연\u3000락\u3000처 : " + center.contactUserTel, nLineWidth, contentTextSize, ESCPOSConst.LK_ALIGNMENT_LEFT);
+			escposPrinter.printAndroidFont("주\u3000\u3000\u3000소 : " + center.getFullAdreess(), nLineWidth, contentTextSize, ESCPOSConst.LK_ALIGNMENT_LEFT);
+			escposPrinter.printNormal("------------------------------------------------\r\n");
+			escposPrinter.printAndroidFont("구매\u3000일시 : " + Utils.formatDate(Utils.parseDate(paymentResult.getStringExtra("rtn_SevDate") + " " + paymentResult.getStringExtra("rtn_SevTime"), "yyMMdd HHmmss"), "yyyy-MM-dd HH:mm:ss"),
+				nLineWidth, contentTextSize, ESCPOSConst.LK_ALIGNMENT_LEFT);
+			escposPrinter.printAndroidFont("회\u3000원\u3000명 : " + Utils.maskName(member.name), nLineWidth, contentTextSize, ESCPOSConst.LK_ALIGNMENT_LEFT);
+			escposPrinter.printAndroidFont("핸드폰번호 : " + Utils.maskPhoneNumber(member.phone), nLineWidth, contentTextSize, ESCPOSConst.LK_ALIGNMENT_LEFT);
+			escposPrinter.printNormal("------------------------------------------------\r\n");
+			bitmap = Utils.DrawTexts(new String[] {"이용권명", "수량", "판매금액"}, nLineWidth, contentTextSize);
+			escposPrinter.printBitmap(bitmap, LKPrint.LK_ALIGNMENT_LEFT);
+			bitmap = Utils.DrawTexts(new String[] {ticket.name, "1", NumberFormat.getInstance().format(ticket.price)}, nLineWidth, contentTextSize);
+			escposPrinter.printBitmap(bitmap, LKPrint.LK_ALIGNMENT_LEFT);
+			escposPrinter.printNormal("------------------------------------------------\r\n\r\n");
+			bitmap = Utils.DrawTexts(new String[] {"판매\u3000금액", NumberFormat.getInstance().format(ticket.price)}, nLineWidth, contentTextSize);
+			escposPrinter.printBitmap(bitmap, LKPrint.LK_ALIGNMENT_LEFT);
+			bitmap = Utils.DrawTexts(new String[] {"부\u3000가\u3000세", "0"}, nLineWidth, contentTextSize);
+			escposPrinter.printBitmap(bitmap, LKPrint.LK_ALIGNMENT_LEFT);
+			bitmap = Utils.DrawTexts(new String[] {"합계\u3000금액", NumberFormat.getInstance().format(ticket.price)}, nLineWidth, contentTextSize);
+			escposPrinter.printBitmap(bitmap, LKPrint.LK_ALIGNMENT_LEFT);
+			escposPrinter.printNormal("------------------------------------------------\r\n");
+			bitmap = Utils.DrawTexts(new String[] {"카드결제", NumberFormat.getInstance().format(ticket.price)}, nLineWidth, contentTextSize);
+			escposPrinter.printBitmap(bitmap, LKPrint.LK_ALIGNMENT_LEFT);
+			escposPrinter.printNormal("------------------------------------------------\r\n");
+			escposPrinter.printAndroidFont("[카드번호] " + paymentResult.getStringExtra("rtn_CardBinNum"), nLineWidth, contentTextSize, ESCPOSConst.LK_ALIGNMENT_LEFT);
+			escposPrinter.printAndroidFont("[가  맹  점] ", nLineWidth, contentTextSize, ESCPOSConst.LK_ALIGNMENT_LEFT);
+			escposPrinter.printAndroidFont("[할부개월] ", nLineWidth, contentTextSize, ESCPOSConst.LK_ALIGNMENT_LEFT);
+			escposPrinter.printAndroidFont("[승인번호] " + paymentResult.getStringExtra("rtn_Authno"), nLineWidth, contentTextSize, ESCPOSConst.LK_ALIGNMENT_LEFT);
+			escposPrinter.printAndroidFont("[매입사명] " + paymentResult.getStringExtra("rtn_PurchaseName"), nLineWidth, contentTextSize, ESCPOSConst.LK_ALIGNMENT_LEFT);
+			escposPrinter.printAndroidFont("[결제금액] " + NumberFormat.getInstance().format(ticket.price) + " 원", nLineWidth, contentTextSize, ESCPOSConst.LK_ALIGNMENT_LEFT);
+			escposPrinter.printNormal("------------------------------------------------\r\n\r\n");
+			escposPrinter.printAndroidFont("QR 코드를 출입기기에 스캔해 주세요.\r\n", nLineWidth, contentTextSize, ESCPOSConst.LK_ALIGNMENT_LEFT);
+			String data = "https://fittoday-user.onelink.me/4RLe/yqvs8tr4";
+			escposPrinter.printQRCode(data, data.length(), 5, ESCPOSConst.LK_QRCODE_EC_LEVEL_L, ESCPOSConst.LK_ALIGNMENT_CENTER);
+
+			escposPrinter.lineFeed(3);
+			escposPrinter.cutPaper();
+		} catch (IOException e) {
+			Log.e(TAG, "Exception", e);
+
+			Toast.makeText(getContext(), "영수증 출력에 실패하였습니다.", Toast.LENGTH_LONG).show();
 		}
 	}
 
@@ -398,12 +518,12 @@ public class TicketFragment extends Fragment {
 
 		requireActivity().getSupportFragmentManager()
 			.beginTransaction()
-			.add(R.id.container, PurchaseResultFragment.newInstance(member, ticket, startDate, "신한카드 / 일시불"))
+			.add(R.id.container, PurchaseResultFragment.newInstance(member, ticket, startDate, purchaseName))
 			.addToBackStack(null)
 			.commit();
 	}
 
-	private void createContract() {
+	private void createContract(@NonNull Intent paymentResult) {
 		Map<String, Object> product = new HashMap<>() {{
 			put("centerProductId", ticket.id);
 			put("centerProductVersion", ticket.productVersion);
@@ -417,6 +537,21 @@ public class TicketFragment extends Fragment {
 			put("lessonCountType", ticket.lessonCountType);
 			put("lessonCount", ticket.lessonCount);
 			put("lessonResverStaffYn", "N");
+		}};
+
+		Map<String, Object> bill = new HashMap<>() {{
+			put("debtYn", false);
+			put("billSeq", 0);
+			put("buyDate", Utils.formatDate(new Date(), "yyyy-MM-dd"));
+			put("billPrice", ticket.price);
+			put("payType", "K");	// 결제 수단
+			put("npReqPrice", 0);
+			put("mileage", 0);
+			put("npTid", prefsManager.getVanTid());
+			put("npCardType", paymentResult.getStringExtra("rtn_PurchaseCode").substring(0, 2));
+			put("npCardNum", paymentResult.getStringExtra("rtn_CardBinNum"));
+			put("npAppNum", paymentResult.getStringExtra("rtn_Authno"));
+			put("transactionPayload", Utils.intentToJson(paymentResult).toString());
 		}};
 
 		Map<String, Object> body = new HashMap<>() {{
@@ -435,20 +570,27 @@ public class TicketFragment extends Fragment {
 			put("products", new ArrayList() {{
 				add(product);
 			}});
+			put("bills", new ArrayList() {{
+				add(bill);
+			}});
 		}};
 
-		apiInterface.createContract(member.id, body).enqueue(new Callback<>() {
+		apiInterface.createContract(prefsManager.getCenterId(), member.id, body).enqueue(new Callback<>() {
 			@Override
 			public void onResponse(Call<ContractResponse> call, Response<ContractResponse> response) {
 				if (response.isSuccessful()) {
+					goToResult();
+				} else {
+					ErrorResponse errorResponse = Utils.getError(response);
+					if (errorResponse != null) {
+						Toast.makeText(getContext(), errorResponse.message, Toast.LENGTH_LONG).show();
+					}
 				}
 			}
 
 			@Override
 			public void onFailure(Call<ContractResponse> call, Throwable t) {
-				if (!"Canceled".equals(t.getMessage()) && !"Socket closed".equals(t.getMessage())) {
-					Toast.makeText(getContext(), t.getMessage(), Toast.LENGTH_LONG).show();
-				}
+				Toast.makeText(getContext(), t.getMessage(), Toast.LENGTH_LONG).show();
 			}
 		});
 	}

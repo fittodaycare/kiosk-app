@@ -1,5 +1,6 @@
 package com.fittodaycare.kiosk.adapter;
 
+import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -77,14 +78,14 @@ public class TicketAdapter extends RecyclerView.Adapter<TicketAdapter.TicketView
 
 			tvPrice.setText(NumberFormat.getInstance().format(ticket.price) + "원");
 
-			if (ticket.coverImageUrl != null) {
+			if (TextUtils.isEmpty(ticket.coverImageUrl)) {
+				ivTicket.setImageDrawable(null);
+			} else {
 				Glide.with(itemView)
 					.load(ticket.coverImageUrl)
 					.transition(DrawableTransitionOptions.withCrossFade(300))
 					.placeholder(ivTicket.getDrawable())   // 기존 이미지 유지
 					.into(ivTicket);
-			} else {
-				ivTicket.setImageDrawable(null);
 			}
 
 			itemView.setOnClickListener(v ->

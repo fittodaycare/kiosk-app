@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	android:layout_width="match_parent"
+	android:layout_height="wrap_content"
+	android:orientation="vertical"
+	android:layout_marginHorizontal="32dp"
+	android:paddingVertical="40dp"
+	android:paddingHorizontal="32dp"
+	android:gravity="center_horizontal"
+	android:background="@drawable/bg_dialog">
+
+	<TextView
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:clickable="true"
+		android:focusable="true"
+		android:fontFamily="@font/pretendard"
+		android:foreground="?attr/selectableItemBackground"
+		android:text="결제 수단을 선택해 주세요."
+		android:textColor="@color/ebony"
+		android:textFontWeight="700"
+		android:textSize="28sp" />
+
+	<LinearLayout
+		android:id="@+id/card"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:orientation="vertical"
+		android:layout_marginTop="32dp"
+		android:background="@drawable/bg_card_pay"
+		android:foreground="?attr/selectableItemBackground"
+		android:gravity="center"
+		android:paddingVertical="60dp">
+
+		<TextView
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:clickable="true"
+			android:focusable="true"
+			android:fontFamily="@font/pretendard"
+			android:gravity="center"
+			android:text="카드・일반결제"
+			android:textColor="@color/ebony"
+			android:textFontWeight="600"
+			android:textSize="28sp" />
+
+		<ImageView
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="24dp"
+			android:src="@drawable/card"/>
+
+	</LinearLayout>
+
+	<LinearLayout
+		android:id="@+id/pay"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:orientation="vertical"
+		android:layout_marginTop="16dp"
+		android:background="@drawable/bg_card_pay"
+		android:foreground="?attr/selectableItemBackground"
+		android:gravity="center"
+		android:paddingVertical="60dp">
+
+		<TextView
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:clickable="true"
+			android:focusable="true"
+			android:fontFamily="@font/pretendard"
+			android:gravity="center"
+			android:text="간편결제"
+			android:textColor="@color/ebony"
+			android:textFontWeight="600"
+			android:textSize="28sp" />
+
+		<ImageView
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="24dp"
+			android:src="@drawable/pay"/>
+
+	</LinearLayout>
+
+	<TextView
+		android:id="@+id/cancel"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="32dp"
+		android:paddingVertical="24dp"
+		android:gravity="center"
+		android:clickable="true"
+		android:focusable="true"
+		android:foreground="?attr/selectableItemBackground"
+		android:background="@drawable/bg_submit_round"
+		android:text="취소하기"
+		android:fontFamily="@font/pretendard"
+		android:textFontWeight="600"
+		android:textSize="28sp"
+		android:textColor="@color/white"/>
+
+</LinearLayout>

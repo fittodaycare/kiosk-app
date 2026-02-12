@@ -1,5 +1,12 @@
 package com.fittodaycare.kiosk;
 
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.hardware.usb.UsbDevice;
+import android.hardware.usb.UsbManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.text.InputType;
 import android.text.TextUtils;
@@ -27,6 +34,9 @@ import com.fittodaycare.kiosk.network.model.AuthResponse;
 import com.fittodaycare.kiosk.network.model.Center;
 import com.fittodaycare.kiosk.network.model.ErrorResponse;
 import com.fittodaycare.kiosk.storage.PreferencesManager;
+import com.sewoo.jpos.printer.ESCPOSPrinter;
+import com.sewoo.port.android.USBPort;
+import com.sewoo.port.android.USBPortConnection;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -47,10 +57,28 @@ public class MainActivity extends AppCompatActivity {
 
 	public static final String TAG = MainActivity.class.getSimpleName();
 
+	private static final String ACTION_USB_PERMISSION = "com.example.USB_PERMISSION";
+
+	USBPortConnection usbPortConnection;
+	public ESCPOSPrinter escposPrinter;
+
 	TextView titleView;
 
 	ApiInterface apiInterface;
 	PreferencesManager prefsManager;
+
+	BroadcastReceiver usbReceiver = new BroadcastReceiver() {
+		@Override
+		public void onReceive(Context context, @NonNull Intent intent) {
+			if (ACTION_USB_PERMISSION.equals(intent.getAction())) {
+				UsbDevice device = intent.getParcelableExtra(UsbManager.EXTRA_DEVICE);
+				boolean granted = intent.getBooleanExtra(UsbManager.EXTRA_PERMISSION_GRANTED,false);
+				if (granted && device != null) {
+					initPrinter();
+				}
+			}
+		}
+	};
 
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
@@ -70,12 +98,39 @@ public class MainActivity extends AppCompatActivity {
 			}
 		});
 
+		IntentFilter filter = new IntentFilter(ACTION_USB_PERMISSION);
+		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+			registerReceiver(
+				usbReceiver,
+				filter,
+				Context.RECEIVER_NOT_EXPORTED
+			);
+		} else {
+			registerReceiver(usbReceiver, filter);
+		}
+
 		apiInterface = ApiClient.getClient(this).create(ApiInterface.class);
 		prefsManager = PreferencesManager.getInstance(this);
 
 		authenticate();
 
 		initView();
+
+		initPrinter();
+	}
+
+	@Override
+	protected void onDestroy() {
+		super.onDestroy();
+
+		unregisterReceiver(usbReceiver);
+
+		if (usbPortConnection != null) {
+			try {
+				usbPortConnection.close();
+			} catch (InterruptedException e) {
+			}
+		}
 	}
 
 	private void initView() {
@@ -104,6 +159,20 @@ public class MainActivity extends AppCompatActivity {
 		findViewById(R.id.call).setOnClickListener(view -> {
 			requestStaff();
 		});
+	}
+
+	private void initPrinter() {
+		try {
+			UsbManager usbManager = (UsbManager) getSystemService(Context.USB_SERVICE);
+			USBPort usbPort = new USBPort(usbManager, this);
+
+			usbPortConnection = usbPort.connect_device(USBPort.POS_PRINTER);
+			if (usbPortConnection != null) {
+				escposPrinter = new ESCPOSPrinter(usbPortConnection);
+			}
+		} catch (Exception e) {
+			Toast.makeText(this, "프린터 초기화에 실패하였습니다.", Toast.LENGTH_LONG).show();
+		}
 	}
 
 	private void showTitle() {
@@ -184,7 +253,7 @@ public class MainActivity extends AppCompatActivity {
 					if (response.isSuccessful()) {
 						Center center = response.body();
 
-						prefsManager.setCenterName(center.name);
+						prefsManager.setCenter(center);
 
 						showTitle();
 					}

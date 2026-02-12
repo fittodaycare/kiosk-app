@@ -53,6 +53,6 @@ public interface ApiInterface {
     @POST("center/0/customer")
     Call<SignupResponse> registerUser(@Body Map<String, Object> body);
 
-    @POST("center/0/customer/{customerId}/contract")
-    Call<ContractResponse> createContract(@Path("customerId") int customerId, @Body Map<String, Object> body);
+    @POST("center/{centerId}/customer/{customerId}/contract")
+    Call<ContractResponse> createContract(@Path("centerId") int centerId, @Path("customerId") int customerId, @Body Map<String, Object> body);
 }
