@@ -11,10 +11,10 @@
 		android:id="@+id/title"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
-		android:paddingVertical="16dp"
+		android:paddingVertical="32dp"
 		android:background="@color/mine_shaft"
 		android:fontFamily="@font/pretendard"
-		android:textSize="24sp"
+		android:textSize="48sp"
 		android:textColor="@color/white"
 		android:textFontWeight="600"
 		android:textAlignment="center"
@@ -43,19 +43,19 @@
 			android:clickable="true"
 			android:background="?attr/selectableItemBackground"
 			android:gravity="center"
-			android:paddingVertical="16dp">
+			android:paddingVertical="32dp">
 
 			<ImageView
-				android:layout_width="32dp"
-				android:layout_height="32dp"
+				android:layout_width="64dp"
+				android:layout_height="64dp"
 				android:src="@drawable/arrow_back" />
 
 			<TextView
 				android:layout_width="wrap_content"
 				android:layout_height="wrap_content"
-				android:layout_marginTop="4dp"
+				android:layout_marginTop="8dp"
 				android:text="이전 화면"
-				android:textSize="12sp"
+				android:textSize="24sp"
 				android:textFontWeight="500"
 				android:textColor="@color/white"/>
 
@@ -71,19 +71,19 @@
 			android:clickable="true"
 			android:background="?attr/selectableItemBackground"
 			android:gravity="center"
-			android:paddingVertical="16dp">
+			android:paddingVertical="32dp">
 
 			<ImageView
-				android:layout_width="32dp"
-				android:layout_height="32dp"
+				android:layout_width="64dp"
+				android:layout_height="64dp"
 				android:src="@drawable/home" />
 
 			<TextView
 				android:layout_width="wrap_content"
 				android:layout_height="wrap_content"
-				android:layout_marginTop="4dp"
+				android:layout_marginTop="8dp"
 				android:text="처음으로"
-				android:textSize="12sp"
+				android:textSize="24sp"
 				android:textFontWeight="500"
 				android:textColor="@color/white"/>
 
@@ -99,19 +99,19 @@
 			android:clickable="true"
 			android:background="?attr/selectableItemBackground"
 			android:gravity="center"
-			android:paddingVertical="16dp">
+			android:paddingVertical="32dp">
 
 			<ImageView
-				android:layout_width="32dp"
-				android:layout_height="32dp"
+				android:layout_width="64dp"
+				android:layout_height="64dp"
 				android:src="@drawable/bell" />
 
 			<TextView
 				android:layout_width="wrap_content"
 				android:layout_height="wrap_content"
-				android:layout_marginTop="4dp"
+				android:layout_marginTop="8dp"
 				android:text="직원 호출"
-				android:textSize="12sp"
+				android:textSize="24sp"
 				android:textFontWeight="500"
 				android:textColor="@color/white"/>
 

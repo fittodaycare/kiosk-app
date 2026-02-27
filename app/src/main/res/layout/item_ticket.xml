@@ -9,7 +9,7 @@
 	<ImageView
 		android:id="@+id/thumbnail"
 		android:layout_width="match_parent"
-		android:layout_height="120dp"
+		android:layout_height="240dp"
 		android:scaleType="centerCrop"
 		android:clipToOutline="true"
 		android:background="@drawable/bg_thumbnail"/>
@@ -18,13 +18,13 @@
 		android:id="@+id/name"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
-		android:layout_marginTop="8dp"
+		android:layout_marginTop="16dp"
 		android:lines="2"
 		android:minLines="2"
 		android:ellipsize="end"
 		android:fontFamily="@font/pretendard"
 		android:textFontWeight="600"
-		android:textSize="20sp"
+		android:textSize="40sp"
 		android:textColor="@color/ebony"
 		tools:text="[개인]모닝레슨 패키지 3개월권"/>
 
@@ -32,9 +32,9 @@
 		android:id="@+id/duration"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
-		android:layout_marginTop="12dp"
+		android:layout_marginTop="24dp"
 		android:fontFamily="@font/pretendard"
-		android:textSize="17sp"
+		android:textSize="34sp"
 		android:textColor="#1F2937"
 		tools:text="30회 / 3개월"/>
 
@@ -42,10 +42,10 @@
 		android:id="@+id/price"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
-		android:layout_marginTop="8dp"
+		android:layout_marginTop="16dp"
 		android:fontFamily="@font/pretendard"
 		android:textFontWeight="600"
-		android:textSize="17sp"
+		android:textSize="34sp"
 		android:textColor="@color/azure_radiance"
 		tools:text="50,000원"/>
 

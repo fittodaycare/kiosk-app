@@ -7,5 +7,5 @@
 	android:gravity="center"
 	android:textColor="@color/ebony"
 	android:fontFamily="@font/pretendard"
-	android:textSize="24sp"
+	android:textSize="48sp"
 	tools:text="22" />

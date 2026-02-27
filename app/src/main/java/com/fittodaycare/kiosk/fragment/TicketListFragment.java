@@ -147,7 +147,7 @@ public class TicketListFragment extends Fragment {
 		RecyclerView recyclerView = view.findViewById(R.id.list);
 		ticketAdapter = new TicketAdapter(ticketList);
 		recyclerView.setAdapter(ticketAdapter);
-		recyclerView.addItemDecoration(new GridSpacingItemDecoration(3, Utils.dpToPx(getContext(), 16), Utils.dpToPx(getContext(), 32), false));
+		recyclerView.addItemDecoration(new GridSpacingItemDecoration(3, Utils.dpToPx(getContext(), 32), Utils.dpToPx(getContext(), 64), false));
 		ticketAdapter.setOnItemClickListener(new ItemClickListener() {
 			@Override
 			public void onItemClick(int position, int id) {

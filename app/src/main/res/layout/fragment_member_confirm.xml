@@ -6,27 +6,27 @@
 	android:orientation="vertical"
 	android:clickable="true"
 	android:focusable="true"
-	android:paddingHorizontal="32dp"
+	android:paddingHorizontal="64dp"
 	android:background="@color/white"
 	tools:context=".fragment.MemberConfirmFragment">
 
 	<TextView
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
-		android:layout_marginTop="60dp"
+		android:layout_marginTop="120dp"
 		android:text="회원정보를 확인 후 본인이\n맞다면 다음 버튼을 눌러주세요."
 		android:fontFamily="@font/pretendard"
-		android:textSize="28sp"
+		android:textSize="56sp"
 		android:textColor="@color/ebony"/>
 
 	<TextView
 		android:id="@+id/info"
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
-		android:layout_marginTop="36dp"
+		android:layout_marginTop="72dp"
 		android:fontFamily="@font/pretendard"
 		android:textColor="@color/pale_sky"
-		android:textSize="24sp"
+		android:textSize="48sp"
 		android:text="・김*윤 (010-****-7935)" />
 
 	<View
@@ -38,8 +38,8 @@
 		android:id="@+id/submit"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
-		android:layout_marginBottom="40dp"
-		android:paddingVertical="24dp"
+		android:layout_marginBottom="80dp"
+		android:paddingVertical="48dp"
 		android:gravity="center"
 		android:clickable="true"
 		android:focusable="true"
@@ -49,7 +49,7 @@
 		android:text="다음"
 		android:fontFamily="@font/pretendard"
 		android:textFontWeight="600"
-		android:textSize="28sp"
+		android:textSize="56sp"
 		android:textColor="@color/white"/>
 
 </LinearLayout>

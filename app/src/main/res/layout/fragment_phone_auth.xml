@@ -5,7 +5,7 @@
 	android:layout_width="match_parent"
 	android:layout_height="match_parent"
 	android:orientation="vertical"
-	android:paddingHorizontal="32dp"
+	android:paddingHorizontal="64dp"
 	android:clickable="true"
 	android:focusable="true"
 	android:background="@color/white"
@@ -14,31 +14,31 @@
 	<TextView
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
-		android:layout_marginTop="60dp"
+		android:layout_marginTop="120dp"
 		android:text="원활한 서비스 이용을 위해\n휴대전화 번호를 인증해주세요."
 		android:fontFamily="@font/pretendard"
-		android:textSize="28sp"
+		android:textSize="56sp"
 		android:textColor="@color/ebony"/>
 
 	<TextView
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
-		android:layout_marginTop="48dp"
+		android:layout_marginTop="96dp"
 		android:text="이름"
 		android:fontFamily="@font/pretendard"
-		android:textSize="16sp"
+		android:textSize="32sp"
 		android:textColor="@color/pale_sky"/>
 
 	<EditText
 		android:id="@+id/name"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
-		android:layout_marginTop="8dp"
-		android:paddingHorizontal="20dp"
-		android:paddingVertical="16dp"
+		android:layout_marginTop="16dp"
+		android:paddingHorizontal="40dp"
+		android:paddingVertical="32dp"
 		android:background="@drawable/bg_input"
 		android:inputType="textPersonName"
-		android:textSize="24sp"
+		android:textSize="48sp"
 		android:textColor="@color/ebony"
 		android:hint="홍길동"
 		android:textColorHint="#33000001"/>
@@ -46,23 +46,23 @@
 	<TextView
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
-		android:layout_marginTop="28dp"
+		android:layout_marginTop="56dp"
 		android:text="휴대전화 번호"
 		android:fontFamily="@font/pretendard"
-		android:textSize="16sp"
+		android:textSize="32sp"
 		android:textColor="@color/pale_sky"/>
 
 	<EditText
 		android:id="@+id/phone_number"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
-		android:layout_marginTop="8dp"
-		android:paddingHorizontal="20dp"
-		android:paddingVertical="16dp"
+		android:layout_marginTop="16dp"
+		android:paddingHorizontal="40dp"
+		android:paddingVertical="32dp"
 		android:background="@drawable/bg_input"
 		android:inputType="phone"
 		android:maxLength="13"
-		android:textSize="24sp"
+		android:textSize="48sp"
 		android:textColor="@color/ebony"
 		android:hint="010-0000-0000"
 		android:textColorHint="#33000001"/>
@@ -78,17 +78,17 @@
 		<TextView
 			android:layout_width="wrap_content"
 			android:layout_height="wrap_content"
-			android:layout_marginTop="28dp"
+			android:layout_marginTop="56dp"
 			android:text="인증번호"
 			android:fontFamily="@font/pretendard"
-			android:textSize="16sp"
+			android:textSize="32sp"
 			android:textColor="@color/pale_sky"/>
 
 		<LinearLayout
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
 			android:orientation="horizontal"
-			android:layout_marginTop="8dp"
+			android:layout_marginTop="16dp"
 			android:gravity="center_vertical"
 			android:background="@drawable/bg_input">
 
@@ -97,20 +97,20 @@
 				android:layout_width="0dp"
 				android:layout_height="wrap_content"
 				android:layout_weight="1"
-				android:paddingHorizontal="20dp"
-				android:paddingVertical="16dp"
+				android:paddingHorizontal="40dp"
+				android:paddingVertical="32dp"
 				android:background="@android:color/transparent"
 				android:inputType="number"
 				android:maxLength="7"
-				android:textSize="24sp"
+				android:textSize="48sp"
 				android:textColor="@color/ebony" />
 
 			<TextView
 				android:id="@+id/timer"
 				android:layout_width="wrap_content"
 				android:layout_height="wrap_content"
-				android:layout_marginEnd="25dp"
-				android:textSize="16sp"
+				android:layout_marginEnd="16dp"
+				android:textSize="32sp"
 				android:textColor="#EF4444"
 				tools:text="03:00" />
 
@@ -118,10 +118,11 @@
 				android:id="@+id/send"
 				android:layout_width="wrap_content"
 				android:layout_height="wrap_content"
-				android:layout_marginEnd="20dp"
-				android:paddingHorizontal="12dp"
-				android:paddingVertical="6dp"
+				android:layout_marginEnd="40dp"
+				android:paddingHorizontal="24dp"
+				android:paddingVertical="12dp"
 				android:gravity="center"
+				android:clipToOutline="true"
 				android:clickable="true"
 				android:focusable="true"
 				android:foreground="?attr/selectableItemBackground"
@@ -129,7 +130,7 @@
 				android:text="재전송"
 				android:fontFamily="@font/pretendard"
 				android:textFontWeight="600"
-				android:textSize="16sp"
+				android:textSize="32sp"
 				android:textColor="@color/white"/>
 
 		</LinearLayout>
@@ -138,10 +139,10 @@
 			android:id="@+id/agree_privacy"
 			android:layout_width="wrap_content"
 			android:layout_height="wrap_content"
-			android:layout_marginTop="48dp"
+			android:layout_marginTop="96dp"
 			app:useMaterialThemeColors="false"
 			android:fontFamily="@font/pretendard"
-			android:textSize="16sp"
+			android:textSize="32sp"
 			android:textColor="@color/pale_sky"
 			android:text="@string/agree_privacy"
 			android:button="@drawable/checkbox_selector"
@@ -159,8 +160,8 @@
 		android:id="@+id/submit"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
-		android:layout_marginBottom="40dp"
-		android:paddingVertical="24dp"
+		android:layout_marginBottom="80dp"
+		android:paddingVertical="48dp"
 		android:gravity="center"
 		android:clickable="true"
 		android:focusable="true"
@@ -169,7 +170,7 @@
 		android:background="@drawable/bg_submit_round"
 		android:fontFamily="@font/pretendard"
 		android:textFontWeight="600"
-		android:textSize="28sp"
+		android:textSize="56sp"
 		android:textColor="@color/white"
 		android:text="다음" />
 

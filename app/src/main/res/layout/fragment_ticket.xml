@@ -7,29 +7,29 @@
 	android:orientation="vertical"
 	android:clickable="true"
 	android:focusable="true"
-	android:paddingHorizontal="32dp"
+	android:paddingHorizontal="64dp"
 	android:background="@color/white"
 	tools:context=".fragment.TicketFragment">
 
 	<TextView
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
-		android:layout_marginTop="60dp"
+		android:layout_marginTop="120dp"
 		android:text="이용권의 옵션을 선택하신 후\n결제를 진행해주세요."
 		android:fontFamily="@font/pretendard"
-		android:textSize="28sp"
+		android:textSize="56sp"
 		android:textColor="@color/ebony"/>
 
 	<RelativeLayout
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
-		android:layout_marginTop="40dp">
+		android:layout_marginTop="80dp">
 
 		<ImageView
 			android:id="@+id/thumbnail"
-			android:layout_width="148dp"
+			android:layout_width="296dp"
 			android:layout_height="wrap_content"
-			android:layout_marginEnd="20dp"
+			android:layout_marginEnd="40dp"
 			android:layout_alignTop="@id/name"
 			android:layout_alignBottom="@id/desc"
 			android:clipToOutline="true"
@@ -41,14 +41,14 @@
 			android:layout_width="wrap_content"
 			android:layout_height="wrap_content"
 			android:layout_toEndOf="@id/thumbnail"
-			android:paddingTop="4dp"
+			android:paddingTop="8dp"
 			android:lines="1"
 			android:minLines="1"
 			android:ellipsize="end"
 			android:fontFamily="@font/pretendard"
 			android:textFontWeight="600"
 			android:textColor="#0078F4"
-			android:textSize="21sp"
+			android:textSize="42sp"
 			tools:text="[그룹레슨]모닝레슨 패키지 3개월" />
 
 		<TextView
@@ -57,10 +57,10 @@
 			android:layout_height="wrap_content"
 			android:layout_below="@id/name"
 			android:layout_toEndOf="@id/thumbnail"
-			android:layout_marginTop="12dp"
+			android:layout_marginTop="24dp"
 			android:fontFamily="@font/pretendard"
 			android:textColor="#1F2937"
-			android:textSize="18sp"
+			android:textSize="35sp"
 			tools:text="30회 / 3개월" />
 
 		<TextView
@@ -69,14 +69,14 @@
 			android:layout_height="wrap_content"
 			android:layout_below="@id/duration"
 			android:layout_toEndOf="@id/thumbnail"
-			android:layout_marginTop="8dp"
-			android:paddingBottom="4dp"
+			android:layout_marginTop="16dp"
+			android:paddingBottom="8dp"
 			android:lines="2"
 			android:minLines="2"
 			android:ellipsize="end"
 			android:fontFamily="@font/pretendard"
 			android:textColor="@color/pale_sky"
-			android:textSize="18sp"
+			android:textSize="35sp"
 			tools:text="이용권 설명이 있는 경우 들어갑니다.\n이용권 설명이 있는 경우 들어갑니다." />
 
 	</RelativeLayout>
@@ -84,10 +84,10 @@
 	<TextView
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
-		android:layout_marginTop="28dp"
+		android:layout_marginTop="56dp"
 		android:text="이용권 시작일"
 		android:fontFamily="@font/pretendard"
-		android:textSize="16sp"
+		android:textSize="32sp"
 		android:textColor="@color/pale_sky"/>
 
 	<LinearLayout
@@ -95,12 +95,13 @@
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
 		android:orientation="horizontal"
-		android:layout_marginTop="25dp"
+		android:layout_marginTop="16dp"
 		android:gravity="center_vertical"
+		android:clipToOutline="true"
 		android:clickable="true"
 		android:focusable="true"
 		android:foreground="?attr/selectableItemBackground"
-		android:paddingHorizontal="20dp"
+		android:paddingHorizontal="40dp"
 		android:background="@drawable/bg_input">
 
 		<TextView
@@ -108,15 +109,15 @@
 			android:layout_width="0dp"
 			android:layout_height="wrap_content"
 			android:layout_weight="1"
-			android:paddingVertical="16dp"
+			android:paddingVertical="32dp"
 			android:fontFamily="@font/pretendard"
 			android:textColor="@color/gray_chateau"
-			android:textSize="24sp"
+			android:textSize="48sp"
 			tools:text="26.01.23(금)" />
 
 		<ImageView
-			android:layout_width="40dp"
-			android:layout_height="40dp"
+			android:layout_width="80dp"
+			android:layout_height="80dp"
 			android:src="@drawable/calendar" />
 
 	</LinearLayout>
@@ -124,33 +125,33 @@
 	<TextView
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
-		android:layout_marginTop="28dp"
+		android:layout_marginTop="56dp"
 		android:text="이용권 종료일"
 		android:fontFamily="@font/pretendard"
-		android:textSize="16sp"
+		android:textSize="32sp"
 		android:textColor="@color/pale_sky"/>
 
 	<TextView
 		android:id="@+id/end_date"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
-		android:layout_marginTop="8dp"
+		android:layout_marginTop="16dp"
 		android:background="@drawable/bg_input_disable"
-		android:paddingHorizontal="20dp"
-		android:paddingVertical="16dp"
+		android:paddingHorizontal="40dp"
+		android:paddingVertical="32dp"
 		android:fontFamily="@font/pretendard"
 		android:textColor="@color/pale_sky"
-		android:textSize="24sp"
+		android:textSize="48sp"
 		tools:text="26.01.23(금)" />
 
 	<CheckBox
 		android:id="@+id/agree_terms"
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
-		android:layout_marginTop="48dp"
+		android:layout_marginTop="40dp"
 		app:useMaterialThemeColors="false"
 		android:fontFamily="@font/pretendard"
-		android:textSize="16sp"
+		android:textSize="32sp"
 		android:textColor="@color/pale_sky"
 		android:text="@string/agree_terms"
 		android:button="@drawable/checkbox_selector" />
@@ -171,7 +172,7 @@
 			android:layout_height="wrap_content"
 			android:layout_weight="1"
 			android:fontFamily="@font/pretendard"
-			android:textSize="16sp"
+			android:textSize="32sp"
 			android:textColor="@color/pale_sky"
 			android:text="결제할 금액" />
 
@@ -181,7 +182,7 @@
 			android:layout_height="wrap_content"
 			android:fontFamily="@font/pretendard"
 			android:textFontWeight="600"
-			android:textSize="28sp"
+			android:textSize="56sp"
 			android:textColor="@color/ebony"
 			tools:text="480,000원" />
 
@@ -191,9 +192,9 @@
 		android:id="@+id/submit"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
-		android:layout_marginTop="32dp"
-		android:layout_marginBottom="40dp"
-		android:paddingVertical="24dp"
+		android:layout_marginTop="64dp"
+		android:layout_marginBottom="80dp"
+		android:paddingVertical="48dp"
 		android:gravity="center"
 		android:clickable="true"
 		android:focusable="true"
@@ -203,7 +204,7 @@
 		android:text="결제하기"
 		android:fontFamily="@font/pretendard"
 		android:textFontWeight="600"
-		android:textSize="28sp"
+		android:textSize="56sp"
 		android:textColor="@color/white"/>
 
 </LinearLayout>
