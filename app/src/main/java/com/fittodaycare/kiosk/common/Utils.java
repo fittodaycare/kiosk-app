@@ -111,6 +111,32 @@ public class Utils {
 		}
 	}
 
+	@NonNull
+	public static String formatPhone(String phone){
+
+		phone = phone.replaceAll("[^0-9]", "");
+
+		if(phone.length() == 11)
+			return phone.replaceFirst("(\\d{3})(\\d{4})(\\d{4})", "$1-$2-$3");
+
+		if(phone.length() == 10)
+			return phone.replaceFirst("(\\d{3})(\\d{3})(\\d{4})", "$1-$2-$3");
+
+		return phone;
+	}
+
+	@NonNull
+	public static String formatBizNumber(String bizNo) {
+
+		bizNo = bizNo.replaceAll("[^0-9]", "");
+
+		if(bizNo.length() == 10) {
+			return bizNo.replaceFirst("(\\d{3})(\\d{2})(\\d{5})", "$1-$2-$3");
+		}
+
+		return bizNo;
+	}
+
 	public static String getDeviceId(@NonNull Context context) {
 		return Settings.Secure.getString(context.getContentResolver(), Settings.Secure.ANDROID_ID);
 	}

@@ -26,6 +26,10 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.FragmentManager;
 
+import com.epson.epos2.Epos2Exception;
+import com.epson.epos2.printer.Printer;
+import com.epson.epos2.printer.PrinterStatusInfo;
+import com.epson.epos2.printer.ReceiveListener;
 import com.fittodaycare.kiosk.fragment.HomeFragment;
 import com.fittodaycare.kiosk.common.Utils;
 import com.fittodaycare.kiosk.network.ApiClient;
@@ -34,9 +38,6 @@ import com.fittodaycare.kiosk.network.model.AuthResponse;
 import com.fittodaycare.kiosk.network.model.Center;
 import com.fittodaycare.kiosk.network.model.ErrorResponse;
 import com.fittodaycare.kiosk.storage.PreferencesManager;
-import com.sewoo.jpos.printer.ESCPOSPrinter;
-import com.sewoo.port.android.USBPort;
-import com.sewoo.port.android.USBPortConnection;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -53,19 +54,21 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends AppCompatActivity implements ReceiveListener {
 
 	public static final String TAG = MainActivity.class.getSimpleName();
 
+	private static final int PRINTER_DISCONNECT_INTERVAL = 500;	// milliseconds
 	private static final String ACTION_USB_PERMISSION = "com.example.USB_PERMISSION";
 
-	USBPortConnection usbPortConnection;
-	public ESCPOSPrinter escposPrinter;
+	private static final int PRINTER_SERIES = Printer.EU_M30;
 
 	TextView titleView;
 
 	ApiInterface apiInterface;
 	PreferencesManager prefsManager;
+
+	public Printer printer;
 
 	BroadcastReceiver usbReceiver = new BroadcastReceiver() {
 		@Override
@@ -106,7 +109,7 @@ public class MainActivity extends AppCompatActivity {
 				Context.RECEIVER_NOT_EXPORTED
 			);
 		} else {
-			registerReceiver(usbReceiver, filter);
+//			registerReceiver(usbReceiver, filter);
 		}
 
 		apiInterface = ApiClient.getClient(this).create(ApiInterface.class);
@@ -123,14 +126,21 @@ public class MainActivity extends AppCompatActivity {
 	protected void onDestroy() {
 		super.onDestroy();
 
-		unregisterReceiver(usbReceiver);
+//		unregisterReceiver(usbReceiver);
 
-		if (usbPortConnection != null) {
-			try {
-				usbPortConnection.close();
-			} catch (InterruptedException e) {
+		releasePrinter();
+	}
+
+	@Override
+	public void onPtrReceive(final Printer printerObj, final int code, @NonNull final PrinterStatusInfo status, final String printJobId) {
+		Log.d(TAG, String.format("Printer code: %d, error: %d", code, status.getErrorStatus()));
+
+		new Thread(new Runnable() {
+			@Override
+			public void run() {
+				disconnectPrinter();
 			}
-		}
+		}).start();
 	}
 
 	private void initView() {
@@ -161,18 +171,94 @@ public class MainActivity extends AppCompatActivity {
 		});
 	}
 
-	private void initPrinter() {
+	private boolean initPrinter() {
 		try {
-			UsbManager usbManager = (UsbManager) getSystemService(Context.USB_SERVICE);
-			USBPort usbPort = new USBPort(usbManager, this);
+			printer = new Printer(PRINTER_SERIES, Printer.MODEL_KOREAN, this);
 
-			usbPortConnection = usbPort.connect_device(USBPort.POS_PRINTER);
-			if (usbPortConnection != null) {
-				escposPrinter = new ESCPOSPrinter(usbPortConnection);
-			}
+			printer.setReceiveEventListener(this);
+
+			return true;
 		} catch (Exception e) {
-			Toast.makeText(this, "프린터 초기화에 실패하였습니다.", Toast.LENGTH_LONG).show();
+			Log.e(TAG, "Printer Exception", e);
 		}
+
+		return false;
+	}
+
+	private void releasePrinter() {
+		if (printer != null) {
+			printer.setReceiveEventListener(null);
+		}
+
+		printer = null;
+	}
+
+	private boolean connectPrinter() {
+		if (printer == null) return false;
+
+		try {
+			printer.connect("USB:", Printer.PARAM_DEFAULT);
+
+			return true;
+		} catch (Epos2Exception e) {
+			Toast.makeText(this, String.format("프린터 연결시 오류 발생. (status: %d)", e.getErrorStatus()), Toast.LENGTH_LONG).show();
+		}
+
+		return false;
+	}
+
+	private void disconnectPrinter() {
+		if (printer == null) return;
+
+		while (true) {
+			try {
+				printer.disconnect();
+				break;
+			} catch (final Exception e) {
+				if (e instanceof Epos2Exception) {
+					// Note: If printer is processing such as printing and so on, the disconnect API returns ERR_PROCESSING.
+					if (((Epos2Exception) e).getErrorStatus() == Epos2Exception.ERR_PROCESSING) {
+						try {
+							Thread.sleep(PRINTER_DISCONNECT_INTERVAL);
+						} catch (Exception ex) {
+						}
+					} else {
+						Log.e(TAG, "Printer disconnect", e);
+						break;
+					}
+				} else {
+					Log.e(TAG, "Printer disconnect", e);
+					break;
+				}
+			}
+		}
+
+		printer.clearCommandBuffer();
+	}
+
+	public boolean printData() {
+		if (!connectPrinter()) {
+			printer.clearCommandBuffer();
+			return false;
+		}
+
+		try {
+			printer.sendData(Printer.PARAM_DEFAULT);
+
+			return true;
+		} catch (Exception e) {
+			Log.e(TAG, "Printer Exception", e);
+
+			Toast.makeText(this, String.format("영수증 데이터 전송시 오류가 발생하였습니다. (%s)", e.getMessage()), Toast.LENGTH_LONG).show();
+
+			printer.clearCommandBuffer();
+			try {
+				printer.disconnect();
+			} catch (Exception ignored) {
+			}
+		}
+
+		return false;
 	}
 
 	private void showTitle() {

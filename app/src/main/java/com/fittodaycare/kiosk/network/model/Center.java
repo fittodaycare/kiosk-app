@@ -7,6 +7,9 @@ public class Center {
     @Json(name="centerName")
     public String name;
 
+    @Json(name="bizNo")
+    public String bizNo;
+
     @Json(name="contactUserName")
     public String contactUserName;
 

@@ -46,7 +46,7 @@ dependencies {
   implementation(libs.glide)
   implementation(libs.moshi.adapters)
   implementation(libs.view)
-  implementation(files("libs/Sewoo_Android_210421.jar"))
+  implementation(files("libs/ePOS2.jar"))
 
   annotationProcessor(libs.compiler)
   testImplementation(libs.junit)

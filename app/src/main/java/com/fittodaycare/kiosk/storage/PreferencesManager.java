@@ -119,7 +119,7 @@ public class PreferencesManager {
         return prefs.getInt(KEY_CENTER_ID, 0);
     }
 
-    public void setCenter(Center center) {
+    public void setCenter(@NonNull Center center) {
         this.center = center;
 
         prefs.edit()

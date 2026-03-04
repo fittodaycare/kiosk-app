@@ -25,6 +25,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.bumptech.glide.Glide;
+import com.epson.epos2.printer.Printer;
 import com.fittodaycare.kiosk.MainActivity;
 import com.fittodaycare.kiosk.R;
 import com.fittodaycare.kiosk.common.Utils;
@@ -43,9 +44,6 @@ import com.kizitonwose.calendar.view.CalendarView;
 import com.kizitonwose.calendar.view.MonthDayBinder;
 import com.kizitonwose.calendar.view.MonthHeaderFooterBinder;
 import com.kizitonwose.calendar.view.ViewContainer;
-import com.sewoo.jpos.command.ESCPOSConst;
-import com.sewoo.jpos.printer.ESCPOSPrinter;
-import com.sewoo.jpos.printer.LKPrint;
 import com.squareup.moshi.Moshi;
 
 import java.io.IOException;
@@ -449,11 +447,7 @@ public class TicketFragment extends Fragment {
 	}
 
 	private void printReceipt(Intent paymentResult)	{
-		ESCPOSPrinter escposPrinter = ((MainActivity) getActivity()).escposPrinter;
-		if (escposPrinter == null) {
-			Toast.makeText(getContext(), "프린터를 찾을수 없습니다.", Toast.LENGTH_LONG).show();
-			return;
-		}
+		Printer printer = ((MainActivity) getActivity()).printer;
 
 		Center center = prefsManager.getCenter();
 
@@ -463,51 +457,91 @@ public class TicketFragment extends Fragment {
 		Bitmap bitmap;
 
 		try {
-			escposPrinter.printAndroidFont("영수증(회원용)", nLineWidth, LKPrint.LK_TXT_4WIDTH, ESCPOSConst.LK_ALIGNMENT_CENTER);
-			escposPrinter.printNormal("------------------------------------------------\r\n");
-			escposPrinter.printAndroidFont("매\u3000장\u3000명 : " + center.name, nLineWidth, contentTextSize, ESCPOSConst.LK_ALIGNMENT_LEFT);
-			escposPrinter.printAndroidFont("대\u3000\u3000\u3000표 : " + center.contactUserName, nLineWidth, contentTextSize, ESCPOSConst.LK_ALIGNMENT_LEFT);
-			escposPrinter.printAndroidFont("사업자번호 : ", nLineWidth, contentTextSize, ESCPOSConst.LK_ALIGNMENT_LEFT);
-			escposPrinter.printAndroidFont("연\u3000락\u3000처 : " + center.contactUserTel, nLineWidth, contentTextSize, ESCPOSConst.LK_ALIGNMENT_LEFT);
-			escposPrinter.printAndroidFont("주\u3000\u3000\u3000소 : " + center.getFullAdreess(), nLineWidth, contentTextSize, ESCPOSConst.LK_ALIGNMENT_LEFT);
-			escposPrinter.printNormal("------------------------------------------------\r\n");
-			escposPrinter.printAndroidFont("구매\u3000일시 : " + Utils.formatDate(Utils.parseDate(paymentResult.getStringExtra("rtn_SevDate") + " " + paymentResult.getStringExtra("rtn_SevTime"), "yyMMdd HHmmss"), "yyyy-MM-dd HH:mm:ss"),
-				nLineWidth, contentTextSize, ESCPOSConst.LK_ALIGNMENT_LEFT);
-			escposPrinter.printAndroidFont("회\u3000원\u3000명 : " + Utils.maskName(member.name), nLineWidth, contentTextSize, ESCPOSConst.LK_ALIGNMENT_LEFT);
-			escposPrinter.printAndroidFont("핸드폰번호 : " + Utils.maskPhoneNumber(member.phone), nLineWidth, contentTextSize, ESCPOSConst.LK_ALIGNMENT_LEFT);
-			escposPrinter.printNormal("------------------------------------------------\r\n");
-			bitmap = Utils.DrawTexts(new String[] {"이용권명", "수량", "판매금액"}, nLineWidth, contentTextSize);
-			escposPrinter.printBitmap(bitmap, LKPrint.LK_ALIGNMENT_LEFT);
-			bitmap = Utils.DrawTexts(new String[] {ticket.name, "1", NumberFormat.getInstance().format(ticket.price)}, nLineWidth, contentTextSize);
-			escposPrinter.printBitmap(bitmap, LKPrint.LK_ALIGNMENT_LEFT);
-			escposPrinter.printNormal("------------------------------------------------\r\n\r\n");
-			bitmap = Utils.DrawTexts(new String[] {"판매\u3000금액", NumberFormat.getInstance().format(ticket.price)}, nLineWidth, contentTextSize);
-			escposPrinter.printBitmap(bitmap, LKPrint.LK_ALIGNMENT_LEFT);
-			bitmap = Utils.DrawTexts(new String[] {"부\u3000가\u3000세", "0"}, nLineWidth, contentTextSize);
-			escposPrinter.printBitmap(bitmap, LKPrint.LK_ALIGNMENT_LEFT);
-			bitmap = Utils.DrawTexts(new String[] {"합계\u3000금액", NumberFormat.getInstance().format(ticket.price)}, nLineWidth, contentTextSize);
-			escposPrinter.printBitmap(bitmap, LKPrint.LK_ALIGNMENT_LEFT);
-			escposPrinter.printNormal("------------------------------------------------\r\n");
-			bitmap = Utils.DrawTexts(new String[] {"카드결제", NumberFormat.getInstance().format(ticket.price)}, nLineWidth, contentTextSize);
-			escposPrinter.printBitmap(bitmap, LKPrint.LK_ALIGNMENT_LEFT);
-			escposPrinter.printNormal("------------------------------------------------\r\n");
-			escposPrinter.printAndroidFont("[카드번호] " + paymentResult.getStringExtra("rtn_CardBinNum"), nLineWidth, contentTextSize, ESCPOSConst.LK_ALIGNMENT_LEFT);
-			escposPrinter.printAndroidFont("[가  맹  점] ", nLineWidth, contentTextSize, ESCPOSConst.LK_ALIGNMENT_LEFT);
-			escposPrinter.printAndroidFont("[할부개월] ", nLineWidth, contentTextSize, ESCPOSConst.LK_ALIGNMENT_LEFT);
-			escposPrinter.printAndroidFont("[승인번호] " + paymentResult.getStringExtra("rtn_Authno"), nLineWidth, contentTextSize, ESCPOSConst.LK_ALIGNMENT_LEFT);
-			escposPrinter.printAndroidFont("[매입사명] " + paymentResult.getStringExtra("rtn_PurchaseName"), nLineWidth, contentTextSize, ESCPOSConst.LK_ALIGNMENT_LEFT);
-			escposPrinter.printAndroidFont("[결제금액] " + NumberFormat.getInstance().format(ticket.price) + " 원", nLineWidth, contentTextSize, ESCPOSConst.LK_ALIGNMENT_LEFT);
-			escposPrinter.printNormal("------------------------------------------------\r\n\r\n");
-			escposPrinter.printAndroidFont("QR 코드를 출입기기에 스캔해 주세요.\r\n", nLineWidth, contentTextSize, ESCPOSConst.LK_ALIGNMENT_LEFT);
-			String data = "https://fittoday-user.onelink.me/4RLe/yqvs8tr4";
-			escposPrinter.printQRCode(data, data.length(), 5, ESCPOSConst.LK_QRCODE_EC_LEVEL_L, ESCPOSConst.LK_ALIGNMENT_CENTER);
+			bitmap = Utils.DrawTexts(new String[] {"", "영수증(회원용)", ""}, nLineWidth, 48);
+			printer.addImage(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), Printer.COLOR_1, Printer.MODE_MONO, Printer.HALFTONE_DITHER, Printer.PARAM_DEFAULT, Printer.COMPRESS_AUTO);
 
-			escposPrinter.lineFeed(3);
-			escposPrinter.cutPaper();
-		} catch (IOException e) {
+			printer.addText("------------------------------------------------\n");
+
+			bitmap = Utils.DrawTexts(new String[] {"매\u3000장\u3000명 : " + center.name}, nLineWidth, contentTextSize);
+			printer.addImage(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), Printer.COLOR_1, Printer.MODE_MONO, Printer.HALFTONE_DITHER, Printer.PARAM_DEFAULT, Printer.COMPRESS_AUTO);
+			bitmap = Utils.DrawTexts(new String[] {"대\u3000\u3000\u3000표 : " + center.contactUserName}, nLineWidth, contentTextSize);
+			printer.addImage(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), Printer.COLOR_1, Printer.MODE_MONO, Printer.HALFTONE_DITHER, Printer.PARAM_DEFAULT, Printer.COMPRESS_AUTO);
+			bitmap = Utils.DrawTexts(new String[] {"사업자번호 : " + Utils.formatBizNumber(center.bizNo)}, nLineWidth, contentTextSize);
+			printer.addImage(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), Printer.COLOR_1, Printer.MODE_MONO, Printer.HALFTONE_DITHER, Printer.PARAM_DEFAULT, Printer.COMPRESS_AUTO);
+			bitmap = Utils.DrawTexts(new String[] {"연\u3000락\u3000처 : " + Utils.formatPhone(center.contactUserTel)}, nLineWidth, contentTextSize);
+			printer.addImage(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), Printer.COLOR_1, Printer.MODE_MONO, Printer.HALFTONE_DITHER, Printer.PARAM_DEFAULT, Printer.COMPRESS_AUTO);
+			bitmap = Utils.DrawTexts(new String[] {"주\u3000\u3000\u3000소 : " + center.getFullAdreess()}, nLineWidth, contentTextSize);
+			printer.addImage(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), Printer.COLOR_1, Printer.MODE_MONO, Printer.HALFTONE_DITHER, Printer.PARAM_DEFAULT, Printer.COMPRESS_AUTO);
+
+			printer.addText("------------------------------------------------\n");
+
+			bitmap = Utils.DrawTexts(new String[] {"구매\u3000일시 : " + Utils.formatDate(Utils.parseDate(paymentResult.getStringExtra("rtn_SevDate") + " " + paymentResult.getStringExtra("rtn_SevTime"), "yyMMdd HHmmss"), "yyyy-MM-dd HH:mm:ss")}, nLineWidth, contentTextSize);
+			printer.addImage(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), Printer.COLOR_1, Printer.MODE_MONO, Printer.HALFTONE_DITHER, Printer.PARAM_DEFAULT, Printer.COMPRESS_AUTO);
+			bitmap = Utils.DrawTexts(new String[] {"회\u3000원\u3000명 : " + Utils.maskName(member.name)}, nLineWidth, contentTextSize);
+			printer.addImage(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), Printer.COLOR_1, Printer.MODE_MONO, Printer.HALFTONE_DITHER, Printer.PARAM_DEFAULT, Printer.COMPRESS_AUTO);
+			bitmap = Utils.DrawTexts(new String[] {"핸드폰번호 : " + Utils.maskPhoneNumber(member.phone)}, nLineWidth, contentTextSize);
+			printer.addImage(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), Printer.COLOR_1, Printer.MODE_MONO, Printer.HALFTONE_DITHER, Printer.PARAM_DEFAULT, Printer.COMPRESS_AUTO);
+
+			printer.addText("------------------------------------------------\n");
+
+			bitmap = Utils.DrawTexts(new String[] {"이용권명", "수량", "판매금액"}, nLineWidth, contentTextSize);
+			printer.addImage(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), Printer.COLOR_1, Printer.MODE_MONO, Printer.HALFTONE_DITHER, Printer.PARAM_DEFAULT, Printer.COMPRESS_AUTO);
+			bitmap = Utils.DrawTexts(new String[] {ticket.name, "1", NumberFormat.getInstance().format(ticket.price)}, nLineWidth, contentTextSize);
+			printer.addImage(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), Printer.COLOR_1, Printer.MODE_MONO, Printer.HALFTONE_DITHER, Printer.PARAM_DEFAULT, Printer.COMPRESS_AUTO);
+
+			printer.addText("------------------------------------------------\n");
+
+			bitmap = Utils.DrawTexts(new String[] {"판매\u3000금액", NumberFormat.getInstance().format(ticket.price)}, nLineWidth, contentTextSize);
+			printer.addImage(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), Printer.COLOR_1, Printer.MODE_MONO, Printer.HALFTONE_DITHER, Printer.PARAM_DEFAULT, Printer.COMPRESS_AUTO);
+			bitmap = Utils.DrawTexts(new String[] {"부\u3000가\u3000세", "0"}, nLineWidth, contentTextSize);
+			printer.addImage(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), Printer.COLOR_1, Printer.MODE_MONO, Printer.HALFTONE_DITHER, Printer.PARAM_DEFAULT, Printer.COMPRESS_AUTO);
+			bitmap = Utils.DrawTexts(new String[] {"합계\u3000금액", NumberFormat.getInstance().format(ticket.price)}, nLineWidth, contentTextSize);
+			printer.addImage(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), Printer.COLOR_1, Printer.MODE_MONO, Printer.HALFTONE_DITHER, Printer.PARAM_DEFAULT, Printer.COMPRESS_AUTO);
+
+			printer.addText("------------------------------------------------\n");
+
+			bitmap = Utils.DrawTexts(new String[] {"카드결제", NumberFormat.getInstance().format(ticket.price)}, nLineWidth, contentTextSize);
+			printer.addImage(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), Printer.COLOR_1, Printer.MODE_MONO, Printer.HALFTONE_DITHER, Printer.PARAM_DEFAULT, Printer.COMPRESS_AUTO);
+
+			printer.addText("------------------------------------------------\n");
+
+			bitmap = Utils.DrawTexts(new String[] {"[카드번호] " + paymentResult.getStringExtra("rtn_CardBinNum")}, nLineWidth, contentTextSize);
+			printer.addImage(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), Printer.COLOR_1, Printer.MODE_MONO, Printer.HALFTONE_DITHER, Printer.PARAM_DEFAULT, Printer.COMPRESS_AUTO);
+			bitmap = Utils.DrawTexts(new String[] {"[가  맹  점] " + prefsManager.getVanTid()}, nLineWidth, contentTextSize);
+			printer.addImage(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), Printer.COLOR_1, Printer.MODE_MONO, Printer.HALFTONE_DITHER, Printer.PARAM_DEFAULT, Printer.COMPRESS_AUTO);
+			bitmap = Utils.DrawTexts(new String[] {"[할부개월] "}, nLineWidth, contentTextSize);
+			printer.addImage(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), Printer.COLOR_1, Printer.MODE_MONO, Printer.HALFTONE_DITHER, Printer.PARAM_DEFAULT, Printer.COMPRESS_AUTO);
+			bitmap = Utils.DrawTexts(new String[] {"[승인번호] " + paymentResult.getStringExtra("rtn_Authno")}, nLineWidth, contentTextSize);
+			printer.addImage(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), Printer.COLOR_1, Printer.MODE_MONO, Printer.HALFTONE_DITHER, Printer.PARAM_DEFAULT, Printer.COMPRESS_AUTO);
+			bitmap = Utils.DrawTexts(new String[] {"[매입사명] " + paymentResult.getStringExtra("rtn_PurchaseName")}, nLineWidth, contentTextSize);
+			printer.addImage(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), Printer.COLOR_1, Printer.MODE_MONO, Printer.HALFTONE_DITHER, Printer.PARAM_DEFAULT, Printer.COMPRESS_AUTO);
+			bitmap = Utils.DrawTexts(new String[] {"[결제금액] " + NumberFormat.getInstance().format(ticket.price) + " 원"}, nLineWidth, contentTextSize);
+			printer.addImage(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), Printer.COLOR_1, Printer.MODE_MONO, Printer.HALFTONE_DITHER, Printer.PARAM_DEFAULT, Printer.COMPRESS_AUTO);
+
+			printer.addText("------------------------------------------------\n");
+
+			bitmap = Utils.DrawTexts(new String[] {"QR 코드를 출입기기에 스캔해 주세요."}, nLineWidth, contentTextSize);
+			printer.addImage(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), Printer.COLOR_1, Printer.MODE_MONO, Printer.HALFTONE_DITHER, Printer.PARAM_DEFAULT, Printer.COMPRESS_AUTO);
+
+			printer.addFeedLine(1);
+
+			printer.addTextAlign(Printer.ALIGN_CENTER);
+
+			printer.addSymbol(APP_LINK, Printer.SYMBOL_QRCODE_MODEL_1, Printer.LEVEL_L, 6, 1, 0);
+
+			printer.addFeedLine(3);
+
+			printer.addCut(Printer.CUT_FEED);
+
+			if (!((MainActivity) getActivity()).printData()) {
+				Toast.makeText(getContext(), "영수증 출력에 실패하였습니다.", Toast.LENGTH_LONG).show();
+			}
+		} catch (Exception e) {
+			printer.clearCommandBuffer();
+
 			Log.e(TAG, "Exception", e);
 
-			Toast.makeText(getContext(), "영수증 출력에 실패하였습니다.", Toast.LENGTH_LONG).show();
+			Toast.makeText(getContext(), String.format("영수증 출력시 오류가 발생하였습니다. (%s)", e.getMessage()), Toast.LENGTH_LONG).show();
 		}
 	}
 
