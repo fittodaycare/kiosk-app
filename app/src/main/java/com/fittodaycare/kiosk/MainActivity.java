@@ -1,12 +1,5 @@
 package com.fittodaycare.kiosk;
 
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
-import android.hardware.usb.UsbDevice;
-import android.hardware.usb.UsbManager;
-import android.os.Build;
 import android.os.Bundle;
 import android.text.InputType;
 import android.text.TextUtils;
@@ -70,19 +63,6 @@ public class MainActivity extends AppCompatActivity implements ReceiveListener {
 
 	public Printer printer;
 
-	BroadcastReceiver usbReceiver = new BroadcastReceiver() {
-		@Override
-		public void onReceive(Context context, @NonNull Intent intent) {
-			if (ACTION_USB_PERMISSION.equals(intent.getAction())) {
-				UsbDevice device = intent.getParcelableExtra(UsbManager.EXTRA_DEVICE);
-				boolean granted = intent.getBooleanExtra(UsbManager.EXTRA_PERMISSION_GRANTED,false);
-				if (granted && device != null) {
-					initPrinter();
-				}
-			}
-		}
-	};
-
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
@@ -101,17 +81,6 @@ public class MainActivity extends AppCompatActivity implements ReceiveListener {
 			}
 		});
 
-		IntentFilter filter = new IntentFilter(ACTION_USB_PERMISSION);
-		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-			registerReceiver(
-				usbReceiver,
-				filter,
-				Context.RECEIVER_NOT_EXPORTED
-			);
-		} else {
-//			registerReceiver(usbReceiver, filter);
-		}
-
 		apiInterface = ApiClient.getClient(this).create(ApiInterface.class);
 		prefsManager = PreferencesManager.getInstance(this);
 
@@ -125,8 +94,6 @@ public class MainActivity extends AppCompatActivity implements ReceiveListener {
 	@Override
 	protected void onDestroy() {
 		super.onDestroy();
-
-//		unregisterReceiver(usbReceiver);
 
 		releasePrinter();
 	}
