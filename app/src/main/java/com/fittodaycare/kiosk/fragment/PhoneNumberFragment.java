@@ -201,7 +201,6 @@ public class PhoneNumberFragment extends Fragment {
 
 		Map<String, Object> params = new HashMap<>() {{
 			put("searchStr", phoneNo.replaceAll("-", ""));
-			put("status", "V");
 			put("page", 1);
 			put("limit", 1);
 		}};
