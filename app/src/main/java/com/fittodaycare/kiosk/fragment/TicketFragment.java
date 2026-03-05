@@ -196,16 +196,14 @@ public class TicketFragment extends Fragment {
 
 		// 이용약관
 		agreeTermsView = view.findViewById(R.id.agree_terms);
-		agreeTermsView.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+		view.findViewById(R.id.terms_link).setOnClickListener(new View.OnClickListener() {
 			@Override
-			public void onCheckedChanged(@NonNull CompoundButton compoundButton, boolean checked) {
-				if (checked) {
-					Utils.showTermsDialog(getContext(), "회원이용약관", prefsManager.getTermsService(), (dialog, which) -> {
-						if (which == DialogInterface.BUTTON_NEGATIVE) {
-							agreeTermsView.setChecked(false);
-						}
-					});
-				}
+			public void onClick(View view) {
+				Utils.showTermsDialog(getContext(), "회원이용약관", prefsManager.getTermsService(), (dialog, which) -> {
+					if (which == DialogInterface.BUTTON_POSITIVE) {
+						agreeTermsView.setChecked(true);
+					}
+				});
 			}
 		});
 

@@ -54,6 +54,7 @@ public class PhoneAuthFragment extends Fragment {
 	EditText authCodeView;
 	TextView timerView;
 	View authCodeLayout;
+	View agreeLayout;
 	CheckBox agreeView;
 
 	String privacyPolicy = "";
@@ -120,17 +121,16 @@ public class PhoneAuthFragment extends Fragment {
 		timerView = view.findViewById(R.id.timer);
 
 		// 개인정보수집동의
+		agreeLayout = view.findViewById(R.id.agree_layout);
 		agreeView = view.findViewById(R.id.agree_privacy);
-		agreeView.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+		view.findViewById(R.id.privacy_link).setOnClickListener(new View.OnClickListener() {
 			@Override
-			public void onCheckedChanged(@NonNull CompoundButton compoundButton, boolean checked) {
-				if (checked) {
-					Utils.showTermsDialog(getContext(), "개인정보수집동의", privacyPolicy, (dialog, which) -> {
-						if (which == DialogInterface.BUTTON_NEGATIVE) {
-							agreeView.setChecked(false);
-						}
-					});
-				}
+			public void onClick(View view) {
+				Utils.showTermsDialog(getContext(), "개인정보수집동의", privacyPolicy, (dialog, which) -> {
+					if (which == DialogInterface.BUTTON_POSITIVE) {
+						agreeView.setChecked(true);
+					}
+				});
 			}
 		});
 
@@ -304,7 +304,7 @@ public class PhoneAuthFragment extends Fragment {
 						phoneNumberView.setEnabled(false);
 
 						authCodeLayout.setVisibility(View.VISIBLE);
-						agreeView.setVisibility(View.VISIBLE);
+						agreeLayout.setVisibility(View.VISIBLE);
 
 						startCountDown();
 					}

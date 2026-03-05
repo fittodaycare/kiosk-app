@@ -135,19 +135,34 @@
 
 		</LinearLayout>
 
-		<CheckBox
-			android:id="@+id/agree_privacy"
-			android:layout_width="wrap_content"
+		<LinearLayout
+			android:id="@+id/agree_layout"
+			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
+			android:orientation="horizontal"
 			android:layout_marginTop="96dp"
-			app:useMaterialThemeColors="false"
-			android:fontFamily="@font/pretendard"
-			android:textSize="32sp"
-			android:textColor="@color/pale_sky"
-			android:text="@string/agree_privacy"
-			android:button="@drawable/checkbox_selector"
+			android:gravity="center_vertical"
 			android:visibility="gone"
-			tools:visibility="visible" />
+			tools:visibility="visible">
+
+			<CheckBox
+				android:id="@+id/agree_privacy"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				app:useMaterialThemeColors="false"
+				android:button="@drawable/checkbox_selector" />
+
+			<TextView
+				android:id="@+id/privacy_link"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginStart="24dp"
+				android:fontFamily="@font/pretendard"
+				android:textSize="32sp"
+				android:textColor="@color/pale_sky"
+				android:text="@string/agree_privacy" />
+
+		</LinearLayout>
 
 	</LinearLayout>
 
