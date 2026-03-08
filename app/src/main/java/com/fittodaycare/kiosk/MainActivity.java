@@ -1,10 +1,15 @@
 package com.fittodaycare.kiosk;
 
+import android.content.Context;
+import android.graphics.Rect;
 import android.os.Bundle;
 import android.text.InputType;
 import android.text.TextUtils;
 import android.util.Log;
 import android.util.TypedValue;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -51,6 +56,9 @@ public class MainActivity extends AppCompatActivity implements ReceiveListener {
 
 	public static final String TAG = MainActivity.class.getSimpleName();
 
+//	private static final String ALERT_EMPLOYEE_URL = "https://sse-dev.fittodayplus.com/sse/touch/monitor/alert/employee";
+	private static final String ALERT_EMPLOYEE_URL = "https://sse.fittodayplus.com/sse/touch/monitor/alert/employee";
+
 	private static final int PRINTER_DISCONNECT_INTERVAL = 500;	// milliseconds
 	private static final String ACTION_USB_PERMISSION = "com.example.USB_PERMISSION";
 
@@ -96,6 +104,28 @@ public class MainActivity extends AppCompatActivity implements ReceiveListener {
 		super.onDestroy();
 
 		releasePrinter();
+	}
+
+	@Override
+	public boolean dispatchTouchEvent(MotionEvent ev) {
+		if (getCurrentFocus() != null) {
+			View v = getCurrentFocus();
+
+			if (v instanceof EditText) {
+				Rect outRect = new Rect();
+				v.getGlobalVisibleRect(outRect);
+
+				if (!outRect.contains((int) ev.getRawX(), (int) ev.getRawY())) {
+					v.clearFocus();
+
+					InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+
+					imm.hideSoftInputFromWindow(v.getWindowToken(), 0);
+				}
+			}
+		}
+
+		return super.dispatchTouchEvent(ev);
 	}
 
 	@Override
@@ -332,7 +362,7 @@ public class MainActivity extends AppCompatActivity implements ReceiveListener {
 		}
 
 		Request request = new Request.Builder()
-			.url("https://sse-dev.fittodayplus.com/sse/touch/monitor/alert/employee")
+			.url(ALERT_EMPLOYEE_URL)
 			.header("Authorization", "Bearer " + prefsManager.getAccessToken())
 			.post(RequestBody.create(
 				body.toString(),
