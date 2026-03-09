@@ -56,13 +56,8 @@ public class MainActivity extends AppCompatActivity implements ReceiveListener {
 
 	public static final String TAG = MainActivity.class.getSimpleName();
 
-//	private static final String ALERT_EMPLOYEE_URL = "https://sse-dev.fittodayplus.com/sse/touch/monitor/alert/employee";
-	private static final String ALERT_EMPLOYEE_URL = "https://sse.fittodayplus.com/sse/touch/monitor/alert/employee";
-
-	private static final int PRINTER_DISCONNECT_INTERVAL = 500;	// milliseconds
-	private static final String ACTION_USB_PERMISSION = "com.example.USB_PERMISSION";
-
 	private static final int PRINTER_SERIES = Printer.EU_M30;
+	private static final int PRINTER_DISCONNECT_INTERVAL = 500;	// milliseconds
 
 	TextView titleView;
 
@@ -362,7 +357,7 @@ public class MainActivity extends AppCompatActivity implements ReceiveListener {
 		}
 
 		Request request = new Request.Builder()
-			.url(ALERT_EMPLOYEE_URL)
+			.url(getResources().getString(R.string.alert_employee_url))
 			.header("Authorization", "Bearer " + prefsManager.getAccessToken())
 			.post(RequestBody.create(
 				body.toString(),

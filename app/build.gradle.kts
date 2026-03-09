@@ -29,6 +29,25 @@ android {
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
     }
   }
+
+  flavorDimensions += "env"
+
+  productFlavors {
+    create("dev") {
+      dimension = "env"
+
+      resValue("string", "api_base_url", "https://door.fittodayplus.com/admin/api/")
+      resValue("string", "alert_employee_url", "https://sse-dev.fittodayplus.com/sse/touch/monitor/alert/employee")
+    }
+
+    create("prod") {
+      dimension = "env"
+
+      resValue("string", "api_base_url", "https://bwalsvyni6.execute-api.ap-northeast-1.amazonaws.com/prod/admin/api/")
+      resValue("string", "alert_employee_url", "https://sse.fittodayplus.com/sse/touch/monitor/alert/employee")
+    }
+  }
+
   compileOptions {
     sourceCompatibility = JavaVersion.VERSION_11
     targetCompatibility = JavaVersion.VERSION_11

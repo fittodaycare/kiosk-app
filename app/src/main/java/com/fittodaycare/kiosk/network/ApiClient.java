@@ -18,12 +18,12 @@ public class ApiClient {
 
     private static Retrofit retrofit = null;
 
-    public static final String BASE_URL = "https://door.fittodayplus.com/admin/api/";
-//    public static final String BASE_URL = "http://52.69.216.120:3000/admin/api/";
-//    public static final String BASE_URL = "http://192.168.2.45:3000/admin/api/";
+    public static String BASE_URL;
 
     public static Retrofit getClient(Context context) {
         if (retrofit == null) {
+            BASE_URL = context.getResources().getString(R.string.api_base_url);
+
             HttpLoggingInterceptor interceptor = new HttpLoggingInterceptor();
 
             if (context.getResources().getBoolean(R.bool.http_log_enabled)) {
