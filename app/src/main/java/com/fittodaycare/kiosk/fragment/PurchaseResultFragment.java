@@ -36,6 +36,7 @@ public class PurchaseResultFragment extends Fragment {
 	private static final String ARG_TICKET = "ticket";
 	private static final String ARG_START_DATE = "start_date";
 	private static final String ARG_PAYMENT_METHOD = "payment_method";
+	private static final String ARG_INSTALL_PERIOD = "install_period";
 
 	private static final int TIMEOUT_SECONDS = 10;
 
@@ -43,6 +44,7 @@ public class PurchaseResultFragment extends Fragment {
 	private Ticket ticket;
 	private Date startDate;
 	private String paymentMethod;
+	private int installPeriod;
 
 	private TextView timerView;
 
@@ -59,7 +61,7 @@ public class PurchaseResultFragment extends Fragment {
 	 * @return A new instance of fragment PurchaseResultFragment.
 	 */
 	@NonNull
-	public static PurchaseResultFragment newInstance(Member member, Ticket ticket, @NonNull Date startDate, String paymentMethod) {
+	public static PurchaseResultFragment newInstance(Member member, Ticket ticket, @NonNull Date startDate, String paymentMethod, int installPeriod) {
 		PurchaseResultFragment fragment = new PurchaseResultFragment();
 
 		Bundle args = new Bundle();
@@ -68,6 +70,7 @@ public class PurchaseResultFragment extends Fragment {
 		args.putString(ARG_TICKET, moshi.adapter(Ticket.class).toJson(ticket));
 		args.putLong(ARG_START_DATE, startDate.getTime());
 		args.putString(ARG_PAYMENT_METHOD, paymentMethod);
+		args.putInt(ARG_INSTALL_PERIOD, installPeriod);
 		fragment.setArguments(args);
 
 		return fragment;
@@ -83,6 +86,7 @@ public class PurchaseResultFragment extends Fragment {
 				ticket = moshi.adapter(Ticket.class).fromJson(getArguments().getString(ARG_TICKET));
 				startDate = new Date(getArguments().getLong(ARG_START_DATE));
 				paymentMethod = getArguments().getString(ARG_PAYMENT_METHOD);
+				installPeriod = getArguments().getInt(ARG_INSTALL_PERIOD);
 			} catch (IOException e) {
 			}
 		}
@@ -120,7 +124,8 @@ public class PurchaseResultFragment extends Fragment {
 		((TextView) view.findViewById(R.id.start_date)).setText(Utils.formatDate(startDate, "yy.MM.dd(E)"));
 
 		// 결제방식
-		((TextView) view.findViewById(R.id.payment_method)).setText(paymentMethod);
+		((TextView) view.findViewById(R.id.payment_method)).setText(String.format("%s(%s)",
+			paymentMethod, installPeriod == 0 ? "일시불" : installPeriod + "개월"));
 
 		// 가격
 		((TextView) view.findViewById(R.id.price)).setText(NumberFormat.getInstance().format(ticket.price) + "원");

@@ -121,7 +121,7 @@
 				android:textFontWeight="600"
 				android:textSize="32sp"
 				android:textColor="@color/ebony"
-				tools:text="신한카드 / 일시불" />
+				tools:text="신한카드(일시불)" />
 
 		</LinearLayout>
 

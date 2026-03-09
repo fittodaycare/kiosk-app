@@ -14,4 +14,14 @@
 	<string name="msg_signup_success">회원을 인증하시면 더욱 다양한 서비스와\n혜택을 확인하실 수 있습니다.</string>
 
 	<string name="purchase_complete">%s님 (%s)\n이용권 결제가 완료되었습니다.</string>
+
+	<string-array name="installment">
+		<item>일시불</item>
+		<item>1개월 할부</item>
+		<item>2개월 할부</item>
+		<item>3개월 할부</item>
+		<item>4개월 할부</item>
+		<item>5개월 할부</item>
+		<item>6개월 할부</item>
+	</string-array>
 </resources>

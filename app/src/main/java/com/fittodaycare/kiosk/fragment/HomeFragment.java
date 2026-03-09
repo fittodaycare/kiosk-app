@@ -128,12 +128,14 @@ public class HomeFragment extends Fragment {
 					if (response.isSuccessful()) {
 						ConfigResponse configResponse = response.body();
 
-						preferencesManager.setCategoryConfig(configResponse.categoryConfig);
+						if (configResponse.updatedAt != null) {
+							preferencesManager.setCategoryConfig(configResponse.categoryConfig);
 
-						if (preferencesManager.getConfigUpdateAt() != configResponse.updatedAt.getTime()) {
-							preferencesManager.saveConfig(configResponse);
+							if (configResponse.updatedAt == null || preferencesManager.getConfigUpdateAt() != configResponse.updatedAt.getTime()) {
+								preferencesManager.saveConfig(configResponse);
 
-							updateInfo();
+								updateInfo();
+							}
 						}
 					}
 				}

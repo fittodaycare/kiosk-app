@@ -20,6 +20,7 @@ import android.view.ViewGroup;
 import android.view.Window;
 import android.widget.CheckBox;
 import android.widget.ImageView;
+import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -27,6 +28,7 @@ import com.bumptech.glide.Glide;
 import com.epson.epos2.printer.Printer;
 import com.fittodaycare.kiosk.MainActivity;
 import com.fittodaycare.kiosk.R;
+import com.fittodaycare.kiosk.adapter.InstallmentPeriodAdapter;
 import com.fittodaycare.kiosk.common.Utils;
 import com.fittodaycare.kiosk.network.ApiClient;
 import com.fittodaycare.kiosk.network.ApiInterface;
@@ -54,9 +56,11 @@ import java.time.YearMonth;
 import java.time.ZoneId;
 import java.time.format.TextStyle;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
@@ -90,13 +94,15 @@ public class TicketFragment extends Fragment {
 	Date endDate;
 
 	String purchaseName;
+	int installPeriod;
 
 	YearMonth currentYearMonth;
 	LocalDate selectedDate;
 
 	TextView startDateView;
-	TextView endDateView;
 	CheckBox agreeTermsView;
+
+	Spinner installmentSpinner;
 
 	ActivityResultLauncher<Intent> paymentLauncher = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
 		Intent resultIntent = result.getData();
@@ -109,6 +115,7 @@ public class TicketFragment extends Fragment {
 		if (byActive.equals("OutSideAppr")) {
 			if (result.getResultCode() == 1) {
 				purchaseName = resultIntent.getStringExtra("rtn_PurchaseName");
+				installPeriod = Integer.parseInt(resultIntent.getStringExtra("rtn_Install"));
 
 				createContract(resultIntent);
 
@@ -204,7 +211,6 @@ public class TicketFragment extends Fragment {
 		});
 
 		startDateView = view.findViewById(R.id.start_date);
-		endDateView = view.findViewById(R.id.end_date);
 
 		startDate = new Date();
 		showDate();
@@ -224,6 +230,18 @@ public class TicketFragment extends Fragment {
 
 		// 가격
 		((TextView) view.findViewById(R.id.price)).setText(NumberFormat.getInstance().format(ticket.price) + "원");
+
+		// 할부
+		List<String> installmentPeriods = Arrays.asList(getResources().getStringArray(R.array.installment));
+		InstallmentPeriodAdapter adapter = new InstallmentPeriodAdapter(getContext(), installmentPeriods);
+
+		adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+
+		installmentSpinner = view.findViewById(R.id.installment);
+		installmentSpinner.setAdapter(adapter);
+		if (ticket.price <= 50000) {
+			installmentSpinner.setVisibility(View.GONE);
+		}
 
 		// 결제하기
 		view.findViewById(R.id.submit).setOnClickListener(new View.OnClickListener() {
@@ -246,8 +264,6 @@ public class TicketFragment extends Fragment {
 		cldr.add(Calendar.DATE, -1);
 
 		endDate = cldr.getTime();
-
-		endDateView.setText(Utils.formatDate(endDate, "yy.MM.dd(E)"));
 	}
 
 	private void showDatePicker() {
@@ -439,11 +455,13 @@ public class TicketFragment extends Fragment {
 
 	private void startPayment(String transType) {
 		try {
+			int installPeriod = installmentSpinner.getSelectedItemPosition();
+
 			Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("newvpos_app://vpos_auth_activity"));
 			intent.putExtra("byActive", "OutSideAppr");
 			intent.putExtra("byTran", transType);			// 거래구분 - 신용승인
 			intent.putExtra("byTID", prefsManager.getVanTid());	// 단말기번호
-			intent.putExtra("byInstall", "00");		// 할부개월 - 일시불
+			intent.putExtra("byInstall", String.format("%02d", installPeriod));	// 할부개월
 			intent.putExtra("byAmt", String.valueOf(ticket.price));	// 승인금액
 			transactionNo = Utils.formatDate(new Date(), "HHmmss");
 			intent.putExtra("byTranSerial", transactionNo);	// 거래일련번호
@@ -522,7 +540,7 @@ public class TicketFragment extends Fragment {
 			printer.addImage(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), Printer.COLOR_1, Printer.MODE_MONO, Printer.HALFTONE_DITHER, Printer.PARAM_DEFAULT, Printer.COMPRESS_AUTO);
 			bitmap = Utils.DrawTexts(new String[] {"[가  맹  점] " + prefsManager.getVanTid()}, nLineWidth, contentTextSize);
 			printer.addImage(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), Printer.COLOR_1, Printer.MODE_MONO, Printer.HALFTONE_DITHER, Printer.PARAM_DEFAULT, Printer.COMPRESS_AUTO);
-			bitmap = Utils.DrawTexts(new String[] {"[할부개월] "}, nLineWidth, contentTextSize);
+			bitmap = Utils.DrawTexts(new String[] {"[할부개월] " + (installPeriod == 0 ? "일시불" : installPeriod + "월")}, nLineWidth, contentTextSize);
 			printer.addImage(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), Printer.COLOR_1, Printer.MODE_MONO, Printer.HALFTONE_DITHER, Printer.PARAM_DEFAULT, Printer.COMPRESS_AUTO);
 			bitmap = Utils.DrawTexts(new String[] {"[승인번호] " + paymentResult.getStringExtra("rtn_Authno")}, nLineWidth, contentTextSize);
 			printer.addImage(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), Printer.COLOR_1, Printer.MODE_MONO, Printer.HALFTONE_DITHER, Printer.PARAM_DEFAULT, Printer.COMPRESS_AUTO);
@@ -565,7 +583,7 @@ public class TicketFragment extends Fragment {
 
 		requireActivity().getSupportFragmentManager()
 			.beginTransaction()
-			.add(R.id.container, PurchaseResultFragment.newInstance(member, ticket, startDate, purchaseName))
+			.add(R.id.container, PurchaseResultFragment.newInstance(member, ticket, startDate, purchaseName, installPeriod))
 			.addToBackStack(null)
 			.commit();
 	}
