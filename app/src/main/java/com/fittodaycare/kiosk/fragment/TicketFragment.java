@@ -19,7 +19,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.widget.CheckBox;
-import android.widget.CompoundButton;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -33,6 +32,7 @@ import com.fittodaycare.kiosk.network.ApiClient;
 import com.fittodaycare.kiosk.network.ApiInterface;
 import com.fittodaycare.kiosk.network.model.Center;
 import com.fittodaycare.kiosk.network.model.ContractResponse;
+import com.fittodaycare.kiosk.network.model.DoorQrResponse;
 import com.fittodaycare.kiosk.network.model.ErrorResponse;
 import com.fittodaycare.kiosk.network.model.Member;
 import com.fittodaycare.kiosk.network.model.Ticket;
@@ -75,8 +75,6 @@ public class TicketFragment extends Fragment {
 
 	public static final String TAG = TicketFragment.class.getSimpleName();
 
-	private static final String APP_LINK = "https://fittoday-user.onelink.me/4RLe/yqvs8tr4";
-
 	private static final String ARG_MEMBER = "member";
 	private static final String ARG_TICKET = "ticket";
 
@@ -114,7 +112,24 @@ public class TicketFragment extends Fragment {
 
 				createContract(resultIntent);
 
-				printReceipt(resultIntent);
+				createQr(new Callback<DoorQrResponse>() {
+					@Override
+					public void onResponse(Call<DoorQrResponse> call, Response<DoorQrResponse> response) {
+						if (response.isSuccessful()) {
+							printReceipt(resultIntent, response.body().qrCode);
+						} else {
+							ErrorResponse errorResponse = Utils.getError(response);
+							if (errorResponse != null) {
+								Toast.makeText(getContext(), errorResponse.message, Toast.LENGTH_LONG).show();
+							}
+						}
+					}
+
+					@Override
+					public void onFailure(Call<DoorQrResponse> call, Throwable t) {
+						Toast.makeText(getContext(), t.getMessage(), Toast.LENGTH_LONG).show();
+					}
+				});
 			} else {
 				Toast.makeText(getContext(), serverMsg1, Toast.LENGTH_LONG).show();
 			}
@@ -444,7 +459,7 @@ public class TicketFragment extends Fragment {
 		}
 	}
 
-	private void printReceipt(Intent paymentResult)	{
+	private void printReceipt(Intent paymentResult, String qrCode)	{
 		Printer printer = ((MainActivity) getActivity()).printer;
 
 		Center center = prefsManager.getCenter();
@@ -525,7 +540,7 @@ public class TicketFragment extends Fragment {
 
 			printer.addTextAlign(Printer.ALIGN_CENTER);
 
-			printer.addSymbol(APP_LINK, Printer.SYMBOL_QRCODE_MODEL_1, Printer.LEVEL_L, 6, 1, 0);
+			printer.addSymbol(qrCode, Printer.SYMBOL_QRCODE_MODEL_1, Printer.LEVEL_L, 6, 1, 0);
 
 			printer.addFeedLine(3);
 
@@ -625,6 +640,14 @@ public class TicketFragment extends Fragment {
 				Toast.makeText(getContext(), t.getMessage(), Toast.LENGTH_LONG).show();
 			}
 		});
+	}
+
+	private void createQr(Callback callback) {
+		Map<String, Object> body = new HashMap<>() {{
+			put("userId", member.id);
+		}};
+
+		apiInterface.createQr(prefsManager.getCenterId(), body).enqueue(callback);
 	}
 
 	class DayViewContainer extends ViewContainer {

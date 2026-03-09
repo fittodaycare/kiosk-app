@@ -4,6 +4,7 @@ import com.fittodaycare.kiosk.network.model.AuthResponse;
 import com.fittodaycare.kiosk.network.model.Center;
 import com.fittodaycare.kiosk.network.model.ConfigResponse;
 import com.fittodaycare.kiosk.network.model.ContractResponse;
+import com.fittodaycare.kiosk.network.model.DoorQrResponse;
 import com.fittodaycare.kiosk.network.model.MemberResponse;
 import com.fittodaycare.kiosk.network.model.PrivacyPolicy;
 import com.fittodaycare.kiosk.network.model.SignupResponse;
@@ -55,4 +56,7 @@ public interface ApiInterface {
 
     @POST("center/{centerId}/customer/{customerId}/contract")
     Call<ContractResponse> createContract(@Path("centerId") int centerId, @Path("customerId") int customerId, @Body Map<String, Object> body);
+
+    @POST("center/{centerId}/door/qr")
+    Call<DoorQrResponse> createQr(@Path("centerId") int centerId, @Body Map<String, Object> body);
 }
