@@ -558,7 +558,7 @@ public class TicketFragment extends Fragment {
 
 			printer.addTextAlign(Printer.ALIGN_CENTER);
 
-			printer.addSymbol(qrCode, Printer.SYMBOL_QRCODE_MODEL_1, Printer.LEVEL_L, 6, 1, 0);
+			printer.addSymbol(qrCode, Printer.SYMBOL_QRCODE_MODEL_2, Printer.PARAM_DEFAULT, 6, 1, 0);
 
 			printer.addFeedLine(3);
 
