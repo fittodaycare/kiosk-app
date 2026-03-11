@@ -1,5 +1,6 @@
 package com.fittodaycare.kiosk.fragment;
 
+import android.app.Dialog;
 import android.content.DialogInterface;
 import android.os.Bundle;
 
@@ -66,6 +67,8 @@ public class PhoneAuthFragment extends Fragment {
 
 	private Member member;
 
+	Dialog dialog;
+
 	public PhoneAuthFragment() {
 		// Required empty public constructor
 	}
@@ -108,6 +111,10 @@ public class PhoneAuthFragment extends Fragment {
 		if (timer != null) {
 			timer.cancel();
 		}
+
+		if (dialog != null && dialog.isShowing()) {
+			dialog.dismiss();
+		}
 	}
 
 	private void initView(@NonNull View view) {
@@ -126,7 +133,7 @@ public class PhoneAuthFragment extends Fragment {
 		view.findViewById(R.id.privacy_link).setOnClickListener(new View.OnClickListener() {
 			@Override
 			public void onClick(View view) {
-				Utils.showTermsDialog(getContext(), "개인정보수집동의", privacyPolicy, (dialog, which) -> {
+				dialog = Utils.showTermsDialog(getContext(), "개인정보수집동의", privacyPolicy, (dialog, which) -> {
 					if (which == DialogInterface.BUTTON_POSITIVE) {
 						agreeView.setChecked(true);
 					}

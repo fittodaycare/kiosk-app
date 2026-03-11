@@ -214,7 +214,8 @@ public class Utils {
 		dialog.show();
 	}
 
-	public static void showTermsDialog(Context context, String title, String content, DialogInterface.OnClickListener okListener) {
+	@NonNull
+	public static Dialog showTermsDialog(Context context, String title, String content, DialogInterface.OnClickListener okListener) {
 		final Dialog dialog = new Dialog(context);
 		dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
 		dialog.setContentView(R.layout.dialog_terms);
@@ -247,6 +248,8 @@ public class Utils {
 //		hideSystemBar(window);
 
 		dialog.show();
+
+		return dialog;
 	}
 
 	@Nullable

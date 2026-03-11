@@ -104,6 +104,8 @@ public class TicketFragment extends Fragment {
 
 	Spinner installmentSpinner;
 
+	Dialog dialog;
+
 	ActivityResultLauncher<Intent> paymentLauncher = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
 		Intent resultIntent = result.getData();
 		if (resultIntent == null) return;
@@ -191,6 +193,15 @@ public class TicketFragment extends Fragment {
 		return view;
 	}
 
+	@Override
+	public void onDestroy() {
+		super.onDestroy();
+
+		if (dialog != null && dialog.isShowing()) {
+			dialog.dismiss();
+		}
+	}
+
 	private void initView(@NonNull View view) {
 		ImageView thumbnailView = view.findViewById(R.id.thumbnail);
 		Glide.with(view)
@@ -220,7 +231,7 @@ public class TicketFragment extends Fragment {
 		view.findViewById(R.id.terms_link).setOnClickListener(new View.OnClickListener() {
 			@Override
 			public void onClick(View view) {
-				Utils.showTermsDialog(getContext(), "회원이용약관", prefsManager.getTermsService(), (dialog, which) -> {
+				dialog = Utils.showTermsDialog(getContext(), "회원이용약관", prefsManager.getTermsService(), (dialog, which) -> {
 					if (which == DialogInterface.BUTTON_POSITIVE) {
 						agreeTermsView.setChecked(true);
 					}
@@ -271,7 +282,7 @@ public class TicketFragment extends Fragment {
 			.atZone(ZoneId.systemDefault())
 			.toLocalDate();
 
-		Dialog dialog = new Dialog(getContext());
+		dialog = new Dialog(getContext());
 		dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
 		dialog.setContentView(R.layout.dialog_date_picker);
 
@@ -415,7 +426,7 @@ public class TicketFragment extends Fragment {
 	}
 
 	private void showPayType() {
-		final Dialog dialog = new Dialog(getContext());
+		dialog = new Dialog(getContext());
 		dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
 		dialog.setContentView(R.layout.dialog_transaction);
 

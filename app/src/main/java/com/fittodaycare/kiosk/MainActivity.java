@@ -3,6 +3,8 @@ package com.fittodaycare.kiosk;
 import android.content.Context;
 import android.graphics.Rect;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.InputType;
 import android.text.TextUtils;
 import android.util.Log;
@@ -41,6 +43,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.IOException;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -59,12 +62,34 @@ public class MainActivity extends AppCompatActivity implements ReceiveListener {
 	private static final int PRINTER_SERIES = Printer.EU_M30;
 	private static final int PRINTER_DISCONNECT_INTERVAL = 500;	// milliseconds
 
+	private static final int INACTIVE_CHECK_INTERVAL = 15000;	// milliseconds
+	private static final int INACTIVE_TIMEOUT = 60000;	// milliseconds
+
 	TextView titleView;
 
 	ApiInterface apiInterface;
 	PreferencesManager prefsManager;
 
+	boolean inactiveTimerRunning = false;
+	long lastActionAt;
+
 	public Printer printer;
+
+	Handler handler = new Handler(Looper.getMainLooper());
+
+	Runnable inactiveTimerRunnable = new Runnable() {
+		@Override
+		public void run() {
+			final long now = (new Date()).getTime();
+
+			if (now - lastActionAt >= INACTIVE_TIMEOUT) {
+				goToHome();
+				return;
+			}
+
+			handler.postDelayed(this, INACTIVE_CHECK_INTERVAL);
+		}
+	};
 
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
@@ -92,6 +117,13 @@ public class MainActivity extends AppCompatActivity implements ReceiveListener {
 		initView();
 
 		initPrinter();
+	}
+
+	@Override
+	public void onUserInteraction() {
+		super.onUserInteraction();
+
+		lastActionAt = (new Date()).getTime();
 	}
 
 	@Override
@@ -154,7 +186,7 @@ public class MainActivity extends AppCompatActivity implements ReceiveListener {
 
 		// 처음으로
 		findViewById(R.id.home).setOnClickListener(view -> {
-			getSupportFragmentManager().popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
+			goToHome();
 		});
 
 		// 직원호출
@@ -278,6 +310,24 @@ public class MainActivity extends AppCompatActivity implements ReceiveListener {
 		});
 
 		builder.show();
+	}
+
+	public void startInactiveTimer() {
+		if (!inactiveTimerRunning) {
+			handler.postDelayed(inactiveTimerRunnable, INACTIVE_CHECK_INTERVAL);
+			inactiveTimerRunning = true;
+		}
+	}
+
+	public void stopInactiveTimer() {
+		if (inactiveTimerRunning) {
+			handler.removeCallbacks(inactiveTimerRunnable);
+			inactiveTimerRunning = false;
+		}
+	}
+
+	private void goToHome() {
+		getSupportFragmentManager().popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
 	}
 
 	private void authenticate() {

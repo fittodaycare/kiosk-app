@@ -15,6 +15,7 @@ import android.widget.Toast;
 
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions;
+import com.fittodaycare.kiosk.MainActivity;
 import com.fittodaycare.kiosk.R;
 import com.fittodaycare.kiosk.network.ApiClient;
 import com.fittodaycare.kiosk.network.ApiInterface;
@@ -72,6 +73,10 @@ public class HomeFragment extends Fragment {
 
 				if (current instanceof HomeFragment) {
 					getConfig();
+
+					((MainActivity) getActivity()).stopInactiveTimer();
+				} else {
+					((MainActivity) getActivity()).startInactiveTimer();
 				}
 			}
 		});
