@@ -32,6 +32,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -202,6 +203,8 @@ public class TicketListFragment extends Fragment {
 			put("ticketType", ticketType);
 			put("stockUseYn", true);
 			put("kioskUsable", true);
+			put("sortColumn", "position");
+			put("sortType", "ASC");
 			put("page", pageNo);
 			put("limit", 6);
 		}};
@@ -217,7 +220,17 @@ public class TicketListFragment extends Fragment {
 				if (response.isSuccessful()) {
 					TicketResponse ticketResponse = response.body();
 
-					ticketList.addAll(ticketResponse.items);
+					if (ticketType.isEmpty()) {
+						List<TicketType> categoryConfig = PreferencesManager.getInstance(getContext()).getCategoryConfig();
+
+						for (TicketType category : categoryConfig) {
+							ticketList.addAll(ticketResponse.items.stream()
+								.filter(t -> t.ticketType.equals(category.code))
+								.collect(Collectors.toList()));
+						}
+					} else {
+						ticketList.addAll(ticketResponse.items);
+					}
 
 					totalPage = ticketResponse.pageMeta.totalPages;
 				}
